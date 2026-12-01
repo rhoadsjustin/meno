@@ -351,6 +351,11 @@ export default function TodayScreen() {
         </View>
       )}
       <TextLink
+        label={t('empty.findVerse')}
+        onPress={() => router.push('/discover')}
+        labelStyle={styles.readingLink}
+      />
+      <TextLink
         label={t('empty.chooseOwn')}
         onPress={() => router.push('/goal-wizard')}
         labelStyle={styles.readingLink}

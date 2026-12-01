@@ -27,6 +27,7 @@ export default {
   emptyInProgressBody: 'Add a passage and it stays here while you learn it.',
   // One label for the way into the goal wizard, with or without passages.
   addPassage: 'Add passage',
+  findVerse: 'Find a verse',
 
   emptyMemorizedTitle: 'Nothing memorized yet',
   emptyMemorizedBody: 'Chunks you’ve memorized appear here, with how fresh each one is.',

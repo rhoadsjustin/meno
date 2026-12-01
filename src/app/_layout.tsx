@@ -260,6 +260,8 @@ function RootLayout() {
             header items in-page (ScreenHeader + Stack.Toolbar), so the
             controls follow the system's vertical bar on iPhone Duo. */}
               <Stack.Screen name="practice/[goalId]" />
+              {/* Find a verse: title and search field in the native bar. */}
+              <Stack.Screen name="discover" />
               {/* A redirect only (widget and reminder taps): no bar, or its
             route name flashes as a title on the way through. */}
               <Stack.Screen name="practice/index" options={{ headerShown: false }} />

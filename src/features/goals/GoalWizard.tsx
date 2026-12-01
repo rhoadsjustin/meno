@@ -3,10 +3,11 @@
  * sheet. Translation rides along as a menu on the passage step.
  *
  * The route takes an optional verse to open on (`bookId`, `chapter`, `verse`,
- * and a `translation` id), which is how the reader's "Memorize this…" lands
- * here; without one it opens on John 1:1.
+ * an `endVerse` for a short range, and a `translation` id), which is how the
+ * reader's "Memorize this…" and Find a verse land here; without one it opens
+ * on John 1:1.
  */
-import { useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -57,7 +58,7 @@ function oneParam(value: string | string[] | undefined): string | undefined {
  * chosen last time, if it can still be used and has the opening book; else
  * the default, which has every book.
  */
-async function initialTranslationId(asked: string | undefined, bookId: string): Promise<string> {
+export async function initialTranslationId(asked: string | undefined, bookId: string): Promise<string> {
   const usable = (id: string | null | undefined): id is string => {
     const found = id ? availableTranslations().find((t) => t.id === id) : undefined;
     return found !== undefined && translationHasBook(found, bookId);
@@ -88,8 +89,13 @@ export function GoalWizard() {
     bookId?: string | string[];
     chapter?: string | string[];
     verse?: string | string[];
+    endVerse?: string | string[];
     translation?: string | string[];
+    origin?: string | string[];
   }>();
+  // Opened from Find a verse: adding the passage closes that screen too, so
+  // the new passage is what the user lands on, not the search behind it.
+  const fromDiscover = oneParam(params.origin) === 'discover';
   // Starts on a real verse so the sheet can be continued without choosing.
   const [opening] = useState<PassageSelection>(
     () => selectionFromParams(params) ?? defaultSelection(DEFAULT_BOOK_ID),
@@ -205,14 +211,15 @@ export function GoalWizard() {
       setConfirmingDiscard(false);
       setLeaving(true);
       allowRemoval();
-      closeModal();
+      if (fromDiscover && router.canDismiss()) router.dismissAll();
+      else closeModal();
     } catch {
       const message = loadFailureMessage(translationId, formatRange(range));
       setError(message);
       announce(message);
       setBusy(false);
     }
-  }, [translationId, selection, title, allowRemoval]);
+  }, [translationId, selection, title, allowRemoval, fromDiscover]);
 
   const canAdvance = !busy && (step === 'plan' || (selection !== null && chapterReady));
 

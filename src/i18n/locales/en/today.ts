@@ -24,6 +24,7 @@ export default {
     startFailed: 'That verse couldn’t be started. Try again, or choose your own passage.',
     startersFailed: 'The starter verses couldn’t be loaded.',
     chooseOwn: 'Choose my own passage',
+    findVerse: 'Find a verse by topic',
   },
 
   hero: {
