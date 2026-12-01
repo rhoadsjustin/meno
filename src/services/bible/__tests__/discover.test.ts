@@ -5,7 +5,9 @@ import {
   pickRandomRange,
   rangeKey,
   searchBibleId,
+  searchBibleIds,
   searchLanguageId,
+  searchLanguageIds,
   uniqueRanges,
 } from '@/services/bible/discover';
 import { selectionFromParams } from '@/services/bible/selection';
@@ -126,6 +128,37 @@ describe('searchBibleId', () => {
 
   it('names the language by its primary subtag', () => {
     expect(searchLanguageId(t('x', 'es-ES'))).toBe('es');
+  });
+});
+
+describe('searching in the app language and the translation language', () => {
+  const t = (id: string, languageCode: string): Translation => ({
+    id,
+    abbrev: id,
+    name: id,
+    languageCode,
+    licenseType: 'api_ephemeral',
+    source: 'youversion',
+    isDownloaded: false,
+    attribution: '',
+  });
+  const platform = [t('yv-3034', 'en'), t('yv-149', 'es')];
+  const web = { ...t('web', 'en'), source: 'bundled' } as Translation;
+
+  it('tries the app language first, then the translation language', () => {
+    expect(searchBibleIds(web, platform, 'es-MX')).toEqual([149, 3034]);
+    expect(searchBibleIds(t('yv-149', 'es'), platform, 'en-US')).toEqual([3034, 149]);
+    expect(searchLanguageIds(web, 'es-MX')).toEqual(['es', 'en']);
+  });
+
+  it('is one version when both are the same language', () => {
+    expect(searchBibleIds(web, platform, 'en-GB')).toEqual([3034]);
+    expect(searchLanguageIds(web, 'en-GB')).toEqual(['en']);
+  });
+
+  it('leaves out a language the Platform has no version in', () => {
+    expect(searchBibleIds(web, platform, 'fr')).toEqual([3034]);
+    expect(searchBibleIds(web, [], 'es')).toEqual([]);
   });
 });
 

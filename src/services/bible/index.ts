@@ -38,8 +38,8 @@ import { deviceLocale, ensureCatalog } from '@/services/bible/youversion-catalog
 import {
   mergeAdjacent,
   pickRandomRange,
-  searchBibleId,
-  searchLanguageId,
+  searchBibleIds,
+  searchLanguageIds,
 } from '@/services/bible/discover';
 import {
   fetchVerseOfTheDays,
@@ -408,9 +408,9 @@ export async function purgeUnreferencedText(): Promise<void> {
 /* Finding a verse: search by word or topic, and a random pick               */
 /* ------------------------------------------------------------------------ */
 
-function platformSearchId(translation: Translation): number | null {
-  if (!youversionKeyConfigured()) return null;
-  return searchBibleId(translation, registeredTranslations());
+function platformSearchIds(translation: Translation): number[] {
+  if (!youversionKeyConfigured()) return [];
+  return searchBibleIds(translation, registeredTranslations(), deviceLocale());
 }
 
 /**
@@ -419,7 +419,7 @@ function platformSearchId(translation: Translation): number | null {
  * Search always needs a connection; the random pick does not.
  */
 export function verseSearchAvailable(translationId: string): boolean {
-  return platformSearchId(getTranslation(translationId)) !== null;
+  return platformSearchIds(getTranslation(translationId)).length > 0;
 }
 
 /**
@@ -430,8 +430,11 @@ export function verseSearchAvailable(translationId: string): boolean {
  * the catalog here instead (metadata only, as ever).
  */
 export async function prepareVerseSearch(translationId: string): Promise<boolean> {
-  if (verseSearchAvailable(translationId)) return true;
   if (!youversionKeyConfigured()) return false;
+  const translation = getTranslation(translationId);
+  // One version per language in play: the app's and the translation's.
+  const wanted = searchLanguageIds(translation, deviceLocale()).length;
+  if (platformSearchIds(translation).length >= wanted) return true;
   try {
     await ensureCatalog(deviceLocale());
   } catch {
@@ -452,6 +455,9 @@ export type VerseSearchResults = {
  * Verses for a word, a topic ("anxiety") or a reference, as references to
  * read in `translationId`. Nothing is stored: the references live in the
  * screen's state and the text follows each translation's own rules.
+ *
+ * The query may be in the app's language or the translation's, so each is
+ * tried in turn until one has verses; the page token remembers which.
  */
 export async function searchVerseRanges(
   translationId: string,
@@ -459,23 +465,50 @@ export async function searchVerseRanges(
   pageToken?: string | null,
 ): Promise<VerseSearchResults> {
   const translation = getTranslation(translationId);
-  const bibleId = platformSearchId(translation);
-  if (bibleId === null) throw new Error(`Search is not available in the ${translation.abbrev}`);
-  const page = await searchVerses(bibleId, query, { pageToken });
-  return {
-    ranges: mergeAdjacent(page.ranges).filter((r) =>
-      translationHasBook(translation, r.start.bookId),
-    ),
-    didYouMean: page.didYouMean,
-    nextPageToken: page.nextPageToken,
-  };
+  const bibleIds = platformSearchIds(translation);
+  if (bibleIds.length === 0) {
+    throw new Error(`Search is not available in the ${translation.abbrev}`);
+  }
+  const readable = (ranges: RefRange[]) =>
+    mergeAdjacent(ranges).filter((r) => translationHasBook(translation, r.start.bookId));
+
+  if (pageToken) {
+    // "<version>:<the Platform's token>", as handed out below.
+    const cut = pageToken.indexOf(':');
+    const bibleId = Number(pageToken.slice(0, cut));
+    const page = await searchVerses(bibleId, query, { pageToken: pageToken.slice(cut + 1) });
+    return {
+      ranges: readable(page.ranges),
+      didYouMean: [],
+      nextPageToken: page.nextPageToken ? `${bibleId}:${page.nextPageToken}` : null,
+    };
+  }
+
+  let didYouMean: string[] = [];
+  for (const bibleId of bibleIds) {
+    const page = await searchVerses(bibleId, query);
+    const ranges = readable(page.ranges);
+    if (didYouMean.length === 0) didYouMean = page.didYouMean;
+    if (ranges.length > 0 || bibleId === bibleIds[bibleIds.length - 1]) {
+      return {
+        ranges,
+        didYouMean,
+        nextPageToken: page.nextPageToken ? `${bibleId}:${page.nextPageToken}` : null,
+      };
+    }
+  }
+  return { ranges: [], didYouMean, nextPageToken: null };
 }
 
-/** Topics near a query, in the translation's language; empty when there are none or it fails. */
+/** Topics near a query, in the app's language or else the translation's; empty when there are none or it fails. */
 export async function relatedTopics(translationId: string, query: string): Promise<string[]> {
   if (!youversionKeyConfigured()) return [];
   try {
-    return await searchTopics(query, searchLanguageId(getTranslation(translationId)));
+    for (const language of searchLanguageIds(getTranslation(translationId), deviceLocale())) {
+      const topics = await searchTopics(query, language);
+      if (topics.length > 0) return topics;
+    }
+    return [];
   } catch {
     // A suggestion row is not worth an error message.
     return [];

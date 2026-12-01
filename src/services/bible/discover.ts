@@ -80,6 +80,37 @@ export function searchBibleId(
 }
 
 /**
+ * The Platform versions to search, in the order to try them: one in the
+ * language the app is shown in, then the one for the reading translation.
+ * The topics on screen are in the app's language, and what comes back are
+ * references, good in any translation — so someone using the app in Spanish
+ * and reading an English translation finds verses for "ansiedad", and for
+ * "anxiety" when they type it.
+ */
+export function searchBibleIds(
+  translation: Translation,
+  platformVersions: readonly Translation[],
+  appLanguage: string,
+): number[] {
+  const own = searchBibleId(translation, platformVersions);
+  const app =
+    languageKey(appLanguage) === languageKey(translation.languageCode)
+      ? null
+      : searchBibleId(
+          // Only the language matters for a version that is not on the Platform.
+          { ...translation, id: '', languageCode: appLanguage },
+          platformVersions,
+        );
+  return [app, own].filter((id, i, all): id is number => id !== null && all.indexOf(id) === i);
+}
+
+/** The languages to ask for related topics in, in the same order. */
+export function searchLanguageIds(translation: Translation, appLanguage: string): string[] {
+  const ids = [languageKey(appLanguage).split('-')[0].toLowerCase(), searchLanguageId(translation)];
+  return ids.filter((id, i) => id !== '' && ids.indexOf(id) === i);
+}
+
+/**
  * One range from the pool, not the one in `exclude` when there is another.
  * `random` is injectable for tests.
  */
