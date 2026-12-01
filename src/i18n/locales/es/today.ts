@@ -23,6 +23,7 @@ export default {
     startFailed: 'No se pudo empezar ese versículo. Inténtalo de nuevo o elige tu propio pasaje.',
     startersFailed: 'No se pudieron cargar los versículos para empezar.',
     chooseOwn: 'Elegir mi propio pasaje',
+    findVerse: 'Buscar un versículo por tema',
   },
 
   hero: {

@@ -14,7 +14,7 @@
 import type { LanguageInfo } from '@/services/bible/catalog';
 import { bookOrder, getBook, getBookByUsfm } from '@/services/bible/canon';
 import { youversionTranslationId } from '@/services/bible/registry';
-import type { Translation, Verse } from '@/services/bible/types';
+import type { RefRange, Translation, Verse } from '@/services/bible/types';
 
 export const YOUVERSION_API_BASE = 'https://api.youversion.com/v1';
 
@@ -296,6 +296,130 @@ export function attributionLine(
 ): string {
   const line = (copyright ?? '').trim() || (promotional ?? '').trim() || name.trim();
   return line.endsWith('.') ? line : `${line}.`;
+}
+
+/* ------------------------------------------------------------------------ */
+/* Search and the verse-of-the-day calendar: references only, never text     */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * A Platform passage id (`PHP.4.6`, `ISA.43.18-19`) as a range, or null for
+ * anything else: a book outside the 66-book canon, a whole chapter, a range
+ * that crosses chapters. Pure.
+ */
+export function parsePassageId(id: string): RefRange | null {
+  const m = /^([1-3]?[A-Z]{2,3})\.(\d{1,3})\.(\d{1,3})(?:-(\d{1,3}))?$/.exec(id.trim());
+  if (!m) return null;
+  const book = getBookByUsfm(m[1]);
+  const chapter = Number(m[2]);
+  const verse = Number(m[3]);
+  const endVerse = m[4] === undefined ? verse : Number(m[4]);
+  if (!book || chapter < 1 || chapter > book.chapters || verse < 1 || endVerse < verse) return null;
+  return {
+    start: { bookId: book.id, chapter, verse },
+    end: { bookId: book.id, chapter, verse: endVerse },
+  };
+}
+
+/** Longest query the search endpoints take. */
+export const SEARCH_QUERY_MAX = 100;
+
+export type VerseSearchPage = {
+  /** Most relevant first; text is read separately, in any translation. */
+  ranges: RefRange[];
+  /** Spellings the Platform suggests instead (often empty). */
+  didYouMean: string[];
+  nextPageToken: string | null;
+};
+
+type YvVerseSearch = {
+  verses?: { reference?: string }[] | null;
+  did_you_mean?: string[] | null;
+  next_page_token?: string | null;
+};
+
+/**
+ * Verses for a word, a topic or a reference, as the Platform ranks them.
+ * `bibleId` must be a version this key may read (it also sets the language);
+ * what comes back are references, so the text can be shown in another
+ * version. No match is an empty page, not an error.
+ */
+export async function searchVerses(
+  bibleId: number,
+  query: string,
+  options: { pageToken?: string | null; pageSize?: number; fetchImpl?: Fetch } = {},
+): Promise<VerseSearchPage> {
+  const q = query.trim().slice(0, SEARCH_QUERY_MAX);
+  if (q === '') return { ranges: [], didYouMean: [], nextPageToken: null };
+  const page = await request<YvVerseSearch>(
+    '/search-verses',
+    {
+      query: q,
+      bible_id: String(bibleId),
+      page_size: String(options.pageSize ?? 20),
+      ...(options.pageToken ? { page_token: options.pageToken } : {}),
+    },
+    { fetchImpl: options.fetchImpl },
+  );
+  return {
+    ranges: (page?.verses ?? [])
+      .map((v) => parsePassageId(v.reference ?? ''))
+      .filter((r): r is RefRange => r !== null),
+    didYouMean: (page?.did_you_mean ?? []).filter((s) => typeof s === 'string' && s.trim() !== ''),
+    nextPageToken: page?.next_page_token || null,
+  };
+}
+
+type YvTopicSearch = { topics?: { text?: string; subtopics?: string[] | null }[] | null };
+
+/**
+ * Topics near a query, in one language (`en`, `es`: the endpoint does not
+ * expand `*`): each topic's own name, then its subtopics, without repeats.
+ * Each is a word to search verses with; there is no verses-by-topic-id call.
+ */
+export async function searchTopics(
+  query: string,
+  languageId: string,
+  fetchImpl?: Fetch,
+): Promise<string[]> {
+  const q = query.trim().slice(0, SEARCH_QUERY_MAX);
+  if (q === '') return [];
+  const reply = await request<YvTopicSearch>(
+    '/search-topics',
+    { query: q, 'language_ranges[]': [languageId] },
+    { fetchImpl },
+  );
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const topic of reply?.topics ?? []) {
+    for (const text of [topic.text, ...(topic.subtopics ?? [])]) {
+      const word = (text ?? '').trim();
+      const key = word.toLowerCase();
+      if (word === '' || seen.has(key)) continue;
+      seen.add(key);
+      out.push(word);
+    }
+  }
+  return out;
+}
+
+type YvVerseOfTheDay = { day?: number; passage_id?: string };
+
+/**
+ * The year's verse-of-the-day calendar (one passage per day, the same for
+ * every version) as ranges: some 366 verses chosen to stand on their own,
+ * which is what a random pick wants. Days whose passage the canon or a
+ * single chapter cannot hold are left out.
+ */
+export async function fetchVerseOfTheDays(fetchImpl?: Fetch): Promise<RefRange[]> {
+  const reply = await request<{ data?: YvVerseOfTheDay[] | null }>(
+    '/verse-of-the-days',
+    {},
+    { fetchImpl },
+  );
+  return (reply?.data ?? [])
+    .map((d) => parsePassageId(d.passage_id ?? ''))
+    .filter((r): r is RefRange => r !== null);
 }
 
 /** A whole chapter, as verses. The API serves a chapter as one passage. */

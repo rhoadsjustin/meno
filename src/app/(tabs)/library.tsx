@@ -15,6 +15,7 @@ import { Card } from '@/components/card';
 import { useContentLayout } from '@/components/content-layout';
 import { FoldAwareRow } from '@/components/fold-aware-row';
 import { MIN_TOUCH_TARGET } from '@/components/button';
+import { TextLink } from '@/components/text-link';
 import { Unavailable } from '@/components/unavailable';
 import { Screen } from '@/components/screen';
 import { SectionHeader } from '@/components/section-header';
@@ -203,6 +204,7 @@ export default function LibraryScreen() {
             title={t('emptyInProgressTitle')}
             message={t('emptyInProgressBody')}
             action={{ label: t('addPassage'), onPress: () => router.push('/goal-wizard') }}
+            secondaryAction={{ label: t('findVerse'), onPress: () => router.push('/discover') }}
           />
         </Card>
       )}
@@ -219,6 +221,10 @@ export default function LibraryScreen() {
             {t('addPassage')}
           </Text>
         </Pressable>
+      )}
+      {loaded && active.length > 0 && (
+        // A quieter way in beside Add passage: search, topics, a random verse.
+        <TextLink label={t('findVerse')} disclosure onPress={() => router.push('/discover')} />
       )}
     </>
   );

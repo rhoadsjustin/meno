@@ -41,16 +41,19 @@ function wholeNumber(value: unknown): number | null {
 }
 
 /**
- * The single settled verse a link asked the wizard to open on (the reader's
- * "Memorize this…", docs/07 §6), or null when any part is missing or names
- * nothing in the canon. The values are route params, so nothing about them
- * is trusted. A verse past the chapter's real end is pulled back by
- * `clampToChapter` once the chapter has loaded.
+ * The settled verse (or verses of one chapter, with `endVerse`) a link asked
+ * the wizard to open on (the reader's "Memorize this…", a search result;
+ * docs/07 §6), or null when any part is missing or names nothing in the
+ * canon. The values are route params, so nothing about them is trusted: an
+ * `endVerse` that is not a later verse is ignored. A verse past the
+ * chapter's real end is pulled back by `clampToChapter` once the chapter has
+ * loaded.
  */
 export function selectionFromParams(params: {
   bookId?: unknown;
   chapter?: unknown;
   verse?: unknown;
+  endVerse?: unknown;
 }): PassageSelection | null {
   const { bookId } = params;
   if (typeof bookId !== 'string' || !isValidBookId(bookId)) return null;
@@ -59,7 +62,12 @@ export function selectionFromParams(params: {
   if (chapter === null || verse === null) return null;
   if (chapter > getBook(bookId).chapters || verse > LONGEST_CHAPTER) return null;
   const point = { chapter, verse };
-  return { bookId, start: point, end: point, open: false };
+  const endVerse = wholeNumber(params.endVerse);
+  const end =
+    endVerse !== null && endVerse > verse && endVerse <= LONGEST_CHAPTER
+      ? { chapter, verse: endVerse }
+      : point;
+  return { bookId, start: point, end, open: false };
 }
 
 /** Whether two selections name the same verses, whether or not a range is still open. */
