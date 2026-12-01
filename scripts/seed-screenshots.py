@@ -185,9 +185,11 @@ def main():
             )
             m += 2
 
+    # whatsNewVersion: newer than any announcement, so no What's New sheet
+    # opens over a seeded Today (src/services/announcements).
     cur.executemany(
         "INSERT INTO settings VALUES (?,?)",
-        [("onboardingDone", "true"), ("focusGoalId", PHIL)],
+        [("onboardingDone", "true"), ("whatsNewVersion", "9999.0.0"), ("focusGoalId", PHIL)],
     )
     con.commit()
     con.close()

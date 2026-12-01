@@ -120,6 +120,30 @@ export async function dismissRecapCard(year: number, which: RecapCardDismissal):
   await writeFlag(`wrappedCardDismissed:${year}`, which);
 }
 
+/**
+ * What's New (services/announcements): the app version announcements were
+ * last settled at, and the ids already shown. Both absent on a database that
+ * predates the feature.
+ */
+export type AnnouncementState = { version: string | null; seen: string[] };
+
+export async function announcementState(): Promise<AnnouncementState> {
+  const [version, raw] = await Promise.all([readFlag('whatsNewVersion'), readFlag('whatsNewSeen')]);
+  let seen: string[] = [];
+  try {
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (Array.isArray(parsed)) seen = parsed.filter((id): id is string => typeof id === 'string');
+  } catch {
+    // Unreadable: nothing is taken as seen, so the worst case is one repeat.
+  }
+  return { version: version ?? null, seen };
+}
+
+export async function saveAnnouncementState(state: { version: string; seen: string[] }): Promise<void> {
+  await writeFlag('whatsNewSeen', JSON.stringify(state.seen));
+  await writeFlag('whatsNewVersion', state.version);
+}
+
 async function readFlag(key: string): Promise<string | undefined> {
   const rows = await db.select().from(tables.settings).where(eq(tables.settings.key, key)).limit(1);
   return rows[0]?.value;

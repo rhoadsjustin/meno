@@ -14,6 +14,7 @@ import { ReminderStatusList } from '@/features/reminders/ReminderStatusList';
 import { useReminderStatus } from '@/features/reminders/useReminderStatus';
 import { PRIVACY_POLICY_URL, SUPPORT_URL } from '@/features/settings/links';
 import { SettingsBlock, SettingsRow, SettingsSection } from '@/features/settings/SettingsList';
+import { allAnnouncements } from '@/services/announcements';
 import { availableTranslations } from '@/services/bible';
 import { loadLockConfig, lockEventCounts, saveLockConfig } from '@/services/db/repos/lock';
 import { isLockAvailable, killSwitch } from '@/services/lock';
@@ -122,6 +123,7 @@ export default function SettingsScreen() {
   const appVersion = Constants.expoConfig?.version ?? '';
 
   const lockAvailable = isLockAvailable();
+  const hasAnnouncements = allAnnouncements().length > 0;
 
   const rows = (
     <>
@@ -271,6 +273,15 @@ export default function SettingsScreen() {
               : appVersion
           }
         />
+        {hasAnnouncements && (
+          <SettingsRow
+            label={t('about.whatsNew')}
+            disclosure="chevron"
+            accessibilityHint={t('about.whatsNewHint')}
+            onPress={() => router.push('/whats-new')}
+            testID="settings-whats-new"
+          />
+        )}
         <SettingsRow
           accessibilityRole="link"
           label={t('about.privacy')}

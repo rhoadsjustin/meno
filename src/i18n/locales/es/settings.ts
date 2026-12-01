@@ -40,6 +40,8 @@ export default {
   about: {
     title: 'Acerca de',
     version: 'Versión',
+    whatsNew: 'Novedades',
+    whatsNewHint: 'Muestra lo que agregaron las últimas actualizaciones',
     updatedVersion: '{{version}}, actualizada el {{date}}',
     privacy: 'Política de privacidad',
     support: 'Soporte',

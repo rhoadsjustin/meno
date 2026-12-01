@@ -10,6 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { ReservedRegionsProvider } from '@modules/reserved-regions';
 import { applyDeviceLocale } from '@/i18n/device';
+import { settleAnnouncementBaseline } from '@/services/announcements';
 import { useTranslation } from '@/i18n/react';
 import { fillPlaceholders, loadCatalog, purgeUnreferencedText } from '@/services/bible';
 import { useMigrations } from '@/services/db';
@@ -150,6 +151,9 @@ function RootLayout() {
 
   useEffect(() => {
     if (!success) return;
+    // What's New: tell a first launch from an update now, before onboarding
+    // or a first passage makes a new install look like a returning one.
+    void settleAnnouncementBaseline();
     // Notification taps deep-link into the right screen.
     const responseSub = Notifications.addNotificationResponseReceivedListener((response) => {
       const url = response.notification.request.content.data?.url;
@@ -238,6 +242,7 @@ function RootLayout() {
             native bar in-page (ScreenHeader + Stack.Toolbar). */}
               <Stack.Screen name="challenge" options={{ presentation: 'modal', title: '' }} />
               <Stack.Screen name="help" options={{ presentation: 'modal', title: '' }} />
+              <Stack.Screen name="whats-new" options={{ presentation: 'modal', title: '' }} />
               {/* Opened from the goal wizard (itself a sheet); hands its
             choice back through features/goals/translation-choice. */}
               <Stack.Screen

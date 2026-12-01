@@ -169,9 +169,11 @@ def main():
         cur.execute("INSERT INTO badges VALUES (?,?,?)", (f"b{i}", code, ms(day, 20)))
 
     cur.execute("INSERT INTO streaks VALUES (1,?,?,?,1,0)", (3, 12, days[-1].isoformat()))
+    # whatsNewVersion: newer than any announcement, so no What's New sheet
+    # opens over a seeded Today (src/services/announcements).
     cur.executemany(
         "INSERT INTO settings VALUES (?,?)",
-        [("onboardingDone", "true"), ("wrappedPreview", "true"), ("focusGoalId", p["goals"][-1][0])],
+        [("onboardingDone", "true"), ("wrappedPreview", "true"), ("whatsNewVersion", "9999.0.0"), ("focusGoalId", p["goals"][-1][0])],
     )
     con.commit()
     con.close()
