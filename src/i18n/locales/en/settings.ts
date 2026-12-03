@@ -40,6 +40,8 @@ export default {
   about: {
     title: 'About',
     version: 'Version',
+    whatsNew: 'What’s new',
+    whatsNewHint: 'Shows what recent updates added',
     // The Version row's value when an over-the-air update is running.
     updatedVersion: '{{version}}, updated {{date}}',
     privacy: 'Privacy policy',

@@ -43,6 +43,7 @@ import { useStartStarter } from '@/features/goals/useStartStarter';
 import { TierLadder } from '@/features/practice/TierLadder';
 import { ReminderPrompt } from '@/features/reminders/ReminderPrompt';
 import { RecapTodayCard, useRecapOffer } from '@/features/wrapped/RecapEntry';
+import { presentWhatsNewOnce } from '@/features/whats-new/present';
 import {
   formatRange,
   getPassage,
@@ -147,6 +148,8 @@ export default function TodayScreen() {
           return;
         }
       }
+      // Past onboarding: what an update added, once (features/whats-new).
+      void presentWhatsNewOnce(isCancelled);
       const streakNow = await currentStreakDisplay();
       const due = await countDueReviews();
       if (!isCancelled()) setDueCount(due);

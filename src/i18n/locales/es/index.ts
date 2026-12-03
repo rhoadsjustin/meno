@@ -22,6 +22,7 @@ import app from './app';
 import wrapped from './wrapped';
 import siri from './siri';
 import advent from './advent';
+import whatsNew from './whatsNew';
 
 export default {
   common,
@@ -45,4 +46,5 @@ export default {
   wrapped,
   siri,
   advent,
+  whatsNew,
 } satisfies Catalog<typeof en>;
