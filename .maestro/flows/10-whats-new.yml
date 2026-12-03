@@ -1,0 +1,101 @@
+# What's New (src/features/whats-new). A fresh install is told nothing: the
+# sheet must not open over Today after onboarding. Settings reopens it, and
+# from there the flow pages through, follows a page's link into the app, and
+# leaves by Done and by Close.
+# The sheet opening by itself after an update needs an older install's
+# settings, which a flow can't seed; that rule is unit-tested in
+# src/services/announcements/__tests__/unseen.test.ts.
+# Written to pass on a regular iPhone and on the iPhone Duo's cover and inner
+# panels: anything that can fall below the fold on a short window is scrolled
+# to, never assumed.
+appId: com.rhoadsdev.meno
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: true
+- runFlow: ../helpers/complete-onboarding.yml
+# Today, with no sheet over it.
+- assertNotVisible: "A better reader"
+- assertNotVisible:
+    id: "whats-new-next"
+
+# Settings → What's new.
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element:
+      id: "settings-whats-new"
+    direction: DOWN
+- tapOn:
+    id: "settings-whats-new"
+- extendedWaitUntil:
+    visible: "A better reader"
+    timeout: 10000
+# The page control says where you are (label and value merge into one element).
+- assertVisible: ".*1 of 2.*"
+- assertVisible:
+    id: "whats-new-next"
+    text: "Next"
+
+# Next brings the second page; the button becomes Done on the last one.
+- tapOn:
+    id: "whats-new-next"
+- extendedWaitUntil:
+    visible: ".*2 of 2.*"
+    timeout: 5000
+- assertVisible: "Stats that show the habit"
+- assertVisible:
+    id: "whats-new-next"
+    text: "Done"
+
+# The page's link closes the sheet and opens the feature.
+- scrollUntilVisible:
+    element:
+      id: "whats-new-action-stats19"
+    direction: DOWN
+- tapOn:
+    id: "whats-new-action-stats19"
+- extendedWaitUntil:
+    visible: ".*day streak.*"
+    timeout: 10000
+- assertNotVisible:
+    id: "whats-new-next"
+
+# Reopen: it starts from the first page again, and Done on the last page closes it.
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element:
+      id: "settings-whats-new"
+    direction: DOWN
+- tapOn:
+    id: "settings-whats-new"
+- extendedWaitUntil:
+    visible: ".*1 of 2.*"
+    timeout: 10000
+- tapOn:
+    id: "whats-new-next"
+- extendedWaitUntil:
+    visible: ".*2 of 2.*"
+    timeout: 5000
+- tapOn:
+    id: "whats-new-next"
+- extendedWaitUntil:
+    notVisible:
+      id: "whats-new-next"
+    timeout: 10000
+- assertVisible:
+    id: "settings-whats-new"
+
+# Close, in the bar, leaves from any page.
+- tapOn:
+    id: "settings-whats-new"
+- extendedWaitUntil:
+    visible: "A better reader"
+    timeout: 10000
+- tapOn: "Close"
+- extendedWaitUntil:
+    notVisible:
+      id: "whats-new-next"
+    timeout: 10000
+- assertVisible:
+    id: "settings-whats-new"
