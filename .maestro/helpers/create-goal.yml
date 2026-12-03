@@ -18,3 +18,12 @@ appId: com.rhoadsdev.meno
 - extendedWaitUntil:
     visible: "Start John 1:1.*"
     timeout: 10000
+# Reaching "Choose my own passage" scrolled Today, and with seasonal cards
+# under the practice card the page is tall enough to stay scrolled: the title
+# row, with the Add passage button, is then under the status bar. Back to
+# the top, so the flows that follow find Today as a user opens it.
+- swipe:
+    direction: DOWN
+- extendedWaitUntil:
+    visible: "Start John 1:1.*"
+    timeout: 10000
