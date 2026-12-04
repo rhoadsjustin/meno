@@ -16,7 +16,6 @@ tags:
     clearState: true
 - runFlow: ../helpers/complete-onboarding.yml
 # Today, with no sheet over it.
-- assertNotVisible: "A better reader"
 - assertNotVisible:
     id: "whats-new-next"
 
@@ -29,24 +28,38 @@ tags:
 - tapOn:
     id: "settings-whats-new"
 - extendedWaitUntil:
-    visible: "A better reader"
+    visible:
+      id: "whats-new-next"
     timeout: 10000
-# The page control says where you are (label and value merge into one element).
-- assertVisible: ".*1 of 2.*"
+# The page control says where you are (label and value merge into one
+# element). The catalog grows with each release, so the flow never counts on
+# how many pages there are or which comes first.
+- assertVisible: ".*1 of [0-9]+.*"
 - assertVisible:
     id: "whats-new-next"
     text: "Next"
 
-# Next brings the second page; the button becomes Done on the last one.
+# Next brings the second page...
 - tapOn:
     id: "whats-new-next"
 - extendedWaitUntil:
-    visible: ".*2 of 2.*"
+    visible: ".*2 of [0-9]+.*"
     timeout: 5000
-- assertVisible: "Stats that show the habit"
+# ...and so on to the last one, where the button becomes Done. The oldest
+# entry is last, and that is the 1.9 Stats page.
+- repeat:
+    while:
+      visible:
+        id: "whats-new-next"
+        text: "Next"
+    commands:
+      - tapOn:
+          id: "whats-new-next"
+      - waitForAnimationToEnd
 - assertVisible:
     id: "whats-new-next"
     text: "Done"
+- assertVisible: "Stats that show the habit"
 
 # The page's link closes the sheet and opens the feature.
 - scrollUntilVisible:
@@ -70,13 +83,17 @@ tags:
 - tapOn:
     id: "settings-whats-new"
 - extendedWaitUntil:
-    visible: ".*1 of 2.*"
+    visible: ".*1 of [0-9]+.*"
     timeout: 10000
-- tapOn:
-    id: "whats-new-next"
-- extendedWaitUntil:
-    visible: ".*2 of 2.*"
-    timeout: 5000
+- repeat:
+    while:
+      visible:
+        id: "whats-new-next"
+        text: "Next"
+    commands:
+      - tapOn:
+          id: "whats-new-next"
+      - waitForAnimationToEnd
 - tapOn:
     id: "whats-new-next"
 - extendedWaitUntil:
@@ -90,7 +107,7 @@ tags:
 - tapOn:
     id: "settings-whats-new"
 - extendedWaitUntil:
-    visible: "A better reader"
+    visible: ".*1 of [0-9]+.*"
     timeout: 10000
 - tapOn: "Close"
 - extendedWaitUntil:
