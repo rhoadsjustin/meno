@@ -3,6 +3,7 @@ import type en from '@/i18n/locales/en';
 
 import common from './common';
 import books from './books';
+import bookAbbr from './bookAbbr';
 import today from './today';
 import library from './library';
 import stats from './stats';
@@ -27,6 +28,7 @@ import whatsNew from './whatsNew';
 export default {
   common,
   books,
+  bookAbbr,
   today,
   library,
   stats,

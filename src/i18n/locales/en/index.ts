@@ -1,6 +1,7 @@
 /** Every namespace, keyed by name. Add a namespace here and in es/index.ts. */
 import common from './common';
 import books from './books';
+import bookAbbr from './bookAbbr';
 import today from './today';
 import library from './library';
 import stats from './stats';
@@ -25,6 +26,7 @@ import whatsNew from './whatsNew';
 export default {
   common,
   books,
+  bookAbbr,
   today,
   library,
   stats,

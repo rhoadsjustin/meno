@@ -10,7 +10,7 @@ import type { Language } from '@/i18n';
 export type LocalizedName = { language: Language; name: string };
 
 /** Ways to say the number in "1 Samuel", by language, for 1, 2 and 3. */
-const ORDINALS: Record<Language, readonly (readonly string[])[]> = {
+const ORDINALS: Partial<Record<Language, readonly (readonly string[])[]>> = {
   en: [
     ['1', '1st', 'first'],
     ['2', '2nd', 'second'],
@@ -24,7 +24,10 @@ const ORDINALS: Record<Language, readonly (readonly string[])[]> = {
 };
 
 /** Joining words between the number and the name ("1ra de Juan"). */
-const JOINERS: Record<Language, readonly string[]> = { en: [''], es: ['', 'de'] };
+const JOINERS: Partial<Record<Language, readonly string[]>> = { en: [''], es: ['', 'de'] };
+
+/** A language with no entry above is still understood with the bare digit. */
+const DIGITS = [['1'], ['2'], ['3']] as const;
 
 /** Common names the catalogs don't carry: singulars and other titles. */
 const EXTRA: Record<string, readonly string[]> = {
@@ -71,8 +74,8 @@ export function bookAliases(bookId: string, names: readonly LocalizedName[]): st
     const numbered = /^([123]) (.+)$/.exec(name);
     if (!numbered) continue;
     const base = numbered[2];
-    for (const ordinal of ORDINALS[language][Number(numbered[1]) - 1]) {
-      for (const joiner of JOINERS[language]) {
+    for (const ordinal of (ORDINALS[language] ?? DIGITS)[Number(numbered[1]) - 1]) {
+      for (const joiner of JOINERS[language] ?? ['']) {
         add([ordinal, joiner, base].filter(Boolean).join(' '));
       }
     }

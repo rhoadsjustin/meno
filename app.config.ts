@@ -2,6 +2,15 @@ import type { ExpoConfig } from 'expo/config';
 
 // The Expo config loader can't import sibling .ts modules, so the two
 // surface colors are duplicated from src/theme/palette.ts — keep in sync.
+// The UI languages: one list for the native string tables here, src/i18n and
+// the tests (docs/13 §4). English is the source language and has no table.
+// Adding a language is native config: bump `version` below.
+const languages: string[] = (
+  require('./locales/languages.json') as { languages: { code: string }[] }
+).languages
+  .map((l) => l.code)
+  .filter((code) => code !== 'en');
+
 const surfaceLight = '#FBFAF7'; // vellum
 const surfaceDark = '#10131A'; // night lapis-black
 
@@ -55,10 +64,8 @@ const config: ExpoConfig = {
   userInterfaceStyle: 'automatic',
   // Native strings (permission prompts, home-screen name) per language;
   // UI copy lives in src/i18n. A language listed here also shows up in
-  // iOS Settings → Meno → Language. Keep in sync with SUPPORTED_LANGUAGES.
-  locales: {
-    es: './locales/es.json',
-  },
+  // iOS Settings → Meno → Language. From locales/languages.json.
+  locales: Object.fromEntries(languages.map((code) => [code, `./locales/${code}.json`])),
   ios: {
     bundleIdentifier: bundleId,
     appleTeamId: 'Z8825H46UN',
@@ -72,7 +79,7 @@ const config: ExpoConfig = {
       ITSAppUsesNonExemptEncryption: false,
       // English is the source language; Spanish ships from locales/.
       CFBundleDevelopmentRegion: 'en',
-      CFBundleLocalizations: ['en', 'es'],
+      CFBundleLocalizations: ['en', ...languages],
       // ITMS-90683: a bundled image framework references the Photos APIs,
       // so Apple requires the read string even though Meno never reads
       // photos. The add string is real since 1.7: "Save Image" on a Year in
@@ -167,9 +174,9 @@ const config: ExpoConfig = {
         copyToTargetFolder: false,
       },
     ],
-    // Spanish for the widget gallery + Edit Widget sheet strings below
-    // (locales/widget/es.json). Must stay above expo-widgets.
-    ['./plugins/withWidgetLocalizations', { languages: ['es'] }],
+    // Translations of the widget gallery + Edit Widget sheet strings below
+    // (locales/widget/<lang>.json). Must stay above expo-widgets.
+    ['./plugins/withWidgetLocalizations', { languages }],
     [
       'expo-widgets',
       {
