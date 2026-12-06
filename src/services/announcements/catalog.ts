@@ -14,7 +14,7 @@
  *      art.ts and its spoken description under `art.<key>` in both locales.
  *   4. Optional button: `action` with a label key from `actions` in the
  *      locales and the route it opens, e.g.
- *        { id: 'findVerse', version: '1.10.0', art: 'findVerse', action: { label: 'tryIt', href: '/discover' } },
+ *        { id: 'findVerse110', version: '1.10.0', art: 'findVerse', action: { label: 'tryIt', href: '/discover' } },
  */
 import type en from '@/i18n/locales/en/whatsNew';
 import type { AnnouncementMeta } from '@/services/announcements/unseen';
@@ -37,6 +37,12 @@ export type Announcement = AnnouncementMeta & {
 };
 
 export const announcements: readonly Announcement[] = [
+  {
+    id: 'findVerse110',
+    version: '1.10.0',
+    art: 'findVerse',
+    action: { label: 'tryIt', href: '/discover' },
+  },
   {
     id: 'reader19',
     version: '1.9.0',

@@ -25,6 +25,10 @@ export type Art = {
 /* The two below are crops of the 1.9 store captures (promo/public/img/v19):
    light mode, English. Verse text in them is WEB (public domain). */
 export const art: Record<AnnouncementArt, Art> = {
+  // Find a verse on a fresh install: the suggested verse is WEB.
+  findVerse: {
+    source: require('@/assets/images/whats-new/find-verse.webp'),
+  },
   reader: {
     source: require('@/assets/images/whats-new/reader.webp'),
   },
