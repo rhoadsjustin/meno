@@ -62,6 +62,16 @@ adding one line to `CUTS` in `src/Root.tsx`.
   file is the still for a feed post and a Story; `npm run still:whatsnew` renders its last
   frame in both shapes.
 
+- **FindVerse** (`src/FindVerse.tsx`, 19s): the 1.10 release and its campaign (docs/12), in
+  English and Spanish from one scene list; the words for both are in `src/findVerseCopy.ts`.
+  The cut and **FindVerseCard** (its still) need captures of the 1.10 build per language in
+  `public/img/v110/<en|es>/` (`discover`, `topic`, `memorize`; docs/12 §5), which are not
+  taken yet. **VerseFor** and **VerseForEnd** are the "A verse for…" topic cards and the
+  carousel's last slide: words only, a topic and a reference with no Scripture text, so they
+  render without captures. These compositions take `locale` (and `topic`) as props;
+  `scripts/find-verse.mjs` bundles once and renders every language, topic and shape into
+  `out/find-verse/<locale>/`.
+
 ```bash
 npm install
 npm run music          # build the soundtracks first (see Assets)
@@ -76,6 +86,8 @@ npm run render:advent:reel # -> out/meno-advent-9x16.mp4
 npm run render:whatsnew      # -> out/meno-1.9.mp4
 npm run render:whatsnew:reel # -> out/meno-1.9-9x16.mp4
 npm run still:whatsnew       # -> out/meno-1.9-post.png, out/meno-1.9-story.png
+npm run still:versefor       # -> out/find-verse/<en|es>/verse-for-<topic>-{post,story}.png
+npm run render:findverse     # -> out/find-verse/<en|es>/meno-1.10*.mp4 and stills
 npm run typecheck
 ```
 

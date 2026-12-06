@@ -4,6 +4,14 @@ import { Composition } from 'remotion';
 import { Abide, ABIDE_FRAMES } from './Abide';
 import { Advent, ADVENT_FRAMES } from './Advent';
 import { Duo, DUO_FRAMES } from './Duo';
+import {
+  FIND_VERSE_FRAMES,
+  FindVerse,
+  FindVerseCard,
+  STILL_FRAMES,
+  VerseFor,
+  VerseForEnd,
+} from './FindVerse';
 import { FEED, FPS, REEL } from './layout';
 import { Promo, TOTAL_FRAMES } from './Promo';
 import { WHATS_NEW_CARD_FRAMES, WHATS_NEW_FRAMES, WhatsNew, WhatsNewCard } from './WhatsNew';
@@ -22,8 +30,52 @@ const CUTS: { id: string; component: React.FC; frames: number; reel: boolean }[]
   { id: 'WhatsNewCard', component: WhatsNewCard, frames: WHATS_NEW_CARD_FRAMES, reel: true },
 ];
 
+// The 1.10 campaign (docs/12) takes its language, and the topic cards their
+// topic, as props: `npm run render:findverse` and `npm run still:versefor`
+// pass them with --props. Each is registered in both shapes.
+const SHAPES = [
+  { suffix: '', size: FEED },
+  { suffix: '-9x16', size: REEL },
+] as const;
+
 export const RemotionRoot: React.FC = () => (
   <>
+    {SHAPES.map(({ suffix, size }) => (
+      <React.Fragment key={suffix}>
+        <Composition
+          id={`FindVerse${suffix}`}
+          component={FindVerse}
+          durationInFrames={FIND_VERSE_FRAMES}
+          fps={FPS}
+          defaultProps={{ locale: 'en' as const }}
+          {...size}
+        />
+        <Composition
+          id={`FindVerseCard${suffix}`}
+          component={FindVerseCard}
+          durationInFrames={STILL_FRAMES}
+          fps={FPS}
+          defaultProps={{ locale: 'en' as const }}
+          {...size}
+        />
+        <Composition
+          id={`VerseFor${suffix}`}
+          component={VerseFor}
+          durationInFrames={STILL_FRAMES}
+          fps={FPS}
+          defaultProps={{ locale: 'en' as const, topic: 'anxiety' as const }}
+          {...size}
+        />
+        <Composition
+          id={`VerseForEnd${suffix}`}
+          component={VerseForEnd}
+          durationInFrames={STILL_FRAMES}
+          fps={FPS}
+          defaultProps={{ locale: 'en' as const }}
+          {...size}
+        />
+      </React.Fragment>
+    ))}
     {CUTS.map((cut) => (
       <React.Fragment key={cut.id}>
         <Composition
