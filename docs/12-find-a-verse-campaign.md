@@ -67,8 +67,7 @@ ranks its own results and may list others first.
 | **After Jan 31** | The series continues as the evergreen post when nothing else is due | Same |
 
 Spanish goes out a day after English so each post has its own day and the
-weekly check (11 §9) can tell the two apart. Whether Spanish shares the
-English accounts is open (§8 Q3).
+weekly check (11 §9) can tell the two apart. Spanish shares the English accounts (§8 Q3).
 
 ## 4. Spanish
 
@@ -179,11 +178,11 @@ Spanish posts move Spanish-speaking countries.
 
 | # | Question | Why it matters |
 |---|---|---|
-| Q1 | Who gives the Spanish a native read? | Nothing in Spanish is posted before it. |
+| Q1 | ~~Who gives the Spanish a native read?~~ **The owner** (2026-12-06). | Nothing in Spanish is posted before it. |
 | Q2 | The twelve references (§2): any to change? | They are this plan's choices, not the app's. |
-| Q3 | Spanish on the same Instagram and Facebook accounts, or its own? | Same accounts cost nothing and keep one audience; a mixed feed can put off both. Recommended: same accounts for now, a day apart, and revisit on the January numbers. |
+| Q3 | ~~Spanish on the same Instagram and Facebook accounts, or its own?~~ **Same accounts** (owner, 2026-12-06), a day apart. | Revisit on the January numbers if the mixed feed puts either audience off. |
 | Q4 | Which Spanish version may appear in a promo video, if any? | Decides whether the Spanish cut shows verse text or only the topic and search screens (§4). |
-| Q5 | Captures (§5): owner's Mac, or a session with the simulator attached? | F1 and F2 cannot be rendered without them. |
+| Q5 | ~~Captures (§5): owner's Mac, or a session?~~ **A session with the simulator** (owner, 2026-12-06). | F1 and F2 cannot be rendered without them. A cloud session can only do it once the Mac offers the `meno` folder to it. |
 
 ## 9. Owner-only tasks
 
