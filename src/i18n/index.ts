@@ -30,6 +30,12 @@ export type LanguageInfo = {
   store: readonly string[];
   /** 'machine-draft' copy has not been read by a native speaker (docs/13 §7). */
   review: 'native' | 'machine-draft';
+  /**
+   * False for a draft: its catalog is in the repo and tested, but it is not
+   * registered in src/i18n/locales/index.ts, declared to iOS or listed in
+   * store.config.json.
+   */
+  enabled: boolean;
   /** Right-to-left script. No language sets it yet (docs/13 §6). */
   rtl?: boolean;
 };
@@ -68,45 +74,52 @@ export const resources = each<Strings>((lng) => {
   return (onAndroid ? overlay(strings, android) : strings) as unknown as Strings;
 });
 
-/** The plural rule of a UI language (English's when the registry names none). */
+/** The plural rule of a language in the registry (English's when it names none). */
 export function pluralRule(lng: string): PluralRule {
   const name = LANGUAGES.find((l) => l.code === lng)?.plural ?? 'one-other';
   return PLURAL_RULES[isPluralRuleName(name) ? name : 'one-other'];
 }
 
-export const i18n = createInstance();
+/**
+ * An i18next instance over `bundles` (language → catalog). The app's own is
+ * `i18n` below; the catalog tests build one per draft language.
+ */
+export function createI18n(bundles: Readonly<Record<string, Tree>>) {
+  const languages = Object.keys(bundles);
+  const instance = createInstance();
 
-void i18n.init({
-  resources,
-  lng: 'en',
-  fallbackLng: 'en',
-  supportedLngs: [...SUPPORTED_LANGUAGES],
-  ns: Object.keys(catalogs.en.strings),
-  defaultNS: 'common',
-  // React escapes for us; Scripture and references must render verbatim.
-  interpolation: { escapeValue: false },
-  returnNull: false,
-  initAsync: false,
-});
+  void instance.init({
+    resources: bundles as Record<string, Record<string, Tree>>,
+    lng: 'en',
+    fallbackLng: 'en',
+    supportedLngs: languages,
+    ns: Object.keys(catalogs.en.strings),
+    defaultNS: 'common',
+    // React escapes for us; Scripture and references must render verbatim.
+    interpolation: { escapeValue: false },
+    returnNull: false,
+    initAsync: false,
+  });
 
-// Plural forms come from src/i18n/plurals, not from the engine's Intl: where
-// Intl.PluralRules is missing i18next quietly uses English's rule for every
-// language. Only cardinals are used.
-{
-  const resolver = i18n.services.pluralResolver as unknown as {
+  // Plural forms come from src/i18n/plurals, not from the engine's Intl: where
+  // Intl.PluralRules is missing i18next quietly uses English's rule for every
+  // language. Only cardinals are used.
+  const resolver = instance.services.pluralResolver as unknown as {
     getRule: (code: string, options?: { ordinal?: boolean }) => unknown;
   };
   const engineRule = resolver.getRule.bind(resolver);
   resolver.getRule = (code, options) => {
-    const known = SUPPORTED_LANGUAGES.find((l) => l === code);
-    if (!known || options?.ordinal) return engineRule(code, options);
-    const rule = pluralRule(known);
+    if (!languages.includes(code) || options?.ordinal) return engineRule(code, options);
+    const rule = pluralRule(code);
     return {
       select: (count: number) => rule.select(Math.abs(Math.trunc(count))),
       resolvedOptions: () => ({ pluralCategories: [...rule.categories] }),
     };
   };
+  return instance;
 }
+
+export const i18n = createI18n(resources as unknown as Record<string, Tree>);
 
 export const t = i18n.t.bind(i18n);
 

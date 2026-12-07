@@ -11,11 +11,17 @@ import { describe, expect, it } from 'vitest';
 import config from '../../app.config';
 
 const root = join(__dirname, '..', '..');
-const registry: { source: string; languages: { code: string; store: string[] }[] } = JSON.parse(
+const registry: {
+  source: string;
+  languages: { code: string; store: string[]; enabled: boolean }[];
+} = JSON.parse(
   readFileSync(join(root, 'locales', 'languages.json'), 'utf8'),
 );
 const codes = registry.languages.map((l) => l.code);
 const translated = codes.filter((c) => c !== registry.source);
+/** Declared to iOS and bundled; the rest are drafts (docs/13 §7 D2). */
+const enabled = registry.languages.filter((l) => l.enabled).map((l) => l.code);
+const drafts = registry.languages.filter((l) => !l.enabled);
 
 const json = (path: string): Record<string, string> => JSON.parse(readFileSync(path, 'utf8'));
 const jsonFilesIn = (dir: string) =>
@@ -39,8 +45,9 @@ describe('UI language registry', () => {
   });
 
   it('is what app.config declares to iOS', () => {
-    expect(Object.keys(config.locales ?? {}).sort()).toEqual([...translated].sort());
-    expect(config.ios?.infoPlist?.CFBundleLocalizations).toEqual(codes);
+    expect(enabled[0]).toBe('en');
+    expect(Object.keys(config.locales ?? {}).sort()).toEqual(enabled.slice(1).sort());
+    expect(config.ios?.infoPlist?.CFBundleLocalizations).toEqual(enabled);
   });
 
   it('has a catalog folder per language, and no folder without an entry', () => {
@@ -65,10 +72,19 @@ describe('UI language registry', () => {
     expect(jsonFilesIn(join(root, 'locales', 'widget')).sort()).toEqual([...translated].sort());
   });
 
-  it('has an App Store listing for every store locale a language names', () => {
+  it('lists in store.config.json exactly the store locales of the enabled languages', () => {
     const store = JSON.parse(readFileSync(join(root, 'store.config.json'), 'utf8'));
-    const listed = Object.keys(store.apple.info).sort();
-    expect(listed).toEqual(registry.languages.flatMap((l) => l.store).sort());
+    expect(Object.keys(store.apple.info).sort()).toEqual(
+      registry.languages
+        .filter((l) => l.enabled)
+        .flatMap((l) => l.store)
+        .sort(),
+    );
+  });
+
+  it('keeps draft listings in store.drafts.json, out of what the owner pushes', () => {
+    const draft = JSON.parse(readFileSync(join(root, 'store.drafts.json'), 'utf8'));
+    expect(Object.keys(draft.apple.info).sort()).toEqual(drafts.flatMap((l) => l.store).sort());
   });
 
   it('keeps every catalog folder complete (same files as English)', () => {

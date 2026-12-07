@@ -43,7 +43,16 @@ describe('widget extension strings', () => {
     const i = pluginIndex('./plugins/withWidgetLocalizations');
     expect(i).toBeGreaterThanOrEqual(0);
     expect(i).toBeLessThan(pluginIndex('expo-widgets'));
-    expect(plugins[i][1].languages.sort()).toEqual(languages.sort());
+    // Draft languages (locales/languages.json, `enabled: false`) have a table
+    // here too, held to the same check below, but are not handed to the plugin.
+    const registry: { languages: { code: string; enabled: boolean }[] } = JSON.parse(
+      readFileSync(join(dir, '..', 'languages.json'), 'utf8'),
+    );
+    const enabled = registry.languages.filter((l) => l.enabled && l.code !== 'en').map((l) => l.code);
+    expect([...plugins[i][1].languages].sort()).toEqual(enabled.sort());
+    expect(registry.languages.map((l) => l.code).filter((c) => c !== 'en').sort()).toEqual(
+      [...languages].sort(),
+    );
   });
 
   it.each(languages)('%s translates exactly the strings app.config passes to expo-widgets', (lang) => {

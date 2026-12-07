@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  androidOverlays,
   applyLocale,
+  createI18n,
   i18n,
   LANGUAGES,
   locale,
@@ -10,7 +10,6 @@ import {
   overlay,
   pluralRule,
   resolveLanguage,
-  resources,
   SUPPORTED_LANGUAGES,
   t,
 } from '@/i18n';
@@ -32,21 +31,55 @@ const PLURAL_FORM = /_(zero|one|two|few|many|other)$/;
 const family = (key: string) => key.replace(PLURAL_FORM, '');
 const form = (key: string) => PLURAL_FORM.exec(key)?.[1] ?? null;
 
-const catalog = (lng: string) =>
-  new Map(leaves((resources as unknown as Record<string, Tree>)[lng]));
-const overlayOf = (lng: string) =>
-  new Map(leaves((androidOverlays as unknown as Record<string, Tree>)[lng]));
+/**
+ * Every language folder under src/i18n/locales, registered or not: a draft
+ * (`enabled: false` in locales/languages.json) is held to the same checks as
+ * a shipped language, so enabling one is only a registration.
+ */
+const glob = (
+  import.meta as unknown as {
+    glob: (pattern: string, options: { eager: true; import: 'default' }) => Record<string, Tree>;
+  }
+).glob;
+const byFolder = (modules: Record<string, Tree>) =>
+  new Map(Object.entries(modules).map(([path, tree]) => [path.split('/').at(-2) as string, tree]));
+const stringsByLanguage = byFolder(glob('../locales/*/index.ts', { eager: true, import: 'default' }));
+const androidByLanguage = byFolder(
+  glob('../locales/*/android.ts', { eager: true, import: 'default' }),
+);
+
+const tree = (source: Map<string, Tree>, lng: string) => {
+  const found = source.get(lng);
+  if (!found) throw new Error(`no catalog folder for ${lng}`);
+  return found;
+};
+const catalog = (lng: string) => new Map(leaves(tree(stringsByLanguage, lng)));
+const overlayOf = (lng: string) => new Map(leaves(tree(androidByLanguage, lng)));
 
 const en = catalog('en');
 /** English keys that are a form of a counted string. */
 const countedFamilies = new Set([...en.keys()].filter((k) => form(k)).map(family));
 const plainKeys = [...en.keys()].filter((k) => !form(k)).sort();
-const translated = SUPPORTED_LANGUAGES.filter((l) => l !== 'en');
+const all = LANGUAGES.map((l) => l.code);
+const translated = all.filter((l) => l !== 'en');
 
 describe('language registry (locales/languages.json)', () => {
-  it('lists exactly the languages that have a catalog, English first', () => {
-    expect(LANGUAGES.map((l) => l.code)).toEqual([...SUPPORTED_LANGUAGES]);
-    expect(SUPPORTED_LANGUAGES[0]).toBe('en');
+  it('lists exactly the languages that have a catalog folder, English first', () => {
+    expect([...all].sort()).toEqual([...stringsByLanguage.keys()].sort());
+    expect([...all].sort()).toEqual([...androidByLanguage.keys()].sort());
+    expect(all[0]).toBe('en');
+  });
+
+  it('registers the enabled languages in the app, and only those', () => {
+    expect(LANGUAGES.filter((l) => l.enabled).map((l) => l.code)).toEqual([...SUPPORTED_LANGUAGES]);
+  });
+
+  it('never enables a language that is still a machine draft without saying so', () => {
+    // Enabling a draft is the owner's call (docs/13 §7 D2): list it here when made.
+    const enabledDrafts: string[] = [];
+    expect(
+      LANGUAGES.filter((l) => l.enabled && l.review === 'machine-draft').map((l) => l.code),
+    ).toEqual(enabledDrafts);
   });
 
   it('gives every language a known plural rule, a name, store locales and a review status', () => {
@@ -75,6 +108,10 @@ describe('English catalog', () => {
 describe.each(translated)('%s catalog', (lng) => {
   const strings = catalog(lng);
   const forms = pluralRule(lng).categories;
+  const instance = createI18n({
+    en: tree(stringsByLanguage, 'en'),
+    [lng]: tree(stringsByLanguage, lng),
+  });
 
   it('has every English key and nothing else', () => {
     const keys = [...strings.keys()];
@@ -112,7 +149,7 @@ describe.each(translated)('%s catalog', (lng) => {
   it('renders every counted string for 0–25, 100 and 101 without falling back to English', () => {
     for (const base of countedFamilies) {
       const [ns, ...path] = base.split('.');
-      const fixed = i18n.getFixedT(lng, ns as 'common');
+      const fixed = instance.getFixedT(lng, ns as 'common');
       for (const count of [...Array(26).keys(), 100, 101]) {
         const chosen = `${base}_${pluralRule(lng).select(count)}`;
         const expected = strings.get(chosen);
@@ -155,7 +192,7 @@ describe('Android overlays', () => {
     expect(merged).toEqual({ a: { b: 'X', c: 'y' }, d: 'z' });
   });
 
-  it.each(SUPPORTED_LANGUAGES)('no %s Android string mentions the iPhone', (lng) => {
+  it.each(all)('no %s Android string mentions the iPhone', (lng) => {
     for (const [key, value] of overlayOf(lng)) {
       expect(value, key).not.toMatch(/iPhone/);
     }

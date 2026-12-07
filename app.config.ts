@@ -4,12 +4,14 @@ import type { ExpoConfig } from 'expo/config';
 // surface colors are duplicated from src/theme/palette.ts — keep in sync.
 // The UI languages: one list for the native string tables here, src/i18n and
 // the tests (docs/13 §4). English is the source language and has no table.
-// Adding a language is native config: bump `version` below.
+// A language with `enabled: false` is a draft: its files are in the repo and
+// tested, but it is not declared to iOS or bundled. Enabling one is native
+// config: bump `version` below.
 const languages: string[] = (
-  require('./locales/languages.json') as { languages: { code: string }[] }
+  require('./locales/languages.json') as { languages: { code: string; enabled: boolean }[] }
 ).languages
-  .map((l) => l.code)
-  .filter((code) => code !== 'en');
+  .filter((l) => l.enabled && l.code !== 'en')
+  .map((l) => l.code);
 
 const surfaceLight = '#FBFAF7'; // vellum
 const surfaceDark = '#10131A'; // night lapis-black

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { i18n, pluralRule, SUPPORTED_LANGUAGES } from '@/i18n';
+import { createI18n, LANGUAGES, pluralRule } from '@/i18n';
 import { PLURAL_RULES, type PluralRuleName } from '@/i18n/plurals';
 
 /**
@@ -46,7 +46,10 @@ describe('built-in plural rules', () => {
 });
 
 describe('i18next', () => {
-  it.each(SUPPORTED_LANGUAGES)(
+  const codes = LANGUAGES.map((l) => l.code);
+  const i18n = createI18n(Object.fromEntries(codes.map((code) => [code, {}])));
+
+  it.each(codes)(
     'takes %s plural forms from the built-in rule, not the engine',
     (lng) => {
       const resolver = i18n.services.pluralResolver as unknown as {

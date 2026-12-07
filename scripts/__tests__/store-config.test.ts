@@ -20,10 +20,21 @@ type Info = {
   marketingUrl?: string;
 };
 
-const store: { apple: { info: Record<string, Info> } } = JSON.parse(
-  readFileSync(join(__dirname, '..', '..', 'store.config.json'), 'utf8'),
-);
+type Store = { apple: { info: Record<string, Info> } };
+const read = (file: string): Store =>
+  JSON.parse(readFileSync(join(__dirname, '..', '..', file), 'utf8'));
+
+const store = read('store.config.json');
 const locales = Object.keys(store.apple.info);
+/**
+ * Listings for draft languages (docs/13 §7 D2): same shape and limits, kept
+ * out of store.config.json so `eas metadata:push` cannot publish unreviewed copy.
+ */
+const drafts = read('store.drafts.json');
+const all: [string, Info][] = [
+  ...Object.entries(store.apple.info),
+  ...Object.entries(drafts.apple.info),
+];
 
 /** App Store Connect's localization codes (Help → Reference → App Store localizations). */
 const APPLE_LOCALES = [
@@ -87,12 +98,12 @@ describe('store.config.json', () => {
     expect(locales).toContain('en-US');
   });
 
-  it('uses only App Store Connect locale codes', () => {
-    for (const locale of locales) expect(APPLE_LOCALES, locale).toContain(locale);
+  it('uses only App Store Connect locale codes, each once', () => {
+    for (const [locale] of all) expect(APPLE_LOCALES, locale).toContain(locale);
+    expect(new Set(all.map(([locale]) => locale)).size).toBe(all.length);
   });
 
-  describe.each(locales)('%s', (locale) => {
-    const info = store.apple.info[locale];
+  describe.each(all)('%s', (_locale, info) => {
 
     it('fills every field', () => {
       for (const key of [

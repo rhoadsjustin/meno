@@ -10,7 +10,7 @@ import type { Language } from '@/i18n';
 export type LocalizedName = { language: Language; name: string };
 
 /** Ways to say the number in "1 Samuel", by language, for 1, 2 and 3. */
-const ORDINALS: Partial<Record<Language, readonly (readonly string[])[]>> = {
+const ORDINALS: Readonly<Record<string, readonly (readonly string[])[]>> = {
   en: [
     ['1', '1st', 'first'],
     ['2', '2nd', 'second'],
@@ -21,10 +21,38 @@ const ORDINALS: Partial<Record<Language, readonly (readonly string[])[]>> = {
     ['2', '2da', '2a', '2do', '2o', 'segunda', 'segundo'],
     ['3', '3ra', '3a', '3ro', '3o', 'tercera', 'tercero', 'tercer'],
   ],
+  // Drafts (docs/13): in place for when the language is enabled.
+  pt: [
+    ['1', '1ª', '1a', '1º', '1o', 'primeira', 'primeiro'],
+    ['2', '2ª', '2a', '2º', '2o', 'segunda', 'segundo'],
+    ['3', '3ª', '3a', '3º', '3o', 'terceira', 'terceiro'],
+  ],
+  fr: [
+    ['1', '1er', '1re', '1ère', 'premier', 'première'],
+    ['2', '2e', '2ème', 'deuxième', 'second', 'seconde'],
+    ['3', '3e', '3ème', 'troisième'],
+  ],
+  de: [
+    ['1', '1.', 'erste', 'erster', 'erstes'],
+    ['2', '2.', 'zweite', 'zweiter', 'zweites'],
+    ['3', '3.', 'dritte', 'dritter', 'drittes'],
+  ],
+  it: [
+    ['1', '1ª', '1a', '1º', '1o', 'prima', 'primo'],
+    ['2', '2ª', '2a', '2º', '2o', 'seconda', 'secondo'],
+    ['3', '3ª', '3a', '3º', '3o', 'terza', 'terzo'],
+  ],
 };
 
-/** Joining words between the number and the name ("1ra de Juan"). */
-const JOINERS: Partial<Record<Language, readonly string[]>> = { en: [''], es: ['', 'de'] };
+/** Joining words between the number and the name ("1ra de Juan", "1 a Pedro"). */
+const JOINERS: Readonly<Record<string, readonly string[]>> = {
+  en: [''],
+  es: ['', 'de'],
+  pt: ['', 'de', 'a', 'aos'],
+  fr: ['', 'de', 'aux', 'à'],
+  de: ['', 'an die'],
+  it: ['', 'di', 'ai', 'a'],
+};
 
 /** A language with no entry above is still understood with the bare digit. */
 const DIGITS = [['1'], ['2'], ['3']] as const;
