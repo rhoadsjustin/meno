@@ -36,16 +36,21 @@ const form = (key: string) => PLURAL_FORM.exec(key)?.[1] ?? null;
  * (`enabled: false` in locales/languages.json) is held to the same checks as
  * a shipped language, so enabling one is only a registration.
  */
-const glob = (
-  import.meta as unknown as {
-    glob: (pattern: string, options: { eager: true; import: 'default' }) => Record<string, Tree>;
+declare global {
+  // Vitest's (Vite's) module glob; the app itself never uses it.
+  interface ImportMeta {
+    glob<T>(pattern: string, options: { eager: true; import: 'default' }): Record<string, T>;
   }
-).glob;
+}
+
 const byFolder = (modules: Record<string, Tree>) =>
   new Map(Object.entries(modules).map(([path, tree]) => [path.split('/').at(-2) as string, tree]));
-const stringsByLanguage = byFolder(glob('../locales/*/index.ts', { eager: true, import: 'default' }));
+// Vite replaces `import.meta.glob(...)` only when it is written out in full.
+const stringsByLanguage = byFolder(
+  import.meta.glob<Tree>('../locales/*/index.ts', { eager: true, import: 'default' }),
+);
 const androidByLanguage = byFolder(
-  glob('../locales/*/android.ts', { eager: true, import: 'default' }),
+  import.meta.glob<Tree>('../locales/*/android.ts', { eager: true, import: 'default' }),
 );
 
 const tree = (source: Map<string, Tree>, lng: string) => {

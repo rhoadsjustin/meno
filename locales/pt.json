@@ -1,0 +1,6 @@
+{
+  "NSMicrophoneUsageDescription": "O Meno usa o microfone para que você recite os versículos em voz alta. O áudio é processado neste dispositivo e nunca sai do seu telefone.",
+  "NSSpeechRecognitionUsageDescription": "O Meno transcreve sua recitação neste dispositivo para compará-la com o versículo. Nada é enviado a nenhum servidor.",
+  "NSPhotoLibraryUsageDescription": "O Meno não acessa sua fototeca. Este aviso é exigido por um framework de imagens incluído no app.",
+  "NSPhotoLibraryAddUsageDescription": "O Meno salva uma imagem na sua fototeca somente quando você escolhe Salvar imagem ao compartilhar."
+}
