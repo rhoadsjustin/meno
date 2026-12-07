@@ -172,7 +172,8 @@ export default {
     packMissing:
       'Para recitar, este telefone precisa do pacote de voz offline do idioma do versículo; assim, sua voz nunca sai do dispositivo. Baixe o pacote e tente de novo, ou digite.',
     packDownload: 'Baixar pacote de voz',
-    packDownloading: 'Baixando o pacote de voz. Tente de novo em um minuto, ou digite por enquanto.',
+    packDownloading:
+      'Baixando o pacote de voz. Tente de novo em um minuto, ou digite por enquanto.',
     unavailableLanguage:
       'Este iPhone não reconhece fala no idioma desta tradução; por isso, esta rodada é digitada.',
     unavailableOffline:

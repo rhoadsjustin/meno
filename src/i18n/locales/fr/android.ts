@@ -28,7 +28,8 @@ export default {
     reminders: {
       focusNote:
         'Ne pas déranger, le mode Coucher ou l’Économiseur de batterie peuvent encore les retenir. Meno ne voit aucun des trois.',
-      askNote: 'Ton téléphone te demandera si Meno peut envoyer des notifications. Touche Autoriser.',
+      askNote:
+        'Ton téléphone te demandera si Meno peut envoyer des notifications. Touche Autoriser.',
       blockedNote: 'Active Toutes les notifications de Meno et ils démarrent tout seuls.',
       openSettings: 'Ouvrir les Paramètres',
     },

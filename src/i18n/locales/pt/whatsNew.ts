@@ -23,7 +23,8 @@ export default {
     },
   },
   art: {
-    findVerse: 'Buscar um versículo, com um versículo sugerido e uma fileira de temas para explorar',
+    findVerse:
+      'Buscar um versículo, com um versículo sugerido e uma fileira de temas para explorar',
     reader: 'A leitura mostrando João 15, com números de versículo pequenos e botões de capítulo',
     stats:
       'A aba Progresso, com uma sequência de dias, a precisão em 30 dias e uma grade de dias de prática',

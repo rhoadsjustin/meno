@@ -80,8 +80,7 @@ export default {
     roundPassed: 'Turno superato',
     notQuiteMarked: 'Non ancora: le parole sfuggite sono segnate qui sotto',
     notQuiteRetry: 'Non ancora: riprova questo turno',
-    sealsTomorrowAlmost:
-      'La prova pulita di prima resta valida. Torna domani per sigillarlo.',
+    sealsTomorrowAlmost: 'La prova pulita di prima resta valida. Torna domani per sigillarlo.',
     sealsTomorrowPass: 'La prova pulita di oggi è acquisita. Torna domani per sigillarlo.',
     needsCleanPass:
       'Ci sei vicino, ma non conta per la memorizzazione: per sigillare {{reference}} serve una recitazione pulita. Riprova ora, oppure fermati per oggi.',

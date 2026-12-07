@@ -53,7 +53,8 @@ export default {
     steps: {
       goHome:
         'Va sur ton écran d’accueil. (Balaie vers le haut depuis le bord inférieur pour quitter Meno.)',
-      holdEmpty: 'Maintiens le doigt sur un endroit vide jusqu’à ce que les apps se mettent à bouger.',
+      holdEmpty:
+        'Maintiens le doigt sur un endroit vide jusqu’à ce que les apps se mettent à bouger.',
       tapEdit: 'Touche Modifier dans le coin supérieur gauche, puis touche Ajouter un widget.',
       search: 'Écris « Meno » dans le champ de recherche, puis touche Meno.',
       pickSize:

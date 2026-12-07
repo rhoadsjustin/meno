@@ -8,7 +8,8 @@ export default {
   welcome: {
     title: 'Lass das Wort in dir bleiben.',
     body: 'Meno hilft dir, Gottes Wort im Herzen zu bewahren: Wähle eine Passage, geh Schritt für Schritt vom Lesen zum Aufsagen und halte sie frisch – ein paar Minuten am Tag.',
-    dissolve: 'Während ein Vers sich im Gedächtnis festigt, löst sich sein Text auf dem Bildschirm auf.',
+    dissolve:
+      'Während ein Vers sich im Gedächtnis festigt, löst sich sein Text auf dem Bildschirm auf.',
   },
   notifications: {
     title: 'Erinnerungen einschalten?',

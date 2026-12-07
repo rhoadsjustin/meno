@@ -24,7 +24,8 @@ export default {
   },
   art: {
     findVerse: 'Trova un versetto, con un versetto suggerito e una fila di temi da esplorare',
-    reader: 'La lettura che mostra Giovanni 15, con piccoli numeri di versetto e pulsanti dei capitoli',
+    reader:
+      'La lettura che mostra Giovanni 15, con piccoli numeri di versetto e pulsanti dei capitoli',
     stats:
       'Il pannello Statistiche con i giorni di fila, la precisione in 30 giorni e una griglia dei giorni di esercizio',
   },

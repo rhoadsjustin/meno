@@ -2,7 +2,8 @@ import type { Catalog } from '@/i18n/catalog';
 import type en from '@/i18n/locales/en/siri';
 
 export default {
-  unparsed: 'Ich habe keine Bibelstelle verstanden. Versuch es zum Beispiel mit Johannes 3, Vers 16.',
+  unparsed:
+    'Ich habe keine Bibelstelle verstanden. Versuch es zum Beispiel mit Johannes 3, Vers 16.',
   noChapter: 'Welches Kapitel und welcher Vers aus {{book}}?',
   chapterOutOfRange: '{{book}} hat dieses Kapitel nicht.',
   notFound: 'Ich konnte {{ref}} in der {{abbrev}} nicht finden.',

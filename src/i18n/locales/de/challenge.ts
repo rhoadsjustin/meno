@@ -31,8 +31,7 @@ export default {
     unknownTranslation:
       'Diese Challenge nutzt eine Übersetzung, die diese Version von Meno nicht kennt.',
     passageNotFound: 'Diese Challenge verweist auf eine Passage, die Meno nicht findet.',
-    multipleBooks:
-      'Diese Challenge reicht über mehrere Bücher – das unterstützt Meno noch nicht.',
+    multipleBooks: 'Diese Challenge reicht über mehrere Bücher – das unterstützt Meno noch nicht.',
   },
   share: {
     message:

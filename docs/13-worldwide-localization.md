@@ -2,7 +2,7 @@
 
 Goal (owner, 2026-12-06): Meno should serve all 175 App Store countries and regions it is distributed to. Today the app is English and Spanish.
 
-Status: **plan + plumbing landed; language list awaits the owner (§7). No bulk translation has been done.**
+Status: **plumbing landed; tier 1 (Portuguese, French, German, Italian) is machine-drafted and not enabled (§9). The owner's decisions of 2026-12-06 are in §7.**
 
 What was and was not checked for this plan:
 
@@ -141,24 +141,30 @@ Details behind the table:
 - **Duo gate** applies to every language's UI check as it does to any UI change. Translation-only PRs still change visible UI.
 - **Captures**: onboarding images are real simulator captures per language (macOS, by hand or with the `duo-sim` skill). They cannot be produced from a cloud session.
 
-## 7. Decisions for the owner
+## 7. Decisions
 
-| #   | Decision                                                                                                                                                                   | Recommendation                                                                                                                           |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | The tier-1 language list                                                                                                                                                   | pt-BR, fr, de, it, plus the tier-0 English listings                                                                                      |
-| D2  | Machine-drafted copy: ship it marked as unreviewed, or hold each language until a native reader has reviewed it? Spanish was written, not machine-translated (docs/10 §3). | Hold. Draft now, ship a language when its review is done. Scripture vocabulary ("verse", "passage", "seal") is easy to get subtly wrong. |
-| D3  | Bundle one public-domain Bible per tier-1 language (adds 4–5 MB each), after verifying its status                                                                          | Yes, one each, as a follow-up                                                                                                            |
-| D4  | May a language ship with UI strings while its only Scripture is English?                                                                                                   | No, except as a stated stopgap                                                                                                           |
-| D5  | Which publisher licences to accept in the YouVersion Platform portal for these languages; then run the coverage script                                                     | Owner-only                                                                                                                               |
-| D6  | One Portuguese or two? One French or two? (UI: one each. Listings: pt-BR + pt-PT, fr-FR + fr-CA share copy unless reviewed separately.)                                    | One UI each; share listing copy                                                                                                          |
-| D7  | Chinese: Simplified, Traditional, or both, when tier 3 comes                                                                                                               | Both; they are separate catalogs                                                                                                         |
-| D8  | Reference punctuation per language (`3:16` vs `3,16`)                                                                                                                      | Keep `3:16` everywhere for now                                                                                                           |
+Settled by the owner, 2026-12-06:
 
-Owner-only steps regardless: pushing `store.config.json` to App Store Connect, per-language screenshots, the simulator captures, finding reviewers.
+- **D1 — tier 1 is pt-BR, fr, de, it**, plus the tier-0 English listings (en-GB, en-AU, en-CA).
+- **D2 — draft, don't declare.** Machine-drafted languages are committed and tested but stay out of the shipped app and out of `store.config.json` until the owner confirms a native review. Mechanics in §9.
+- **D4 — a language may ship with its UI translated while Scripture is still English** (WEB and the other bundled texts) as a stated stopgap, rather than waiting for a Bible in that language.
+
+Still open:
+
+| #   | Decision                                                                                                               | Recommendation                                                                                                     |
+| --- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| D3  | Bundle one public-domain Bible per tier-1 language (adds 4–5 MB each), after verifying its status                      | Yes, one each, as a follow-up                                                                                      |
+| D5  | Which publisher licences to accept in the YouVersion Platform portal for these languages; then run the coverage script | Owner-only                                                                                                         |
+| D6  | One Portuguese or two? One French or two? (Drafted: one UI each; pt-BR + pt-PT and fr-FR + fr-CA share listing copy.)  | Keep one until a reviewer for the second variant exists; European Portuguese readers will notice Brazilian wording |
+| D7  | Chinese: Simplified, Traditional, or both, when tier 3 comes                                                           | Both; they are separate catalogs                                                                                   |
+| D8  | Reference punctuation per language (`3:16` vs German/French `3,16`)                                                    | Keep `3:16` everywhere for now                                                                                     |
+| D9  | Persona and badge names in each draft are free adaptations, as the English and Spanish ones were                       | Owner or reviewer approves each                                                                                    |
+
+Owner-only steps regardless: finding reviewers, pushing `store.config.json` to App Store Connect, per-language screenshots, the simulator captures.
 
 ## 8. What landed with this plan
 
-- `locales/languages.json` as the one list of UI languages; `app.config.ts`, `src/i18n` and the tests read it. Output for en + es is unchanged, so no version bump.
+- `locales/languages.json` as the one list of UI languages; `app.config.ts`, `src/i18n` and the tests read it. The resolved Expo config is byte-identical to before (`npx expo config --json`), so no version bump.
 - Locale resolution that understands script and region (`zh-Hant-TW`, `pt-PT`, `nb`/`no`) and falls back to English.
 - Plural rules built in (`src/i18n/plurals.ts`) rather than taken from the JS engine, covering one/other, French-style, no-plural, East Slavic, Polish, Czech/Slovak, Romanian, Arabic and Hebrew; the catalog type and tests accept each language's forms.
 - Book abbreviations moved into the catalogs (`bookAbbr`), so a new language cannot silently get English ones.
@@ -166,3 +172,40 @@ Owner-only steps regardless: pushing `store.config.json` to App Store Connect, p
 - `scripts/yv-language-coverage.ts` for §3.
 
 Review status of each language is recorded in `locales/languages.json` (`review: "native" | "machine-draft"`). A machine draft is not to be described as reviewed anywhere.
+
+## 9. Tier 1 drafts (2026-12-07)
+
+**Machine-drafted, not read by a native speaker, not enabled.** For each of `pt`, `fr`, `de`, `it`:
+
+- `src/i18n/locales/<code>/` — every namespace and the Android overlay.
+- `locales/<code>.json` (permission prompts) and `locales/widget/<code>.json` (widget gallery and Edit Widget strings).
+- A listing in `store.drafts.json` (pt-BR, pt-PT, fr-FR, fr-CA, de-DE, it), including 1.10.0 release notes. `eas metadata` does not read this file.
+- Siri ordinals and joiners in `src/services/siri/aliases.ts`.
+
+What "not enabled" means: `enabled: false` in `locales/languages.json`. The catalogs are not imported by `src/i18n/locales/index.ts`, so they are not in the app bundle; iOS is not told about the languages; `store.config.json` has no block for them. The tests hold drafts to the same checks as shipped languages (keys, placeholders, plural forms, store limits), and one test fails if a language is both enabled and still marked `machine-draft`.
+
+Also added, and **in** `store.config.json`: en-GB, en-AU (British spelling; the quoted button label "Memorize this" is left as the app shows it) and en-CA (same copy as en-US). These are English, not translations. Nothing has been pushed to App Store Connect.
+
+To enable a language after its review:
+
+1. `locales/languages.json`: `"review": "native"`, `"enabled": true`.
+2. `src/i18n/locales/index.ts`: import its catalog and Android overlay and add the entry.
+3. Move its blocks from `store.drafts.json` to `store.config.json`.
+4. `native/siri/ScriptureReference.swift`: add its range words ("à", "bis", "até", "fino a"); add cases to `native/siri/checks`.
+5. Bump `version` in `app.config.ts` (new localization and Swift change are native).
+6. Simulator captures (`assets/images/onboarding/*-<code>.png`), Dynamic Type at the largest size, and the Duo gate on every screen — German tab labels and buttons are the likely overflow.
+7. Per D4, with no Bible in the language yet the wizard still starts on WEB; say so in that language's listing until one exists.
+
+For the reviewer of each language:
+
+- **Scripture wording was written from memory and must be checked against the source**: `wrapped.cards.words.echo` (Psalm 119:11a) and the last line of the store description (John 15:7), from Almeida Revista e Corrigida (pt), Louis Segond 1910 (fr), Luther 1912 (de), Riveduta 1927 (it).
+- Glossary (07 §9) as drafted — passage / chunk / verse / seal / stitch / review / Override / shield:
+  - pt: passagem / trecho / versículo / selar / unir / revisão / Ignorar / bloqueio
+  - fr: passage / fragment / verset / sceller / relier / révision / Passer outre / verrou
+  - de: Passage / Abschnitt / Vers / besiegeln / zusammenfügen / Wiederholung / Übergehen / Sperre
+  - it: brano / frammento / versetto / sigillare / unire / ripasso / Ignora / blocco
+- Book abbreviations (`bookAbbr.ts`) and Apple's and Android's system terms are from memory.
+- French and Portuguese use the singular form for 0; a few singular strings carry no number ("un accroc pardonné") and were checked not to be reached with 0.
+- German: `Psalmen 23:1` (plural book name), references with a colon, "Passage" rather than "Bibelstelle".
+- The German store description does not promise German Bible versions; the others should be read with D4 in mind too.
+- Known length risks are the longest buttons: set up Recite to Unlock, the turn-off-all-shields control, open iPhone Settings, and the Settings/Statistics tab labels.

@@ -51,7 +51,8 @@ export default {
     imageLabel:
       'Exemplo: o widget do Meno em uma Tela de Início, mostrando {{ref}} com algumas palavras ocultas',
     steps: {
-      goHome: 'Vá para a Tela de Início. (Deslize para cima a partir da borda inferior para sair do Meno.)',
+      goHome:
+        'Vá para a Tela de Início. (Deslize para cima a partir da borda inferior para sair do Meno.)',
       holdEmpty: 'Mantenha um espaço vazio pressionado até os apps começarem a tremer.',
       tapEdit: 'Toque em Editar, no canto superior esquerdo, e depois em Adicionar Widget.',
       search: 'Digite “Meno” no campo de busca e toque em Meno.',

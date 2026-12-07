@@ -144,3 +144,7 @@ no web access, no gambling). Result: **4+**.
 - ESV attribution is rendered in-app per the Crossway license; no store
   requirement, but keep "used by permission of Crossway" in the
   description (already included above).
+
+## Other locales
+
+`store.config.json` also carries en-GB, en-AU and en-CA (English, regional spelling). Machine-drafted listings for pt-BR, pt-PT, fr-FR, fr-CA, de-DE and it are in `store.drafts.json`, which `eas metadata` does not read; a block moves into `store.config.json` only after a native review (docs/13 §9). `scripts/__tests__/store-config.test.ts` checks every block in both files against Apple's length limits.

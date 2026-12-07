@@ -56,7 +56,8 @@ export default {
       holdEmpty: 'Tieni premuto un punto vuoto finché le app iniziano a muoversi.',
       tapEdit: 'Tocca Modifica nell’angolo in alto a sinistra, poi tocca Aggiungi widget.',
       search: 'Scrivi “Meno” nel campo di ricerca, poi tocca Meno.',
-      pickSize: 'Scorri a sinistra o a destra per scegliere una dimensione, poi tocca Aggiungi widget.',
+      pickSize:
+        'Scorri a sinistra o a destra per scegliere una dimensione, poi tocca Aggiungi widget.',
       tapDone: 'Tocca Fine nell’angolo in alto a destra.',
     },
     tip: 'Suggerimento: stai imparando più di un brano? Tocca “Metti in primo piano” sotto quello che vuoi, in Oggi o in Libreria. Per scegliere quanta parte del versetto si vede, tieni premuto il widget e tocca Modifica widget.',

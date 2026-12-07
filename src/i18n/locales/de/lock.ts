@@ -23,8 +23,7 @@ export default {
     modeFirstPickup: 'Beim ersten Mal am Tag',
     modeFirstPickupDetail: 'Einmal aufsagen hebt die Sperren bis morgen auf.',
     modeEveryPickup: 'Jedes Mal',
-    modeEveryPickupDetail_one:
-      'Die Sperren kehren {{count}} Minute nach jedem Entsperren zurück.',
+    modeEveryPickupDetail_one: 'Die Sperren kehren {{count}} Minute nach jedem Entsperren zurück.',
     modeEveryPickupDetail_other:
       'Die Sperren kehren {{count}} Minuten nach jedem Entsperren zurück.',
     modeSchedule: 'Abends (21–23 Uhr)',
@@ -34,7 +33,8 @@ export default {
     notificationNote:
       'Auf einer Sperre sendet „Aufsagen zum Entsperren“ eine Mitteilung, die dich zu deinem Vers bringt. Dein iPhone fragt deshalb vielleicht, ob es Mitteilungen erlauben soll.',
     turnOn: 'Einschalten',
-    turnOnFailed: 'Aufsagen zum Entsperren konnte nicht eingeschaltet werden. Versuch es noch einmal.',
+    turnOnFailed:
+      'Aufsagen zum Entsperren konnte nicht eingeschaltet werden. Versuch es noch einmal.',
     doneTitle: 'Alles bereit',
     doneFirstPickup:
       'Deine gesperrten Apps fragen nach deinem Vers, wenn du am Tag zum ersten Mal eine öffnest.',

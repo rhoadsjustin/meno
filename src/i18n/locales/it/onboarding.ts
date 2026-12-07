@@ -8,7 +8,8 @@ export default {
   welcome: {
     title: 'Che la Parola dimori in te.',
     body: 'Meno ti aiuta a riporre la Scrittura nel tuo cuore: scegli un brano, sali dalla lettura alla recitazione e mantienilo fresco, pochi minuti al giorno.',
-    dissolve: 'Man mano che un versetto si fissa nella memoria, il suo testo si dissolve dallo schermo.',
+    dissolve:
+      'Man mano che un versetto si fissa nella memoria, il suo testo si dissolve dallo schermo.',
   },
   notifications: {
     title: 'Attivare i promemoria?',

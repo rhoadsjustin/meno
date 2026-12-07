@@ -104,7 +104,6 @@ describe('store.config.json', () => {
   });
 
   describe.each(all)('%s', (_locale, info) => {
-
     it('fills every field', () => {
       for (const key of [
         'title',

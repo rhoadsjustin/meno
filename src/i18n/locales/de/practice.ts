@@ -24,8 +24,7 @@ export default {
     startSpoken: '{{reference}} beginnen, ein neuer Vers. Beginnt mit {{tier}}.',
     continueButton: 'Weiter mit {{reference}}',
     continueSubline: 'Nächster Schritt · {{tier}}',
-    continueSublineSeals:
-      'Nächster Schritt · {{tier}} · fehlerfrei, und er ist auswendig gelernt',
+    continueSublineSeals: 'Nächster Schritt · {{tier}} · fehlerfrei, und er ist auswendig gelernt',
     continueSpoken: 'Weiter mit {{reference}}. Der nächste Schritt ist {{tier}}.',
     continueSpokenSeals:
       'Weiter mit {{reference}}. Der nächste Schritt ist {{tier}}; nach einem fehlerfreien Durchgang ist er auswendig gelernt.',
@@ -101,7 +100,8 @@ export default {
     stopForToday: 'Für heute aufhören',
     stopForTodayHint: 'Beendet die Sitzung; {{tier}} wartet beim nächsten Mal',
     rebuildAt: 'Neu aufbauen mit {{tier}}',
-    rebuildHint: 'Baut diesen Abschnitt eine Stufe tiefer neu auf; dein Fortschritt bleibt erhalten',
+    rebuildHint:
+      'Baut diesen Abschnitt eine Stufe tiefer neu auf; dein Fortschritt bleibt erhalten',
   },
   summary: {
     stepsDone_one: 'Schritt geschafft',

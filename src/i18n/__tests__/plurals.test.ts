@@ -49,18 +49,15 @@ describe('i18next', () => {
   const codes = LANGUAGES.map((l) => l.code);
   const i18n = createI18n(Object.fromEntries(codes.map((code) => [code, {}])));
 
-  it.each(codes)(
-    'takes %s plural forms from the built-in rule, not the engine',
-    (lng) => {
-      const resolver = i18n.services.pluralResolver as unknown as {
-        getSuffixes: (code: string) => string[];
-        getSuffix: (code: string, count: number) => string;
-      };
-      // Node's CLDR would add `_many` for Spanish; the built-in rule does not.
-      expect(resolver.getSuffixes(lng)).toEqual(pluralRule(lng).categories.map((c) => `_${c}`));
-      for (const n of [0, 1, 2, 5, 21, 1_000_000]) {
-        expect(resolver.getSuffix(lng, n)).toBe(`_${pluralRule(lng).select(n)}`);
-      }
-    },
-  );
+  it.each(codes)('takes %s plural forms from the built-in rule, not the engine', (lng) => {
+    const resolver = i18n.services.pluralResolver as unknown as {
+      getSuffixes: (code: string) => string[];
+      getSuffix: (code: string, count: number) => string;
+    };
+    // Node's CLDR would add `_many` for Spanish; the built-in rule does not.
+    expect(resolver.getSuffixes(lng)).toEqual(pluralRule(lng).categories.map((c) => `_${c}`));
+    for (const n of [0, 1, 2, 5, 21, 1_000_000]) {
+      expect(resolver.getSuffix(lng, n)).toBe(`_${pluralRule(lng).select(n)}`);
+    }
+  });
 });

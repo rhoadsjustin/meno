@@ -33,13 +33,11 @@ export default {
       'Não há nada em andamento; por isso, não há lembrete para manter sua sequência.',
     waitingNothingToPractice:
       'Não há nenhuma passagem em andamento; por isso, não há o que lembrar.',
-    waitingNotScheduled:
-      'Não há nada agendado agora. Abra o Meno de novo e ele agenda o próximo.',
+    waitingNotScheduled: 'Não há nada agendado agora. Abra o Meno de novo e ele agenda o próximo.',
     off: 'Desativado. Os lembretes estão desativados no Meno.',
     blockedCanAsk:
       'Ainda não podem chegar. Seu iPhone ainda não perguntou se você permite notificações do Meno.',
-    blocked:
-      'Não podem chegar. As notificações do Meno estão desativadas nos Ajustes do iPhone.',
+    blocked: 'Não podem chegar. As notificações do Meno estão desativadas nos Ajustes do iPhone.',
     nextQuiz: 'Próximo teste surpresa: {{day}}, em algum momento entre {{from}} e {{to}}.',
     streakSafe_one:
       'Sua sequência de {{count}} dia está garantida por hoje. O próximo lembrete ({{day}}, às {{time}}) vai mencioná-la.',

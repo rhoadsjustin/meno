@@ -14,7 +14,9 @@ type Param = { title: string; type: string; values?: { name: string }[] };
 type Widget = {
   displayName: string;
   description: string;
-  ios?: { configuration?: { title?: string; description?: string; parameters?: Record<string, Param> } };
+  ios?: {
+    configuration?: { title?: string; description?: string; parameters?: Record<string, Param> };
+  };
 };
 
 const plugins = (config.plugins ?? []).map((p) => (Array.isArray(p) ? p : [p]));
@@ -30,7 +32,10 @@ function sourceStrings(): string[] {
       w.description,
       `${c.title ?? w.displayName} Configuration`,
       ...(c.description ? [c.description] : []),
-      ...Object.values(c.parameters ?? {}).flatMap((p) => [p.title, ...(p.values ?? []).map((v) => v.name)]),
+      ...Object.values(c.parameters ?? {}).flatMap((p) => [
+        p.title,
+        ...(p.values ?? []).map((v) => v.name),
+      ]),
     ];
   });
 }
@@ -48,16 +53,26 @@ describe('widget extension strings', () => {
     const registry: { languages: { code: string; enabled: boolean }[] } = JSON.parse(
       readFileSync(join(dir, '..', 'languages.json'), 'utf8'),
     );
-    const enabled = registry.languages.filter((l) => l.enabled && l.code !== 'en').map((l) => l.code);
+    const enabled = registry.languages
+      .filter((l) => l.enabled && l.code !== 'en')
+      .map((l) => l.code);
     expect([...plugins[i][1].languages].sort()).toEqual(enabled.sort());
-    expect(registry.languages.map((l) => l.code).filter((c) => c !== 'en').sort()).toEqual(
-      [...languages].sort(),
-    );
+    expect(
+      registry.languages
+        .map((l) => l.code)
+        .filter((c) => c !== 'en')
+        .sort(),
+    ).toEqual([...languages].sort());
   });
 
-  it.each(languages)('%s translates exactly the strings app.config passes to expo-widgets', (lang) => {
-    const catalog: Record<string, string> = JSON.parse(readFileSync(join(dir, `${lang}.json`), 'utf8'));
-    expect(Object.keys(catalog).sort()).toEqual([...new Set(sourceStrings())].sort());
-    for (const value of Object.values(catalog)) expect(value.trim()).not.toBe('');
-  });
+  it.each(languages)(
+    '%s translates exactly the strings app.config passes to expo-widgets',
+    (lang) => {
+      const catalog: Record<string, string> = JSON.parse(
+        readFileSync(join(dir, `${lang}.json`), 'utf8'),
+      );
+      expect(Object.keys(catalog).sort()).toEqual([...new Set(sourceStrings())].sort());
+      for (const value of Object.values(catalog)) expect(value.trim()).not.toBe('');
+    },
+  );
 });

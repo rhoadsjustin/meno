@@ -82,7 +82,8 @@ export default {
     notQuiteRetry: 'Pas tout à fait — réessaie cette manche',
     sealsTomorrowAlmost:
       'Ton essai sans faute de tout à l’heure compte toujours. Reviens demain pour le sceller.',
-    sealsTomorrowPass: 'L’essai sans faute d’aujourd’hui est acquis. Reviens demain pour le sceller.',
+    sealsTomorrowPass:
+      'L’essai sans faute d’aujourd’hui est acquis. Reviens demain pour le sceller.',
     needsCleanPass:
       'C’était proche, mais cela ne compte pas pour Mémorisé : sceller {{reference}} demande une récitation sans faute. Réessaie maintenant, ou arrête pour aujourd’hui.',
     almostAtType:

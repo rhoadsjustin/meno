@@ -33,8 +33,7 @@ export default {
     passageFirstLetters: 'Brano attuale, {{ref}}, mostrato con le prime lettere',
     passageFull: 'Brano attuale, {{ref}}. {{text}}',
     attribution: '{{ref}} · {{translation}}',
-    sealSpoken:
-      'Facoltativo. Ricordi ancora {{ref}}? Una recitazione pulita lo rende memorizzato.',
+    sealSpoken: 'Facoltativo. Ricordi ancora {{ref}}? Una recitazione pulita lo rende memorizzato.',
     sealOffer: 'Ricordi ancora {{ref}}? Una recitazione lo sigilla. Oggi è facoltativo.',
     recite: 'Recita {{ref}}',
     memorizedTitle: '{{title}}: memorizzato',

@@ -23,7 +23,8 @@ export default {
     },
   },
   art: {
-    findVerse: '„Vers finden“ mit einem vorgeschlagenen Vers und einer Reihe von Themen zum Stöbern',
+    findVerse:
+      '„Vers finden“ mit einem vorgeschlagenen Vers und einer Reihe von Themen zum Stöbern',
     reader: 'Die Leseansicht mit Johannes 15, kleinen Versnummern und Kapiteltasten',
     stats:
       'Der Tab „Statistik“ mit Tagen in Serie, der Genauigkeit über 30 Tage und einem Raster der Übungstage',

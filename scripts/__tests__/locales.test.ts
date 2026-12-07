@@ -14,9 +14,7 @@ const root = join(__dirname, '..', '..');
 const registry: {
   source: string;
   languages: { code: string; store: string[]; enabled: boolean }[];
-} = JSON.parse(
-  readFileSync(join(root, 'locales', 'languages.json'), 'utf8'),
-);
+} = JSON.parse(readFileSync(join(root, 'locales', 'languages.json'), 'utf8'));
 const codes = registry.languages.map((l) => l.code);
 const translated = codes.filter((c) => c !== registry.source);
 /** Declared to iOS and bundled; the rest are drafts (docs/13 §7 D2). */

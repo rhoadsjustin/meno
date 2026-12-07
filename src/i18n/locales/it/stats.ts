@@ -36,7 +36,11 @@ export default {
     first_verse: { glyph: 'V', name: 'Primo versetto', hint: 'Memorizza il tuo primo frammento' },
     first_chapter: { glyph: 'Ca', name: 'Primo capitolo', hint: 'Memorizza un capitolo intero' },
     first_book: { glyph: 'L', name: 'Primo libro', hint: 'Memorizza un libro intero' },
-    perfect_speak: { glyph: 'P', name: 'Parola per parola', hint: '100% in una recitazione a voce' },
+    perfect_speak: {
+      glyph: 'P',
+      name: 'Parola per parola',
+      hint: '100% in una recitazione a voce',
+    },
     century_reviews: { glyph: 'C', name: 'Cento', hint: 'Completa 100 ripassi' },
     dawn_reciter: { glyph: 'A', name: 'Voce dell’alba', hint: '10 sblocchi recitando' },
     steady_30: { glyph: '30', name: 'Costanza 30', hint: 'Una serie di 30 giorni' },
@@ -44,6 +48,10 @@ export default {
     steady_365: { glyph: '365', name: 'Costanza 365', hint: 'Un anno intero' },
     word_hoard_1k: { glyph: 'I', name: 'Tesoro di parole I', hint: '1000 parole memorizzate' },
     word_hoard_5k: { glyph: 'II', name: 'Tesoro di parole II', hint: '5000 parole memorizzate' },
-    word_hoard_10k: { glyph: 'III', name: 'Tesoro di parole III', hint: '10.000 parole memorizzate' },
+    word_hoard_10k: {
+      glyph: 'III',
+      name: 'Tesoro di parole III',
+      hint: '10.000 parole memorizzate',
+    },
   },
 } satisfies Catalog<typeof en>;

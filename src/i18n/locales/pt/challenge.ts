@@ -33,8 +33,7 @@ export default {
     multipleBooks: 'Este desafio abrange mais de um livro, o que o Meno ainda não permite.',
   },
   share: {
-    message:
-      'Memorize {{passage}} ({{abbrev}}) comigo no Meno. Participe do meu desafio: {{url}}',
+    message: 'Memorize {{passage}} ({{abbrev}}) comigo no Meno. Participe do meu desafio: {{url}}',
     messageDue:
       'Memorize {{passage}} ({{abbrev}}) comigo até {{date}} no Meno. Participe do meu desafio: {{url}}',
     text: 'Memorize {{passage}} ({{abbrev}}) comigo no Meno.',
