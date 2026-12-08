@@ -10,8 +10,16 @@ tags:
 - runFlow: ../helpers/complete-onboarding.yml
 # The cards load a beat after the screen.
 - extendedWaitUntil:
-    visible: "Practice John 3:16"
+    visible: "John 3:16"
     timeout: 15000
+# The card's button is not always in reach: below the fold on a short window
+# (the iPhone Duo's cover panel), and on some taller ones behind the floating
+# tab bar, where it is still "visible" to Maestro but a tap opens Library.
+# Bring it to the middle either way.
+- scrollUntilVisible:
+    element: "Practice John 3:16"
+    direction: DOWN
+    centerElement: true
 - tapOn: "Practice John 3:16"
 # Round header is "<reference> · <tier name>".
 - extendedWaitUntil:
