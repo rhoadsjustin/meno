@@ -289,6 +289,11 @@ export function Discover() {
           placeholder={t('discover.searchPlaceholder')}
           autoCapitalize="none"
           hideWhenScrolling={false}
+          // The bar stays up while searching. Left to hide it, UIKit shows it
+          // again when this screen leaves with the search still active (a
+          // back swipe, or the wizard closing the screen under it), and it
+          // lands on the tabs as a stray bar titled "(tabs)".
+          hideNavigationBar={false}
           tintColor={colors.lapis}
           onChangeText={(e) => setTyped(e.nativeEvent.text)}
           onSearchButtonPress={(e) => setQuery(e.nativeEvent.text.trim())}

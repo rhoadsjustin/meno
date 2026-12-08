@@ -1,0 +1,60 @@
+# Find a verse: search, memorize a result, and land back on the tabs with no
+# stray navigation bar. Leaving the screen with the search still active used
+# to bring the hidden root bar back over the tabs, titled "(tabs)".
+# Search goes to the Bible platform, so this flow needs a connection.
+appId: com.rhoadsdev.meno
+---
+- launchApp:
+    clearState: true
+- runFlow: ../helpers/complete-onboarding.yml
+- tapOn: "Library"
+- assertVisible: "No passages yet"
+- tapOn: "Find a verse"
+# The search field appears once the platform's versions are known.
+- extendedWaitUntil:
+    visible: "Topic, word or reference"
+    timeout: 20000
+- tapOn: "Topic, word or reference"
+- inputText: "hope"
+- pressKey: Enter
+# The random verse gives way to results; the bar and its title stay up.
+- extendedWaitUntil:
+    notVisible: "Another verse"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Memorize .*"
+    timeout: 20000
+- assertVisible: "Find a verse"
+- tapOn:
+    text: "Memorize .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Continue"
+    timeout: 10000
+- tapOn: "Continue"
+- assertVisible: "Your plan"
+- tapOn: "Start memorizing"
+# The wizard closes Find a verse too: back on Library, with the new passage.
+- extendedWaitUntil:
+    visible: "In progress"
+    timeout: 10000
+- assertNotVisible: "\\(tabs\\)"
+- assertNotVisible: "No passages yet"
+# The same exit by hand: search, then swipe back with the search still up.
+- tapOn: "Find a verse"
+- extendedWaitUntil:
+    visible: "Topic, word or reference"
+    timeout: 20000
+- tapOn: "Topic, word or reference"
+- inputText: "peace"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Memorize .*"
+    timeout: 20000
+- swipe:
+    start: 0%, 50%
+    end: 80%, 50%
+- extendedWaitUntil:
+    visible: "In progress"
+    timeout: 10000
+- assertNotVisible: "\\(tabs\\)"
