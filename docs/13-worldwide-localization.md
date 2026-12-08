@@ -83,7 +83,7 @@ Rules that apply (docs/02 §5): bundled text must be public domain; ESV comes fr
 
 Consequences:
 
-- **No language gets UI strings until the coverage script shows at least one full-Bible version for it on Meno's key, or a public-domain text is bundled.** Otherwise the stated fallback is: UI in that language, Scripture in English (WEB), and the wizard says so. That is acceptable only as a stopgap and is an owner decision (§7 D4).
+- **No language gets UI strings in the shipped app until the coverage script shows at least one whole Bible for it on Meno's key, or a public-domain text is bundled** (owner, §7 D4). A UI in one language over Scripture only in English is not shipped, even as a stopgap.
 - Platform-only languages are online-only for practice and get a reference-only widget. For tier 1 that is a weaker product than English or Spanish. Bundling one public-domain text per tier-1 language (about 4–5 MB each, `npm run build:bible`) fixes it and is the recommended follow-up, after each text's status is verified at the source (§7 D3).
 - Today a new user's first translation is always WEB, whatever the UI language (`DEFAULT_TRANSLATION_ID`, `GoalWizard.initialTranslationId`), and starter verses are ESV/KJV. With more languages the default should follow the UI language when a version exists. That is engine work for the tier-1 release, not part of this plumbing.
 
@@ -147,7 +147,7 @@ Settled by the owner, 2026-12-06:
 
 - **D1 — tier 1 is pt-BR, fr, de, it**, plus the tier-0 English listings (en-GB, en-AU, en-CA).
 - **D2 — draft, don't declare.** Machine-drafted languages are committed and tested but stay out of the shipped app and out of `store.config.json` until the owner confirms a native review. Mechanics in §9.
-- **D4 — a language may ship with its UI translated while Scripture is still English** (WEB and the other bundled texts) as a stated stopgap, rather than waiting for a Bible in that language.
+- **D4 — hold a language until it has a Bible.** A UI language is not enabled until `scripts/yv-language-coverage.ts` shows a whole Bible for it on Meno's key, or a public-domain text in it is bundled. (Confirmed 2026-12-08; an earlier note here recorded the opposite answer.)
 
 Still open:
 
@@ -194,7 +194,7 @@ To enable a language after its review:
 4. `native/siri/ScriptureReference.swift`: add its range words ("à", "bis", "até", "fino a"); add cases to `native/siri/checks`.
 5. Bump `version` in `app.config.ts` (new localization and Swift change are native).
 6. Simulator captures (`assets/images/onboarding/*-<code>.png`), Dynamic Type at the largest size, and the Duo gate on every screen — German tab labels and buttons are the likely overflow.
-7. Per D4, with no Bible in the language yet the wizard still starts on WEB; say so in that language's listing until one exists.
+7. Per D4, first confirm the language has a whole Bible (coverage script, or a bundled public-domain text). If it has none, stop here.
 
 For the reviewer of each language:
 
@@ -207,5 +207,5 @@ For the reviewer of each language:
 - Book abbreviations (`bookAbbr.ts`) and Apple's and Android's system terms are from memory.
 - French and Portuguese use the singular form for 0; a few singular strings carry no number ("un accroc pardonné") and were checked not to be reached with 0.
 - German: `Psalmen 23:1` (plural book name), references with a colon, "Passage" rather than "Bibelstelle".
-- The German store description does not promise German Bible versions; the others should be read with D4 in mind too.
+- The German store description does not promise German Bible versions; once D4 is met for a language, its description should name what is available.
 - Known length risks are the longest buttons: set up Recite to Unlock, the turn-off-all-shields control, open iPhone Settings, and the Settings/Statistics tab labels.
