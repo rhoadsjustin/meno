@@ -1,0 +1,6 @@
+{
+  "NSMicrophoneUsageDescription": "Meno verwendet das Mikrofon, damit du Verse laut aufsagen kannst. Die Aufnahme wird auf diesem Gerät verarbeitet und verlässt dein Telefon nie.",
+  "NSSpeechRecognitionUsageDescription": "Meno wandelt dein Aufsagen auf diesem Gerät in Text um, um es mit dem Vers zu vergleichen. Nichts wird an einen Server gesendet.",
+  "NSPhotoLibraryUsageDescription": "Meno greift nicht auf deine Fotomediathek zu. Diese Abfrage verlangt ein Bild-Framework, das in der App enthalten ist.",
+  "NSPhotoLibraryAddUsageDescription": "Meno sichert ein Bild nur dann in deiner Fotomediathek, wenn du beim Teilen „Bild sichern“ wählst."
+}

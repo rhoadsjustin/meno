@@ -1,0 +1,6 @@
+{
+  "NSMicrophoneUsageDescription": "Meno usa il microfono per farti recitare i versetti ad alta voce. L’audio viene elaborato su questo dispositivo e non lascia mai il tuo telefono.",
+  "NSSpeechRecognitionUsageDescription": "Meno trascrive la tua recitazione su questo dispositivo per confrontarla con il versetto. Niente viene inviato a un server.",
+  "NSPhotoLibraryUsageDescription": "Meno non accede alla tua libreria foto. Questo avviso è richiesto da un framework per le immagini incluso nell’app.",
+  "NSPhotoLibraryAddUsageDescription": "Meno salva un’immagine nella tua libreria foto solo quando scegli Salva immagine durante la condivisione."
+}

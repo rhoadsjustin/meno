@@ -14,7 +14,11 @@ import { StyleSheet, useColorScheme } from 'react-native';
 
 import { language, type Language } from '@/i18n';
 
-const captures: Record<Language, { homeLight: number; homeDark: number; lock: number }> = {
+type Captures = { homeLight: number; homeDark: number; lock: number };
+
+// A language without its own set shows the English captures until they are
+// taken (docs/13 §4).
+const captures: Partial<Record<Language, Captures>> & { en: Captures } = {
   en: {
     homeLight: require('@/assets/images/onboarding/widget-home-light.png'),
     homeDark: require('@/assets/images/onboarding/widget-home-dark.png'),
@@ -34,7 +38,7 @@ type ShotProps = {
 
 export function HomeWidgetShot({ accessibilityLabel }: ShotProps) {
   const dark = useColorScheme() === 'dark';
-  const shots = captures[language()];
+  const shots = captures[language()] ?? captures.en;
   return (
     <Image
       source={dark ? shots.homeDark : shots.homeLight}
@@ -49,7 +53,7 @@ export function HomeWidgetShot({ accessibilityLabel }: ShotProps) {
 export function LockScreenShot({ accessibilityLabel }: ShotProps) {
   return (
     <Image
-      source={captures[language()].lock}
+      source={(captures[language()] ?? captures.en).lock}
       style={styles.lockScreen}
       contentFit="contain"
       accessible={accessibilityLabel != null}

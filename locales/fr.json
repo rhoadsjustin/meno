@@ -1,0 +1,6 @@
+{
+  "NSMicrophoneUsageDescription": "Meno utilise le micro pour que tu puisses réciter les versets à voix haute. L’audio est traité sur cet appareil et ne quitte jamais ton téléphone.",
+  "NSSpeechRecognitionUsageDescription": "Meno transcrit ta récitation sur cet appareil pour la comparer au verset. Rien n’est envoyé à un serveur.",
+  "NSPhotoLibraryUsageDescription": "Meno n’accède pas à ta photothèque. Ce message est exigé par un framework d’images inclus dans l’app.",
+  "NSPhotoLibraryAddUsageDescription": "Meno enregistre une image dans ta photothèque uniquement quand tu choisis Enregistrer l’image au moment de partager."
+}

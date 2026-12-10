@@ -1,11 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { applyLocale } from '@/i18n';
-import {
-  BOOK_ABBREVIATIONS_ES,
-  bookAbbreviation,
-  formatRangeShort,
-} from '@/services/bible/abbreviations';
+import { applyLocale, SUPPORTED_LANGUAGES } from '@/i18n';
+import { bookAbbreviation, formatRangeShort } from '@/services/bible/abbreviations';
 import { BOOKS } from '@/services/bible/canon';
 import { bookName } from '@/services/bible/refs';
 
@@ -14,11 +10,7 @@ const ref = (bookId: string, chapter: number, verse: number) => ({ bookId, chapt
 afterEach(() => applyLocale(['en-US']));
 
 describe('book abbreviations', () => {
-  it('covers the whole canon in Spanish, and nothing else', () => {
-    expect(Object.keys(BOOK_ABBREVIATIONS_ES).sort()).toEqual(BOOKS.map((b) => b.id).sort());
-  });
-
-  it.each(['en-US', 'es-MX'])('is unique and never longer than the name (%s)', (tag) => {
+  it.each(SUPPORTED_LANGUAGES)('is unique and never longer than the name (%s)', (tag) => {
     applyLocale([tag]);
     const all = BOOKS.map((b) => bookAbbreviation(b.id));
     expect(new Set(all).size).toBe(BOOKS.length);

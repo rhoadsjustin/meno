@@ -1,0 +1,146 @@
+{
+  "_note": "Machine-drafted listings for draft languages (docs/13). Not reviewed by a native speaker. Not read by eas metadata; move a block into store.config.json only after review.",
+  "apple": {
+    "info": {
+      "pt-BR": {
+        "title": "Meno — Memorize a Bíblia",
+        "subtitle": "A Palavra no seu coração",
+        "promoText": "Escolha uma passagem. Vá de ler a recitar. Guarde para sempre, com testes surpresa, widgets na Tela de Início e um bloqueio de apps opcional.",
+        "releaseNotes": "O Meno 1.10 ajuda você a encontrar o próximo versículo para memorizar.\n\nBUSCAR UM VERSÍCULO\nNão sabe o que memorizar agora? Buscar um versículo sugere um para você, deixa explorar por tema (paz, esperança, ansiedade, perdão e outros) e busca por tema, palavra ou referência. Toque em “Memorizar este” em qualquer resultado para começar uma passagem ali. Abra em Hoje ou na Biblioteca. A busca precisa de conexão.\n\nNOVIDADES, NO APP\nDepois de uma atualização, o Meno mostra algumas páginas sobre o que mudou, com imagens. Reabra quando quiser em Ajustes, em Sobre.\n\nANO NA PALAVRA\nAo compartilhar sua retrospectiva, agora vai junto um link para o Meno, e os símbolos do menu de compartilhamento estão mais claros.\n\nAlém disso: a configuração de Recitar para desbloquear vai direto ao pedido do Tempo de Uso da Apple, e outras pequenas correções.",
+        "description": "O Meno ajuda você a memorizar as Escrituras — e a não esquecê-las.\n\nEscolha uma passagem: um só versículo, um salmo ou capítulos inteiros. O Meno a divide em trechos pequenos, do tamanho de um dia, e leva cada um por uma escada de modos de prática:\n\n• Ler: familiarize-se com as palavras\n• Primeiras letras: recite a partir da inicial de cada palavra\n• Lacunas: com 25%, 50% e depois 75% das palavras ocultas\n• Ordenar: reconstrua a passagem com frases embaralhadas\n• Digitar: escreva de memória\n• Recitar: diga em voz alta, com conferência no seu dispositivo\n\nÀ medida que um versículo se firma na memória, o texto se desvanece da tela: primeiro ficam as iniciais, depois só a referência. A ideia é essa: que ele viva em você, não no app.\n\nSEMPRE FRESCO\nOs versículos memorizados voltam em revisões espaçadas, pouco antes de você esquecê-los. Se quiser, testes surpresa chegam sem aviso (nunca mais de dois por dia, nunca à noite): trinta segundos que mantêm um versículo com você para sempre. As sessões de Unir pedem, de tempos em tempos, que você recite tudo o que já aprendeu como uma só passagem, para que os capítulos fiquem inteiros, e não em pedaços.\n\nRECITAR PARA DESBLOQUEAR\nEscolha os apps que você gostaria de abrir menos, e o Meno pede que você recite seu versículo atual antes de eles abrirem. É uma porta, não um muro: o botão Ignorar sempre funciona, na hora e sem perguntas. Os apps que você escolhe nunca saem do seu dispositivo: o Tempo de Uso da Apple os mantém privados, até de nós.\n\nSEMPRE À VISTA\nOs widgets da Tela de Início e da Tela Bloqueada mostram seu versículo atual no ponto em que ele está, junto com sua sequência de dias e as revisões a fazer.\n\nMEMORIZEM JUNTOS\nCompartilhe qualquer passagem como um link de desafio: um amigo toca nele e recebe a mesma passagem, com a mesma data, no próprio telefone.\n\nTRADUÇÕES\nA World English Bible, a King James Version e a American Standard Version já vêm no app e funcionam sem conexão. A English Standard Version (ESV®) é baixada uma vez para cada passagem que você está memorizando e fica disponível offline, com permissão da Crossway. Outras versões, em português e em outros idiomas, são lidas online enquanto você as usa, cada uma com a atribuição da sua editora.\n\nSÓ SEU\nSem conta. Sem anúncios. Sem rastreamento. Tudo (suas passagens, seu progresso, suas recitações) fica no seu telefone; a única coisa que o Meno envia é um relatório de falhas anônimo. O áudio da recitação é processado inteiramente no dispositivo e nunca é gravado nem enviado.\n\nMeno (μένω): permanecer. “Se vós estiverdes em mim, e as minhas palavras estiverem em vós…” (João 15:7, Almeida Revista e Corrigida)",
+        "keywords": [
+          "bíblia",
+          "versículo",
+          "memorizar",
+          "escrituras",
+          "memória",
+          "cristão",
+          "fé",
+          "devocional",
+          "widget",
+          "nvi",
+          "almeida",
+          "ara",
+          "decorar"
+        ],
+        "privacyPolicyUrl": "https://meno-scripture.org/privacy-policy.html",
+        "supportUrl": "https://github.com/rhoadsjustin/meno/issues"
+      },
+      "pt-PT": {
+        "title": "Meno — Memorize a Bíblia",
+        "subtitle": "A Palavra no seu coração",
+        "promoText": "Escolha uma passagem. Vá de ler a recitar. Guarde para sempre, com testes surpresa, widgets na Tela de Início e um bloqueio de apps opcional.",
+        "releaseNotes": "O Meno 1.10 ajuda você a encontrar o próximo versículo para memorizar.\n\nBUSCAR UM VERSÍCULO\nNão sabe o que memorizar agora? Buscar um versículo sugere um para você, deixa explorar por tema (paz, esperança, ansiedade, perdão e outros) e busca por tema, palavra ou referência. Toque em “Memorizar este” em qualquer resultado para começar uma passagem ali. Abra em Hoje ou na Biblioteca. A busca precisa de conexão.\n\nNOVIDADES, NO APP\nDepois de uma atualização, o Meno mostra algumas páginas sobre o que mudou, com imagens. Reabra quando quiser em Ajustes, em Sobre.\n\nANO NA PALAVRA\nAo compartilhar sua retrospectiva, agora vai junto um link para o Meno, e os símbolos do menu de compartilhamento estão mais claros.\n\nAlém disso: a configuração de Recitar para desbloquear vai direto ao pedido do Tempo de Uso da Apple, e outras pequenas correções.",
+        "description": "O Meno ajuda você a memorizar as Escrituras — e a não esquecê-las.\n\nEscolha uma passagem: um só versículo, um salmo ou capítulos inteiros. O Meno a divide em trechos pequenos, do tamanho de um dia, e leva cada um por uma escada de modos de prática:\n\n• Ler: familiarize-se com as palavras\n• Primeiras letras: recite a partir da inicial de cada palavra\n• Lacunas: com 25%, 50% e depois 75% das palavras ocultas\n• Ordenar: reconstrua a passagem com frases embaralhadas\n• Digitar: escreva de memória\n• Recitar: diga em voz alta, com conferência no seu dispositivo\n\nÀ medida que um versículo se firma na memória, o texto se desvanece da tela: primeiro ficam as iniciais, depois só a referência. A ideia é essa: que ele viva em você, não no app.\n\nSEMPRE FRESCO\nOs versículos memorizados voltam em revisões espaçadas, pouco antes de você esquecê-los. Se quiser, testes surpresa chegam sem aviso (nunca mais de dois por dia, nunca à noite): trinta segundos que mantêm um versículo com você para sempre. As sessões de Unir pedem, de tempos em tempos, que você recite tudo o que já aprendeu como uma só passagem, para que os capítulos fiquem inteiros, e não em pedaços.\n\nRECITAR PARA DESBLOQUEAR\nEscolha os apps que você gostaria de abrir menos, e o Meno pede que você recite seu versículo atual antes de eles abrirem. É uma porta, não um muro: o botão Ignorar sempre funciona, na hora e sem perguntas. Os apps que você escolhe nunca saem do seu dispositivo: o Tempo de Uso da Apple os mantém privados, até de nós.\n\nSEMPRE À VISTA\nOs widgets da Tela de Início e da Tela Bloqueada mostram seu versículo atual no ponto em que ele está, junto com sua sequência de dias e as revisões a fazer.\n\nMEMORIZEM JUNTOS\nCompartilhe qualquer passagem como um link de desafio: um amigo toca nele e recebe a mesma passagem, com a mesma data, no próprio telefone.\n\nTRADUÇÕES\nA World English Bible, a King James Version e a American Standard Version já vêm no app e funcionam sem conexão. A English Standard Version (ESV®) é baixada uma vez para cada passagem que você está memorizando e fica disponível offline, com permissão da Crossway. Outras versões, em português e em outros idiomas, são lidas online enquanto você as usa, cada uma com a atribuição da sua editora.\n\nSÓ SEU\nSem conta. Sem anúncios. Sem rastreamento. Tudo (suas passagens, seu progresso, suas recitações) fica no seu telefone; a única coisa que o Meno envia é um relatório de falhas anônimo. O áudio da recitação é processado inteiramente no dispositivo e nunca é gravado nem enviado.\n\nMeno (μένω): permanecer. “Se vós estiverdes em mim, e as minhas palavras estiverem em vós…” (João 15:7, Almeida Revista e Corrigida)",
+        "keywords": [
+          "bíblia",
+          "versículo",
+          "memorizar",
+          "escrituras",
+          "memória",
+          "cristão",
+          "fé",
+          "devocional",
+          "widget",
+          "nvi",
+          "almeida",
+          "ara",
+          "decorar"
+        ],
+        "privacyPolicyUrl": "https://meno-scripture.org/privacy-policy.html",
+        "supportUrl": "https://github.com/rhoadsjustin/meno/issues"
+      },
+      "fr-FR": {
+        "title": "Meno — Mémoriser la Bible",
+        "subtitle": "La Parole dans ton cœur",
+        "promoText": "Choisis un passage. Progresse de la lecture à la récitation. Garde-le pour de bon, avec des quiz surprises, des widgets et un verrou d’apps facultatif.",
+        "releaseNotes": "Meno 1.10 t’aide à trouver le prochain verset à mémoriser.\n\nTROUVER UN VERSET\nTu ne sais pas quoi mémoriser ensuite ? Trouver un verset t’en suggère un, te laisse parcourir les thèmes (paix, espérance, anxiété, pardon et d’autres) et cherche par thème, par mot ou par référence. Touche « Mémoriser ce verset » sur un résultat pour y commencer un passage. Ouvre-le depuis Aujourd’hui ou Bibliothèque. La recherche nécessite une connexion.\n\nLES NOUVEAUTÉS, DANS L’APP\nAprès une mise à jour, Meno présente en quelques pages illustrées ce qui a changé. Rouvre-les à tout moment depuis Réglages, sous À propos.\n\nMON ANNÉE DANS LA PAROLE\nLe partage de ton bilan ajoute maintenant un lien vers Meno, et les symboles du menu de partage sont plus clairs.\n\nAussi : la configuration de Réciter pour déverrouiller va directement à la demande Temps d’écran d’Apple, et d’autres petites corrections.",
+        "description": "Meno t’aide à mémoriser l’Écriture — et à la garder.\n\nChoisis un passage : un seul verset, un psaume ou des chapitres entiers. Meno le découpe en petits fragments, à la mesure d’une journée, et fait monter chacun sur une échelle de modes d’entraînement :\n\n• Lire — laisse les mots se déposer\n• Premières lettres — récite à partir de l’initiale de chaque mot\n• Texte à trous — 25 %, 50 %, puis 75 % des mots retirés\n• Ordonner — reconstruis le passage à partir de groupes de mots mélangés\n• Écrire — écris-le de mémoire\n• Réciter — dis-le à voix haute, vérifié sur ton appareil\n\nÀ mesure qu’un verset s’ancre dans ta mémoire, son texte s’efface de l’écran : d’abord les premières lettres, puis seulement la référence. C’est toute l’idée : il vit en toi, pas dans l’app.\n\nGARDE-LE FRAIS\nLes versets mémorisés reviennent en révisions espacées, juste avant que tu les oublies. Des quiz surprises facultatifs arrivent à l’improviste (jamais plus de deux par jour, jamais la nuit) : trente secondes pour qu’un verset reste à toi pour de bon. Régulièrement, une séance Relier te demande de réciter tout ce que tu as appris comme un seul passage, pour que les chapitres tiennent ensemble, et pas seulement des fragments.\n\nRÉCITER POUR DÉVERROUILLER\nChoisis les apps que tu aimerais ouvrir moins souvent, et Meno te demandera de réciter ton verset actuel avant qu’elles s’ouvrent. C’est une porte, pas un mur : le bouton Passer outre fonctionne toujours, tout de suite, sans aucune question. Tes choix d’apps ne quittent jamais ton appareil : le framework Temps d’écran d’Apple les garde privés, même pour nous.\n\nTOUJOURS SOUS TES YEUX\nLes widgets de l’écran d’accueil et de l’écran de verrouillage affichent ton verset actuel à son degré d’effacement du moment, avec ta série et tes révisions à faire.\n\nMÉMORISER ENSEMBLE\nPartage n’importe quel passage sous forme de lien de défi : la personne qui le touche reçoit le même passage, avec la même date cible, sur son propre téléphone.\n\nTRADUCTIONS\nLa World English Bible, la King James Version et l’American Standard Version sont intégrées et fonctionnent entièrement hors ligne. L’English Standard Version (ESV®) est téléchargée une fois pour chaque passage que tu mémorises et conservée hors ligne, avec l’autorisation de Crossway. D’autres versions, en français et dans d’autres langues, sont lues en ligne quand tu les utilises, chacune avec la mention de son éditeur.\n\nDISCRÈTEMENT À TOI\nPas de compte. Pas de publicité. Pas de pistage. Tout — tes passages, ta progression, tes récitations — reste sur ton téléphone ; la seule chose que Meno envoie est un rapport de plantage anonyme. L’audio de tes récitations est traité entièrement sur l’appareil et n’est jamais enregistré ni téléversé.\n\nMeno (μένω) : demeurer. « Si vous demeurez en moi, et que mes paroles demeurent en vous… » (Jean 15:7, Louis Segond 1910)",
+        "keywords": [
+          "bible",
+          "verset",
+          "mémoriser",
+          "segond",
+          "écriture",
+          "mémoire",
+          "chrétien",
+          "foi",
+          "widget",
+          "psaume",
+          "prière",
+          "méditation"
+        ],
+        "privacyPolicyUrl": "https://meno-scripture.org/privacy-policy.html",
+        "supportUrl": "https://github.com/rhoadsjustin/meno/issues"
+      },
+      "fr-CA": {
+        "title": "Meno — Mémoriser la Bible",
+        "subtitle": "La Parole dans ton cœur",
+        "promoText": "Choisis un passage. Progresse de la lecture à la récitation. Garde-le pour de bon, avec des quiz surprises, des widgets et un verrou d’apps facultatif.",
+        "releaseNotes": "Meno 1.10 t’aide à trouver le prochain verset à mémoriser.\n\nTROUVER UN VERSET\nTu ne sais pas quoi mémoriser ensuite ? Trouver un verset t’en suggère un, te laisse parcourir les thèmes (paix, espérance, anxiété, pardon et d’autres) et cherche par thème, par mot ou par référence. Touche « Mémoriser ce verset » sur un résultat pour y commencer un passage. Ouvre-le depuis Aujourd’hui ou Bibliothèque. La recherche nécessite une connexion.\n\nLES NOUVEAUTÉS, DANS L’APP\nAprès une mise à jour, Meno présente en quelques pages illustrées ce qui a changé. Rouvre-les à tout moment depuis Réglages, sous À propos.\n\nMON ANNÉE DANS LA PAROLE\nLe partage de ton bilan ajoute maintenant un lien vers Meno, et les symboles du menu de partage sont plus clairs.\n\nAussi : la configuration de Réciter pour déverrouiller va directement à la demande Temps d’écran d’Apple, et d’autres petites corrections.",
+        "description": "Meno t’aide à mémoriser l’Écriture — et à la garder.\n\nChoisis un passage : un seul verset, un psaume ou des chapitres entiers. Meno le découpe en petits fragments, à la mesure d’une journée, et fait monter chacun sur une échelle de modes d’entraînement :\n\n• Lire — laisse les mots se déposer\n• Premières lettres — récite à partir de l’initiale de chaque mot\n• Texte à trous — 25 %, 50 %, puis 75 % des mots retirés\n• Ordonner — reconstruis le passage à partir de groupes de mots mélangés\n• Écrire — écris-le de mémoire\n• Réciter — dis-le à voix haute, vérifié sur ton appareil\n\nÀ mesure qu’un verset s’ancre dans ta mémoire, son texte s’efface de l’écran : d’abord les premières lettres, puis seulement la référence. C’est toute l’idée : il vit en toi, pas dans l’app.\n\nGARDE-LE FRAIS\nLes versets mémorisés reviennent en révisions espacées, juste avant que tu les oublies. Des quiz surprises facultatifs arrivent à l’improviste (jamais plus de deux par jour, jamais la nuit) : trente secondes pour qu’un verset reste à toi pour de bon. Régulièrement, une séance Relier te demande de réciter tout ce que tu as appris comme un seul passage, pour que les chapitres tiennent ensemble, et pas seulement des fragments.\n\nRÉCITER POUR DÉVERROUILLER\nChoisis les apps que tu aimerais ouvrir moins souvent, et Meno te demandera de réciter ton verset actuel avant qu’elles s’ouvrent. C’est une porte, pas un mur : le bouton Passer outre fonctionne toujours, tout de suite, sans aucune question. Tes choix d’apps ne quittent jamais ton appareil : le framework Temps d’écran d’Apple les garde privés, même pour nous.\n\nTOUJOURS SOUS TES YEUX\nLes widgets de l’écran d’accueil et de l’écran de verrouillage affichent ton verset actuel à son degré d’effacement du moment, avec ta série et tes révisions à faire.\n\nMÉMORISER ENSEMBLE\nPartage n’importe quel passage sous forme de lien de défi : la personne qui le touche reçoit le même passage, avec la même date cible, sur son propre téléphone.\n\nTRADUCTIONS\nLa World English Bible, la King James Version et l’American Standard Version sont intégrées et fonctionnent entièrement hors ligne. L’English Standard Version (ESV®) est téléchargée une fois pour chaque passage que tu mémorises et conservée hors ligne, avec l’autorisation de Crossway. D’autres versions, en français et dans d’autres langues, sont lues en ligne quand tu les utilises, chacune avec la mention de son éditeur.\n\nDISCRÈTEMENT À TOI\nPas de compte. Pas de publicité. Pas de pistage. Tout — tes passages, ta progression, tes récitations — reste sur ton téléphone ; la seule chose que Meno envoie est un rapport de plantage anonyme. L’audio de tes récitations est traité entièrement sur l’appareil et n’est jamais enregistré ni téléversé.\n\nMeno (μένω) : demeurer. « Si vous demeurez en moi, et que mes paroles demeurent en vous… » (Jean 15:7, Louis Segond 1910)",
+        "keywords": [
+          "bible",
+          "verset",
+          "mémoriser",
+          "segond",
+          "écriture",
+          "mémoire",
+          "chrétien",
+          "foi",
+          "widget",
+          "psaume",
+          "prière",
+          "méditation"
+        ],
+        "privacyPolicyUrl": "https://meno-scripture.org/privacy-policy.html",
+        "supportUrl": "https://github.com/rhoadsjustin/meno/issues"
+      },
+      "de-DE": {
+        "title": "Meno — Bibelverse lernen",
+        "subtitle": "Gottes Wort im Herzen bewahren",
+        "promoText": "Wähle eine Passage. Geh vom Lesen zum Aufsagen. Behalte sie – mit Blitzquiz, Widgets für den Home-Bildschirm und einer optionalen App-Sperre.",
+        "releaseNotes": "Meno 1.10 hilft dir, den nächsten Vers zum Auswendiglernen zu finden.\n\nVERS FINDEN\nDu weißt nicht, was du als Nächstes lernen möchtest? „Vers finden“ schlägt dir einen vor, lässt dich nach Thema stöbern (Frieden, Hoffnung, Angst, Vergebung und mehr) und sucht nach Thema, Wort oder Stelle. Tippe bei einem Ergebnis auf „Auswendig lernen“, um dort eine Passage zu beginnen. Du öffnest es über „Heute“ oder die Bibliothek. Die Suche braucht eine Verbindung.\n\nNEUIGKEITEN, IN DER APP\nNach einem Update zeigt Meno auf ein paar Seiten mit Bildern, was sich geändert hat. Du kannst sie jederzeit in den Einstellungen unter „Info“ wieder öffnen.\n\nJAHR IM WORT\nBeim Teilen deines Rückblicks kommt jetzt ein Link zu Meno dazu, und die Symbole im Teilen-Menü sind klarer.\n\nAußerdem: Die Einrichtung von Aufsagen zum Entsperren führt direkt zu Apples Bildschirmzeit-Anfrage, dazu weitere kleine Korrekturen.",
+        "description": "Meno hilft dir, Bibelverse auswendig zu lernen – und sie zu behalten.\n\nWähle eine Passage: einen einzelnen Vers, einen Psalm oder ganze Kapitel. Meno teilt sie in kleine Abschnitte, einen pro Tag, und führt jeden über eine Leiter von Übungsstufen:\n\n• Lesen – mit den Worten vertraut werden\n• Anfangsbuchstaben – anhand der ersten Buchstaben aufsagen\n• Lücken – erst fehlen 25 %, dann 50 %, dann 75 % der Wörter\n• Ordnen – die Passage aus gemischten Satzteilen wieder aufbauen\n• Schreiben – aus dem Gedächtnis schreiben\n• Aufsagen – laut aufsagen, geprüft auf deinem Gerät\n\nWährend ein Vers sich im Gedächtnis festigt, löst sich sein Text sichtbar auf dem Bildschirm auf – erst bleiben die Anfangsbuchstaben, dann nur die Stellenangabe. Das ist der ganze Gedanke: Er lebt in dir, nicht in der App.\n\nFRISCH HALTEN\nAuswendig gelernte Verse kommen zur Wiederholung zurück, kurz bevor du sie vergessen würdest. Auf Wunsch kommt zwischendurch ein Blitzquiz (nie mehr als zwei am Tag, nie nachts) – dreißig Sekunden, die einen Vers dauerhaft bei dir halten. Beim Zusammenfügen sagst du regelmäßig alles bisher Gelernte als eine Passage auf, damit Kapitel als Ganzes halten und nicht nur in Stücken.\n\nAUFSAGEN ZUM ENTSPERREN\nWähle Apps, die du lieber seltener öffnen würdest, und Meno bittet dich, deinen aktuellen Vers aufzusagen, bevor sie sich öffnen. Es ist eine Tür, keine Mauer: „Übergehen“ funktioniert immer, sofort und ohne Nachfrage. Deine App-Auswahl verlässt dein Gerät nie – Apples Bildschirmzeit hält sie privat, auch vor uns.\n\nIMMER VOR AUGEN\nWidgets für Home-Bildschirm und Sperrbildschirm zeigen deinen aktuellen Vers so weit aufgelöst, wie du ihn schon kannst, dazu deine Serie und fällige Wiederholungen.\n\nGEMEINSAM LERNEN\nTeile jede Passage als Challenge-Link – jemand tippt darauf und bekommt dieselbe Passage mit demselben Zieldatum auf dem eigenen Telefon.\n\nÜBERSETZUNGEN\nWorld English Bible, King James Version und American Standard Version sind enthalten und funktionieren vollständig offline. Die English Standard Version (ESV®) wird einmal pro Passage geladen, die du lernst, und offline bereitgehalten – mit Genehmigung von Crossway. Weitere Übersetzungen in vielen Sprachen werden bei der Nutzung online gelesen, jede mit dem Hinweis ihres Verlags.\n\nGANZ DEINS\nKein Account. Keine Werbung. Kein Tracking. Alles – deine Passagen, dein Fortschritt, dein Aufsagen – bleibt auf deinem Telefon; das Einzige, was Meno je sendet, ist ein anonymer Absturzbericht. Was du aufsagst, wird vollständig auf dem Gerät verarbeitet und nie aufgezeichnet oder hochgeladen.\n\nMeno (μένω): bleiben. „So ihr in mir bleibet und meine Worte in euch bleiben …“ (Johannes 15,7, Luther 1912)",
+        "keywords": [
+          "bibel",
+          "vers",
+          "auswendig lernen",
+          "bibelvers",
+          "luther",
+          "schlachter",
+          "elberfelder",
+          "glaube",
+          "christlich",
+          "andacht",
+          "widget"
+        ],
+        "privacyPolicyUrl": "https://meno-scripture.org/privacy-policy.html",
+        "supportUrl": "https://github.com/rhoadsjustin/meno/issues"
+      },
+      "it": {
+        "title": "Meno — Memorizza la Bibbia",
+        "subtitle": "La Parola nel tuo cuore",
+        "promoText": "Scegli un brano. Sali dalla lettura alla recitazione. Custodiscilo per sempre, con quiz a sorpresa, widget per la schermata Home e un blocco delle app facoltativo.",
+        "releaseNotes": "Meno 1.10 ti aiuta a trovare il prossimo versetto da memorizzare.\n\nTROVA UN VERSETTO\nNon sai cosa memorizzare adesso? Trova un versetto te ne suggerisce uno, ti fa esplorare per tema (pace, speranza, ansia, perdono e altri) e cerca per tema, parola o riferimento. Tocca “Memorizza questo” su un risultato per iniziare un brano da lì. Lo apri da Oggi o da Libreria. La ricerca richiede una connessione.\n\nNOVITÀ, NELL’APP\nDopo un aggiornamento, Meno mostra alcune pagine su ciò che è cambiato, con immagini. Puoi riaprirle quando vuoi da Impostazioni, in Informazioni.\n\nUN ANNO NELLA PAROLA\nQuando condividi il tuo riepilogo ora viene aggiunto un link a Meno, e i simboli del menu di condivisione sono più chiari.\n\nInoltre: la configurazione di Recita per sbloccare va direttamente alla richiesta di Tempo di utilizzo di Apple, e altre piccole correzioni.",
+        "description": "Meno ti aiuta a memorizzare la Scrittura, e a custodirla.\n\nScegli un brano: un solo versetto, un salmo o capitoli interi. Meno lo divide in piccoli frammenti, a misura di un giorno, e accompagna ciascuno su per una scala di modalità di esercizio:\n\n• Leggere: entra nelle parole\n• Prime lettere: recita seguendo l’iniziale di ogni parola\n• Completare: con il 25%, il 50% e poi il 75% delle parole nascoste\n• Riordinare: ricostruisci il brano da frasi mescolate\n• Scrivere: scrivilo a memoria\n• Recitare: dillo ad alta voce, con il controllo sul tuo dispositivo\n\nMan mano che un versetto si fissa nella memoria, il suo testo si dissolve dallo schermo: prima restano le iniziali, poi solo il riferimento. L’idea è tutta qui: vive in te, non nell’app.\n\nSEMPRE FRESCO\nI versetti memorizzati tornano in ripassi distanziati nel tempo, poco prima che tu li dimentichi. Se vuoi, i quiz a sorpresa arrivano quando meno te lo aspetti (mai più di due al giorno, mai di notte): trenta secondi che tengono un versetto con te per sempre. Le sessioni Unisci ti chiedono regolarmente di recitare tutto quello che hai imparato come un unico brano, così i capitoli restano interi, e non a pezzi.\n\nRECITA PER SBLOCCARE\nScegli le app che vorresti aprire meno, e Meno ti chiederà di recitare il tuo versetto attuale prima che si aprano. È una porta, non un muro: il pulsante Ignora funziona sempre, subito, senza domande. Le app che scegli non lasciano mai il tuo dispositivo: il framework Tempo di utilizzo di Apple le tiene private, anche per noi.\n\nSEMPRE DAVANTI AGLI OCCHI\nI widget per la schermata Home e per la schermata di blocco mostrano il tuo versetto attuale al suo livello di dissolvenza, insieme alla tua serie di giorni e ai ripassi in attesa.\n\nMEMORIZZARE INSIEME\nCondividi un brano come link a una sfida: un amico lo tocca e riceve lo stesso brano, con la stessa data, sul suo telefono.\n\nTRADUZIONI\nWorld English Bible, King James Version e American Standard Version sono incluse e funzionano del tutto offline. La English Standard Version (ESV®) viene scaricata una volta per ogni brano che stai memorizzando e resta disponibile offline, su licenza di Crossway. Altre versioni, in italiano e in altre lingue, vengono lette online mentre le usi, ciascuna con l’attribuzione del suo editore.\n\nSOLO TUO\nNessun account. Nessuna pubblicità. Nessun tracciamento. Tutto (i tuoi brani, i tuoi progressi, le tue recitazioni) resta sul tuo telefono; l’unica cosa che Meno invia è un report anonimo in caso di arresto anomalo. L’audio delle recitazioni viene elaborato interamente sul dispositivo e non viene mai registrato né caricato.\n\nMeno (μένω): rimanere, dimorare. «Se dimorate in me e le mie parole dimorano in voi…» (Giovanni 15:7, Riveduta 1927)",
+        "keywords": [
+          "bibbia",
+          "versetto",
+          "memorizzare",
+          "scritture",
+          "memoria",
+          "riveduta",
+          "cei",
+          "diodati",
+          "cristiano",
+          "fede",
+          "widget",
+          "salmi"
+        ],
+        "privacyPolicyUrl": "https://meno-scripture.org/privacy-policy.html",
+        "supportUrl": "https://github.com/rhoadsjustin/meno/issues"
+      }
+    }
+  }
+}

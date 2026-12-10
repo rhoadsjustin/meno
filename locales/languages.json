@@ -1,0 +1,71 @@
+{
+  "source": "en",
+  "languages": [
+    {
+      "code": "en",
+      "name": "English",
+      "plural": "one-other",
+      "store": [
+        "en-US",
+        "en-GB",
+        "en-AU",
+        "en-CA"
+      ],
+      "review": "native",
+      "enabled": true
+    },
+    {
+      "code": "es",
+      "name": "Español",
+      "plural": "one-other",
+      "store": [
+        "es-MX",
+        "es-ES"
+      ],
+      "review": "native",
+      "enabled": true
+    },
+    {
+      "code": "pt",
+      "name": "Português",
+      "plural": "zero-one-other",
+      "store": [
+        "pt-BR",
+        "pt-PT"
+      ],
+      "review": "machine-draft",
+      "enabled": false
+    },
+    {
+      "code": "fr",
+      "name": "Français",
+      "plural": "zero-one-other",
+      "store": [
+        "fr-FR",
+        "fr-CA"
+      ],
+      "review": "machine-draft",
+      "enabled": false
+    },
+    {
+      "code": "de",
+      "name": "Deutsch",
+      "plural": "one-other",
+      "store": [
+        "de-DE"
+      ],
+      "review": "machine-draft",
+      "enabled": false
+    },
+    {
+      "code": "it",
+      "name": "Italiano",
+      "plural": "one-other",
+      "store": [
+        "it"
+      ],
+      "review": "machine-draft",
+      "enabled": false
+    }
+  ]
+}
