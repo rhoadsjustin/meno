@@ -32,6 +32,9 @@ describe('parseReference', () => {
     ['Rom. 8:28', 'Rom 8:28-8:28'],
     ['roma 8', 'Rom 8'],
     ['Phil 4:6', 'Phil 4:6-4:6'],
+    // The examples in the store notes.
+    ['Phil 4:6-7', 'Phil 4:6-4:7'],
+    ['Fil 4:6-7', 'Phil 4:6-4:7'],
     ['Jude 5', 'Jude 1:5-1:5'],
     ['Jude 1:5', 'Jude 1:5-1:5'],
     ['Phil 1-4', 'Phil 1-4'],
