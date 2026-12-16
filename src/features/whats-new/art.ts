@@ -22,9 +22,12 @@ export type Art = {
   animated?: boolean;
 };
 
-/* The two below are crops of the 1.9 store captures (promo/public/img/v19):
-   light mode, English. Verse text in them is WEB (public domain). */
+/* Light mode, English. Verse text in them is WEB (public domain). `reader`
+   and `stats` are crops of the 1.9 store captures (promo/public/img/v19). */
 export const art: Record<AnnouncementArt, Art> = {
+  readTab: {
+    source: require('@/assets/images/whats-new/read-tab.webp'),
+  },
   // Find a verse on a fresh install: the suggested verse is WEB.
   findVerse: {
     source: require('@/assets/images/whats-new/find-verse.webp'),

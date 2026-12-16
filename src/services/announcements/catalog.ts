@@ -38,6 +38,12 @@ export type Announcement = AnnouncementMeta & {
 
 export const announcements: readonly Announcement[] = [
   {
+    id: 'readTab111',
+    version: '1.11.0',
+    art: 'readTab',
+    action: { label: 'startReading', href: '/read' },
+  },
+  {
     id: 'findVerse110',
     version: '1.10.0',
     art: 'findVerse',
