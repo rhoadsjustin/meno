@@ -56,6 +56,10 @@ Maestro's debug output goes to a temp directory that is deleted on success
 and kept on failure (the path is printed) so screenshots survive for
 diagnosis.
 
+It builds for this Mac's architecture only (arm64 on Apple silicon), which
+halves the derived data and the build time; `E2E_ARCHS="arm64 x86_64"` builds
+both.
+
 That trades the old incremental rebuild for a cold one each time. To iterate
 on a failing flow, keep the build:
 
@@ -126,5 +130,14 @@ simulator builds.
   effect — always open with a generous `extendedWaitUntil`.
 - Avoid flows that trigger OS permission dialogs (notifications: tap "Not now";
   recitation: use "Type instead") or share sheets ("Share challenge").
+- A control can be "visible" to Maestro and still out of reach: below the
+  fold on a short window, or behind the floating tab bar, where a tap opens
+  that tab instead. Before tapping something low on a scrolling screen, use
+  `scrollUntilVisible` with `centerElement: true`.
+- iPhone Duo: the flows run on the closed Duo (the cover panel), e.g.
+  `maestro --udid <duo> test .maestro/flows/10-whats-new.yml` after folding
+  it shut. Maestro 1.41 cannot drive the inner panel: it reads the screen but
+  its taps never land, in either orientation, so the opened, rotated and
+  half-open poses are checked by hand (project skill `duo-sim`).
 - Speech, widgets, and Screen Time lock are device-only and can't be covered
   in simulator E2E.

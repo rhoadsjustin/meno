@@ -109,7 +109,13 @@ if [ ! -d ios ]; then
   npx expo prebuild --platform ios
 fi
 
-echo "==> Building Meno for the iOS simulator"
+# Build for this Mac's architecture only. The generic simulator destination
+# otherwise builds arm64 and x86_64, and the second slice never runs here: it
+# doubled the derived data (about 7 GB) and the build time. E2E_ARCHS
+# overrides, e.g. E2E_ARCHS="arm64 x86_64".
+SIM_ARCHS="${E2E_ARCHS:-$(uname -m)}"
+
+echo "==> Building Meno for the iOS simulator ($SIM_ARCHS)"
 set -o pipefail
 xcodebuild \
   -workspace ios/Meno.xcworkspace \
@@ -119,6 +125,7 @@ xcodebuild \
   -destination 'generic/platform=iOS Simulator' \
   -derivedDataPath "$DERIVED_DATA" \
   CODE_SIGNING_ALLOWED=NO \
+  ARCHS="$SIM_ARCHS" ONLY_ACTIVE_ARCH=NO \
   build | (command -v xcbeautify >/dev/null && xcbeautify --quiet || grep -E "error:|warning: .*Meno|BUILD")
 
 APP="$DERIVED_DATA/Build/Products/Release-iphonesimulator/Meno.app"
