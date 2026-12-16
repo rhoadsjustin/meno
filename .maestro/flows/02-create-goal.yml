@@ -12,7 +12,8 @@ tags:
     direction: DOWN
 - tapOn: "Choose my own passage"
 - runFlow: ../helpers/find-john.yml
-- assertVisible: "John 1:1 · .*"
+# Spoken as "<range>, <version name>"; on screen it is "<range> · <ABBREV>".
+- assertVisible: "John 1:1, .*"
 - tapOn: "Start memorizing"
 # The practice button says what it will do: a fresh verse starts.
 - extendedWaitUntil:
