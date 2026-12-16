@@ -1,14 +1,13 @@
-import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MIN_TOUCH_TARGET } from '@/components/button';
 import { Card } from '@/components/card';
 import { SectionHeader } from '@/components/section-header';
 import { SymbolIcon } from '@/components/symbol';
+import { openPassage } from '@/features/reader/open-passage';
 import { knownTranslationId } from '@/features/reader/place';
 import { useTranslation } from '@/i18n/react';
 import { formatRange, getTranslation } from '@/services/bible';
-import { rangeToParams } from '@/services/bible/selection';
 import type { SavedPassage } from '@/services/db/repos/saved';
 import { fonts, spacing, useThemeColors } from '@/theme';
 
@@ -19,18 +18,6 @@ import { fonts, spacing, useThemeColors } from '@/theme';
 export function SavedList({ saved }: { saved: SavedPassage[] }) {
   const colors = useThemeColors();
   const { t } = useTranslation('library');
-  const open = ({ range, translationId }: SavedPassage) => {
-    const { bookId, chapter, verse, endChapter, endVerse } = rangeToParams(range);
-    router.push({
-      pathname: '/reader/[osis]',
-      params: {
-        osis: `${bookId}.${chapter}.${verse}`,
-        translation: translationId,
-        endChapter,
-        endVerse,
-      },
-    });
-  };
   return (
     <View style={styles.section}>
       <SectionHeader title={t('saved')} />
@@ -40,7 +27,7 @@ export function SavedList({ saved }: { saved: SavedPassage[] }) {
             key={passage.id}
             accessibilityRole="button"
             accessibilityHint={t('savedHint')}
-            onPress={() => open(passage)}
+            onPress={() => openPassage(passage.translationId, passage.range)}
             style={({ pressed }) => [
               styles.row,
               index > 0 && {

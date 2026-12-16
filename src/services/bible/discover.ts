@@ -125,3 +125,17 @@ export function pickRandomRange(
   if (from.length === 0) return null;
   return from[Math.min(from.length - 1, Math.floor(random() * from.length))];
 }
+
+/** Typed apostrophes are straight or curly, and so are those in the texts. */
+const straight = (s: string) => s.toLowerCase().replace(/\u2019/g, "'");
+
+/** The words of a query to look for in a text: letters, digits and straight apostrophes. */
+export function searchWords(query: string): string[] {
+  return [...new Set(straight(query).match(/[\p{L}\p{N}]+(?:'\p{L}+)*/gu) ?? [])];
+}
+
+/** Whether `text` has every word, whole or as the start of a longer one ("hope" in "hopes", not "art" in "heart"). */
+export function hasWords(text: string, words: readonly string[]): boolean {
+  const plain = straight(text);
+  return words.every((w) => new RegExp(`(?<![\\p{L}\\p{N}])${w}`, 'u').test(plain));
+}

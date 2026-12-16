@@ -1,0 +1,16 @@
+# Subflow: from Find a verse, memorize John 1:1 and land on the plan. A typed
+# reference needs no connection.
+appId: com.rhoadsdev.meno
+---
+- extendedWaitUntil:
+    visible: "Topic, word or reference"
+    timeout: 10000
+- tapOn: "Topic, word or reference"
+- inputText: "John 1:1"
+- extendedWaitUntil:
+    visible: "Memorize John 1:1"
+    timeout: 10000
+- tapOn: "Memorize John 1:1"
+- extendedWaitUntil:
+    visible: "Your plan"
+    timeout: 10000

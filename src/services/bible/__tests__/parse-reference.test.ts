@@ -7,7 +7,9 @@ import { parseReference } from '@/services/bible/parse-reference';
 function read(text: string): string | null {
   const r = parseReference(text);
   if (!r) return null;
-  if (!r.range) return `${r.bookId} ${r.chapter}`;
+  if (!r.range) {
+    return `${r.bookId} ${r.chapter}${r.endChapter > r.chapter ? `-${r.endChapter}` : ''}`;
+  }
   const { start, end } = r.range;
   return `${start.bookId} ${start.chapter}:${start.verse}-${end.chapter}:${end.verse}`;
 }
@@ -32,7 +34,9 @@ describe('parseReference', () => {
     ['Phil 4:6', 'Phil 4:6-4:6'],
     ['Jude 5', 'Jude 1:5-1:5'],
     ['Jude 1:5', 'Jude 1:5-1:5'],
-    ['John 3-4', 'John 3'],
+    ['Phil 1-4', 'Phil 1-4'],
+    ['Gen 1-50', 'Gen 1'],
+    ['John 20-30', 'John 20'],
     ['Romans', 'Rom 1'],
   ])('%s', (text, expected) => {
     expect(read(text)).toBe(expected);

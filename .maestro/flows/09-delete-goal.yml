@@ -15,11 +15,7 @@ tags:
 - runFlow: ../helpers/complete-onboarding.yml
 - runFlow: ../helpers/create-goal.yml
 - tapOn: "Add passage"
-- extendedWaitUntil:
-    visible: "Choose a passage"
-    timeout: 10000
-- tapOn: "Continue"
-- assertVisible: "Your plan"
+- runFlow: ../helpers/find-john.yml
 - tapOn: "Start memorizing"
 - extendedWaitUntil:
     visible: "Also practicing"

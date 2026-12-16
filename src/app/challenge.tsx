@@ -204,7 +204,7 @@ function ChallengeScreen() {
           // Nothing to add if the store can't open: the message already says to update.
           onPress: () => void Linking.openURL(APP_STORE_URL).catch(() => {}),
         }
-      : { label: tr('choosePassage'), onPress: () => router.replace('/goal-wizard') };
+      : { label: tr('choosePassage'), onPress: () => router.replace('/discover') };
 
   // "Not now" while there is an invitation to decline, "Close" otherwise.
   const dismissLabel = view.kind === 'ready' ? tr('common:notNow') : tr('common:close');

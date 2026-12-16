@@ -354,13 +354,8 @@ export default function TodayScreen() {
         </View>
       )}
       <TextLink
-        label={t('empty.findVerse')}
-        onPress={() => router.push('/discover')}
-        labelStyle={styles.readingLink}
-      />
-      <TextLink
         label={t('empty.chooseOwn')}
-        onPress={() => router.push('/goal-wizard')}
+        onPress={() => router.push('/discover')}
         labelStyle={styles.readingLink}
       />
     </>
@@ -397,13 +392,13 @@ export default function TodayScreen() {
   );
 
   // Adding a passage sits with the title, where a bar button would be. The
-  // memorized card already offers the wizard, so it is not repeated there.
+  // memorized card already offers one, so it is not repeated there.
   const addPassage = data?.chunk && (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t('addPassage')}
       hitSlop={spacing.sm}
-      onPress={() => router.push('/goal-wizard')}
+      onPress={() => router.push('/discover')}
       style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}>
       <SymbolIcon ios="plus" android="add" size={20} weight="semibold" color={colors.lapis} />
     </Pressable>
@@ -531,7 +526,7 @@ export default function TodayScreen() {
           <ChunkHeatmap title={data.goal.title} chunks={data.chunks} style={styles.heatmap} />
           <Button
             label={t('hero.chooseAnother')}
-            onPress={() => router.push('/goal-wizard')}
+            onPress={() => router.push('/discover')}
             style={styles.primaryButton}
           />
           {readingRow}

@@ -31,12 +31,9 @@ appId: com.rhoadsdev.meno
     timeout: 10000
 - assertVisible: "Remove"
 - tapOn: "Memorize John 1:.*"
-# The sheet opens scrolled to the verse, its title out of sight.
 - extendedWaitUntil:
-    visible: "Continue"
+    visible: "Your plan"
     timeout: 10000
-- tapOn: "Continue"
-- assertVisible: "Your plan"
 - tapOn: "Start memorizing"
 # Back on the Reader, the work done: nothing selected.
 - extendedWaitUntil:

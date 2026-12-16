@@ -12,6 +12,8 @@ import { bookAliases, normalizeAlias } from '@/services/siri/aliases';
 export type TypedReference = {
   bookId: string;
   chapter: number;
+  /** The last chapter of "Phil 1-4"; the same one otherwise. */
+  endChapter: number;
   /** The verses named, or null when only a chapter (or a book) was. */
   range: RefRange | null;
 };
@@ -48,6 +50,9 @@ const SHORT: Record<string, readonly string[]> = {
 
 /** No chapter of the canon is longer (Psalm 119). */
 const LONGEST_CHAPTER = 176;
+
+/** The most chapters taken as one passage; a longer run is read from its first. */
+const MAX_CHAPTERS = 10;
 
 /** Every accepted name, spaces removed ("1corinthians"), to its book. */
 let names: Map<string, string> | null = null;
@@ -103,7 +108,7 @@ export function parseReference(text: string): TypedReference | null {
   // A few letters on their own are a word being typed, not a book.
   const bookId = findBook(name, first !== undefined);
   if (!bookId) return null;
-  if (first === undefined) return { bookId, chapter: 1, range: null };
+  if (first === undefined) return { bookId, chapter: 1, endChapter: 1, range: null };
 
   const { chapters } = getBook(bookId);
   // "Jude 5" is a verse: the book has no chapters to speak of.
@@ -111,8 +116,12 @@ export function parseReference(text: string): TypedReference | null {
   const chapter = verseOnly ? 1 : first;
   const verse = verseOnly ? first : second;
   if (chapter < 1 || chapter > chapters) return null;
-  // "John 3-4" names chapters: reading starts at the first.
-  if (verse === undefined) return { bookId, chapter, range: null };
+  if (verse === undefined) {
+    // "Phil 1-4" names whole chapters.
+    const last = endNumber ?? chapter;
+    const run = last > chapter && last <= chapters && last - chapter < MAX_CHAPTERS;
+    return { bookId, chapter, endChapter: run ? last : chapter, range: null };
+  }
   if (verse < 1 || verse > LONGEST_CHAPTER) return null;
 
   const start = { bookId, chapter, verse };
@@ -123,5 +132,10 @@ export function parseReference(text: string): TypedReference | null {
     end.verse >= 1 &&
     end.verse <= LONGEST_CHAPTER &&
     (end.chapter > chapter || (end.chapter === chapter && end.verse > verse));
-  return { bookId, chapter, range: { start, end: usable ? end : start } };
+  return {
+    bookId,
+    chapter,
+    endChapter: usable ? end.chapter : chapter,
+    range: { start, end: usable ? end : start },
+  };
 }

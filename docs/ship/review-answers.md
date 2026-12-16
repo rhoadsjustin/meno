@@ -35,7 +35,7 @@ current iOS release, starting from a fresh install. It begins with launching the
 app and follows the typical first-time user flow: the onboarding tour (welcome,
 optional notification reminders, Home Screen and Lock Screen widgets, and a
 preview of the optional Recite to Unlock feature), creating a first memory goal
-with the passage wizard, a practice session climbing the practice ladder (Read,
+with Find a verse, a practice session climbing the practice ladder (Read,
 First letters, Fill in the blanks, Arrange, Type, Speak), the Today screen with
 streak and due reviews, the Library and Stats tabs, and Settings. It then shows
 the complete Recite to Unlock loop on the device: individual Screen Time

@@ -1,8 +1,7 @@
 # Two passages in progress → Today lists the second under "Also practicing",
 # and "Make this my focus" in its More menu swaps which one is the focus (the
 # widget verse).
-# The wizard's native menus aren't Maestro-friendly, so both goals use the
-# wizard defaults (John 1:1); the flow checks structure, not titles.
+# Both goals are John 1:1: the flow checks structure, not titles.
 appId: com.rhoadsdev.meno
 tags:
   - smoke
@@ -12,11 +11,7 @@ tags:
 - runFlow: ../helpers/complete-onboarding.yml
 - runFlow: ../helpers/create-goal.yml
 - tapOn: "Add passage"
-- extendedWaitUntil:
-    visible: "Choose a passage"
-    timeout: 10000
-- tapOn: "Continue"
-- assertVisible: "Your plan"
+- runFlow: ../helpers/find-john.yml
 - tapOn: "Start memorizing"
 - extendedWaitUntil:
     visible: "Also practicing"

@@ -19,6 +19,13 @@ export function refInRange(ref: Ref, range: RefRange): boolean {
   return compareRefs(range.start, ref) <= 0 && compareRefs(ref, range.end) <= 0;
 }
 
+/** The range these verses (in order) cover, or null for none. */
+export function rangeOf(verses: readonly Ref[]): RefRange | null {
+  if (verses.length === 0) return null;
+  const at = ({ bookId, chapter, verse }: Ref): Ref => ({ bookId, chapter, verse });
+  return { start: at(verses[0]), end: at(verses[verses.length - 1]) };
+}
+
 /**
  * A book's display name in the UI language ("John", "Juan"). `Book.name`
  * stays English — it is what translation APIs are queried with.

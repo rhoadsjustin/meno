@@ -83,7 +83,7 @@ The scale lives in `src/theme/tokens.ts` as `textStyle` (`largeTitle` 34/41, `ti
 ### Reader
 - Pure typography. One Reader (`features/reader/Reader`) for the **Read tab**, between Today and Library, and for links into a passage (`/reader/[osis]`: Today's Continue reading, a saved passage). The tab opens where it was left; the first time, on the focus passage, or John 1.
 - The bar's title is the chapter and version ("John 3 · WEB"). Its menu holds Version (the translation picker), the books under Old Testament and New Testament, the text size (Smaller / Larger / Default size, 18–28 in steps of 2, remembered) and the book's chapters. The version's full name above the text opens the same picker. A book opens at the chapter last read in it; a version without the book opens on the first book it has. The version chosen is the goal wizard's default too.
-- **Selecting.** Tap the first verse, then the last, as in the goal wizard (`services/bible/selection`); a second tap on a lone verse lets it go. Selected verses are tinted and underlined, and a bar under the text offers **Memorize** (the goal wizard, pre-filled) and **Save for later**. VoiceOver: each verse is an element; double-tap selects, and Start passage here / End passage here are actions. In the book pose a tap turns the page, so a verse is touched and held, and the bar lies over the page across from it.
+- **Selecting.** Tap the first verse, then the last (`services/bible/selection`, pure and unit-tested); a second tap on a lone verse lets it go. The bar's menu selects the whole chapter, and an open selection can be closed in a later chapter of the same book. Selected verses are tinted and underlined, and a bar under the text offers **Memorize** (the goal wizard's plan) and **Save for later**. VoiceOver: each verse is an element; double-tap selects, and Start passage here / End passage here are actions. In the book pose a tap turns the page, so a verse is touched and held, and the bar lies over the page across from it.
 - **Saved for later** is the one kind of highlight: no colours, no notes. Saved verses are tinted (`lapisWash`) in every version and listed in Library under In progress; a row opens the passage selected, where the bar offers Memorize and Remove. Starting to memorize a passage takes it off the list. References only, on the device.
 - Verse numbers are Unicode superscript digits in the text's own size. A chapter ends in a link to the next one, a new chapter opens at its top, and the chapter last moved to in a book is offered ("Continue from John 5") when a link opens another.
 
@@ -93,20 +93,20 @@ The scale lives in `src/theme/tokens.ts` as `textStyle` (`largeTitle` 34/41, `ti
 - Lifetime: label-value rows (Reviews; the Recite to Unlock recitation and override counts once the lock has been used), stated without judgement (06 §2).
 - Badges are rows: medallion, the whole name, then how to earn it (locked) or the date it was earned. Each medallion has its own glyph, keyed by badge code in the `stats` catalog (30 / 100 / 365, I / II / III, an initial for the rest).
 
+### Find a verse
+- The one way to a passage you don't already have open: Today's plus button and "Choose my own passage", Library's Add passage, onboarding, and a challenge link that can't be used all come here (`/discover`).
+- **One search field** in the navigation bar, for a reference, a word or a topic. A reference ("1 cor 13:4-7", "Juan 3.16", "Jude 5") is understood on the device as it is typed, in every UI language (`services/bible/parse-reference`, unit-tested); a chapter or a run of up to ten ("Phil 1-4") is offered whole. A book's name alone is searched as a word too.
+- Words and topics go to the Bible platform. When it can't be reached within 8 seconds, a bundled translation is searched on the device for verses with every word, and a note under the results says so. Other translations ask for a connection.
+- The **version** is named at the top, as in the Reader, and opens the same picker. It is remembered for the Reader and the wizard.
+- Before anything is typed: a random verse with **Another verse**, topics, and **Browse the Bible** (the Read tab). On windows wider than tall the random verse keeps a pane of its own.
+- Every card works the same: tapping it opens the Reader with the verses selected; **Memorize this** goes straight to the plan. Results show four lines. A reference the version doesn't have says so and offers neither.
+
 ### Goal wizard (sheet)
-- Two steps, one screen each: **Passage → Plan**. Cancel/Back and Continue/Start memorizing stay in the sheet's bottom bar.
-- **Passage.** Three native menus and nothing else to configure: Translation (remembers the last one chosen; WEB the first time), Book, Chapter (hidden for one-chapter books). Below them the chapter's own verses, set in New York as a virtualized list, with the translation's attribution at the foot.
-  - **Tap the first verse, then the last.** One tap is a single verse; a second tap closes the range in either direction; a tap on a settled range starts over. Selected rows carry the `lapisWash` fill plus a lapis rule on the leading edge and a heavier verse number — never color alone.
-  - **Whole chapter** selects every verse of the chapter in view. **Extend through** is a native menu of the book's later chapters; it keeps the first verse and runs the range to the end of the one picked, so "Philippians 1–4" is Whole chapter, then Extend through → Chapter 4. Changing chapter with the menu keeps an open selection, so tapping a verse in a later chapter also closes a cross-chapter range. Ranges stay inside one book; changing book resets to its 1:1.
-  - A bar pinned above the buttons echoes the reference ("John 3:16–18"), says what the next tap will do, and holds **Clear**. With nothing selected, Continue is disabled. The wizard opens on John 1:1 so it can be continued untouched.
-  - The menus and chapter actions scroll with the verses; only the echo bar and buttons are pinned, so the list keeps its room on short windows (iPhone Duo opened, landscape) and at accessibility sizes, where the control rows wrap.
-  - Licensed text (ESV) loads a chapter at a time through `services/bible`: a spinner while it loads; if it fails, a message in place of the verses with **Try again** and **Use the WEB instead**, and the menus stay usable.
-  - VoiceOver: each row reads "Verse 16. ‹text›", its selected state and what a double-tap will do, and offers the custom actions "Start passage here" / "End passage here"; every change is announced ("John 3:16–18 selected").
-- **Plan.** Editable goal name under a visible "Passage name" caption, then verses, words, chunks and estimated days. The passage step stays mounted underneath, so **Back** returns to the same chapter at the same place with nothing loaded again.
-- **Leaving.** Cancel, a swipe down or Android's back asks **Discard this passage?** (Discard / Keep editing) once the verses differ from the ones the sheet opened on, or the name was edited; untouched, it just closes. iOS presents the system confirmation dialog from the Cancel/Back button, which is a system button for that reason; Android uses the platform alert. While a plan is being worked out or a goal created, Cancel/Back is disabled and the sheet stays.
-- **Opening on a verse.** `/goal-wizard?bookId=Ps&chapter=23&verse=4` (plus an optional `translation` id) opens on that verse, selected and scrolled into view: the reader's "Memorize this…" uses it. The params are checked against the canon by `selectionFromParams`; anything else opens on John 1:1.
-- The book menu groups books under Old Testament and New Testament on iOS (a translation with one testament gets a plain list); Android's picker has no sections and lists them in canonical order.
-- Range logic is pure and unit-tested in `src/services/bible/selection.ts`.
+- One screen, the **plan** for a passage chosen in the Reader or Find a verse: the reference and version, an editable name under a visible "Passage name" caption, then verses, words, chunks, estimated days and the finish date. Cancel and Start memorizing stay in the sheet's bottom bar.
+- `/goal-wizard` takes `bookId`, `chapter`, `verse`, optional `endChapter` and `endVerse`, and a `translation` id. The params are checked against the canon by `selectionFromParams`, and a verse past the chapter's end comes back to the last one; with no passage the route goes to Find a verse.
+- If the text can't be loaded the sheet says why, with **Try again**, and Start memorizing stays disabled.
+- **After adding.** From the Reader the sheet closes onto the Reader, nothing selected; from a Find a verse card it closes that screen too.
+- **Leaving.** Cancel, a swipe down or Android's back asks **Discard this passage?** (Discard / Keep editing) only once the name was edited. iOS presents the system confirmation dialog from the Cancel button, which is a system button for that reason; Android uses the platform alert. While a goal is being created Cancel is disabled and the sheet stays.
 
 ### Lock setup & Unlock
 - Per 04 §5. Unlock screen is the app at its most minimal: verse reference in New York, mic button, Type toggle, Override quietly at the bottom. Dark-mode-first (people hit this at night).
@@ -151,7 +151,7 @@ User-facing copy uses these terms and no synonyms, in `en` and `es` together. Ch
 | One day's piece of a passage (03 §5) | chunk | fragmento | part, section |
 | A single verse, and the unit reviews and stats count | verse | versículo | |
 | Adding a passage (Today link, Library button) | Add passage | Agregar pasaje | "+ Practice another passage" |
-| The wizard's first step | Choose a passage | Elige un pasaje | |
+| The screen for choosing one | Find a verse | Buscar un versículo | |
 | Fully learned (03 §1) | memorized | memorizado | mastered, learned |
 | The clean recitation on a second day that makes a chunk memorized | seal, sealed | sellar, sellado | |
 | Reciting the chunks learned so far as one passage (03 §5) | stitch | unir | seams |

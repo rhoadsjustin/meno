@@ -40,7 +40,7 @@ src/
     lock-setup/             # Screen Time onboarding flow
     unlock.tsx              # Recite-to-unlock (shield deep-link target)
   features/
-    goals/                  # goal creation wizard, chunk plan
+    goals/                  # the plan for a new passage, translation picker
     practice/               # tier session UI + per-mode quiz components
     review/                 # review queue UI
     reader/
@@ -112,7 +112,7 @@ Public-domain English translations shipped as a prebuilt SQLite database (~4–5
 ### Licensed via API
 - **ESV** — Crossway ESV API: free key for non-commercial use with verse-limit and caching restrictions (500-verse per query limits, no full-Bible caching, attribution required). Cache only what the license allows (verses the user has explicitly added to goals), store `licenseType='api_cached'`, purge on goal deletion. How that is enforced:
   - **What is cached**: exactly the verses inside the range of a goal whose status is `active` or `completed` (a completed goal's chunks are still reviewed), and for a `stopped` goal — one the user stopped partway, keeping what they had memorized — the verses of its memorized chunks only, which are still reviewed. The API is queried a chapter at a time, but only the goal's verses are written. `cachePassage` writes them when the goal is created; a goal whose text cannot be cached is not created.
-  - **Browsing is never cached**: the reader, the goal wizard's verse list and the starter cards read ESV into memory for the current launch (at most 40 chapters, oldest dropped first) and write nothing. Consequence: outside a goal's own verses, ESV needs a connection — including the rest of a goal's chapter in the reader.
+  - **Browsing is never cached**: the reader, Find a verse and the starter cards read ESV into memory for the current launch (at most 40 chapters, oldest dropped first) and write nothing. Consequence: outside a goal's own verses, ESV needs a connection — including the rest of a goal's chapter in the reader.
   - **Purge**: `purgeUnreferencedText` deletes every cached verse that no `active`/`completed` goal of the same translation covers, nor a memorized chunk of a `stopped` one. It runs when a goal is deleted (`deleteGoal`) or stopped (`stopGoal`) and once at launch, which also trims whole chapters cached by earlier versions and anything orphaned by a crash. Anything that archives a goal must call it too; restoring an archived goal must call `cachePassage` again.
   - The rules themselves are in `services/bible/retention.ts` (pure, unit-tested). The app database's `verses` table holds licensed cache rows only; bundled text is in a separate read-only database the purge never opens.
 - **YouVersion Platform** (`services/bible/youversion.ts`) — NIV, NASB, NVI, Amplified, BSB and the Platform's long tail: 1,479 versions in 1,257 languages as of October 2026. Not on it: ESV, KJV, NKJV, NLT, CSB, RVR1960 — so ESV stays on Crossway's API and KJV stays bundled. The app key is the whole authentication (`X-YVP-App-Key`, from `EXPO_PUBLIC_YOUVERSION_APP_KEY`); there is no sign-in, so no callback URI. Rules:
@@ -120,7 +120,7 @@ Public-domain English translations shipped as a prebuilt SQLite database (~4–5
   - **Catalog cache** (`services/bible/youversion-catalog.ts`): the `translations` and `languages` tables hold metadata only — titles, the copyright line, which books a version has, language names in the device locale — refreshed weekly, so the registry can name a goal's version offline and the picker opens with what it showed last time. Every version the app key may read is fetched in one pass with the wildcard range `language_ranges[]=*` (the only form that unions languages; about 360 versions in four pages), so the picker lists only languages that have a version and its search covers all of them. Which chapters a portion has of a book (`/v1/bibles/{id}/books/{BOOK}`) is fetched when that book is chosen and held for the launch, so chapter menus and the reader offer only chapters the version has.
   - **Only what the key is licensed for**: the catalog is what `/v1/bibles` returns without `all_available`. Publisher licenses are accepted in the Platform portal; content endpoints answer 403 for anything else, and metadata endpoints may still answer 200.
   - **Attribution** is the version's `copyright` line, else `promotional_content`, else its title — rendered wherever text shows. YouVersion's marks stay out of user-facing text (Platform Terms of Use, License Restrictions).
-  - **Book ids** are USFM on the wire (`JHN`, `1CO`); `canon.ts` maps them to OSIS and drops the deuterocanon. A version's `books` list gates the wizard's book menu, and a translation id is `yv-<Platform Bible id>`.
+  - **Book ids** are USFM on the wire (`JHN`, `1CO`); `canon.ts` maps them to OSIS and drops the deuterocanon. A version's `books` list gates the Reader's book menu, and a translation id is `yv-<Platform Bible id>`.
 - Attribution strings per translation stored in the registry and rendered wherever text appears (reader footer, quiz footer, widget where space allows).
 
 ### Rules enforced by `services/bible`

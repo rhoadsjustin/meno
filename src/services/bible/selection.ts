@@ -1,5 +1,5 @@
 /**
- * Passage selection for the goal wizard (docs/07 §6): tap the first verse,
+ * Passage selection in the Reader (docs/07 §6): tap the first verse,
  * then the last. Pure — no React Native imports. Ranges stay inside one book.
  */
 import { getBook, isValidBookId } from '@/services/bible/canon';
@@ -25,12 +25,6 @@ function single(bookId: string, point: VersePoint): PassageSelection {
   return { bookId, start: point, end: point, open: true };
 }
 
-/** What the wizard opens with, and what a book change resets to: verse 1:1, settled. */
-export function defaultSelection(bookId: string): PassageSelection {
-  const first = { chapter: 1, verse: 1 };
-  return { bookId, start: first, end: first, open: false };
-}
-
 /** No chapter of the canon is longer (Psalm 119). */
 const LONGEST_CHAPTER = 176;
 
@@ -44,9 +38,9 @@ function wholeNumber(value: unknown): number | null {
 /**
  * The settled verse (or verses, with `endVerse` and, when the passage runs
  * past its first chapter, `endChapter`) a link asked
- * the wizard to open on (the reader's Memorize, a search result; docs/07
- * §6), or the Reader to open with selected, or null when any part is missing or names nothing in the
- * canon. The values are route params, so nothing about them is trusted: an
+ * the goal wizard to plan (the Reader's Memorize, a search result) or the
+ * Reader to open with selected; null when any part is missing or names
+ * nothing in the canon. The values are route params, so nothing about them is trusted: an
  * `endVerse` that is not a later verse is ignored. A verse past the
  * chapter's real end is pulled back by `clampToChapter` once the chapter has
  * loaded.
@@ -76,16 +70,6 @@ export function selectionFromParams(params: {
       ? last
       : point;
   return { bookId, start: point, end, open: false };
-}
-
-/** Whether two selections name the same verses, whether or not a range is still open. */
-export function sameSelection(a: PassageSelection | null, b: PassageSelection | null): boolean {
-  if (a === null || b === null) return a === b;
-  return (
-    a.bookId === b.bookId &&
-    comparePoints(a.start, b.start) === 0 &&
-    comparePoints(a.end, b.end) === 0
-  );
 }
 
 /**
@@ -189,50 +173,6 @@ export function selectWholeChapter(
     end: { chapter, verse: Math.max(1, lastVerse) },
     open: false,
   };
-}
-
-/**
- * Keeps the first verse and runs the range to the end of `chapter`. With
- * nothing selected it selects from the top of `fromChapter`; a chapter
- * before the first verse's is ignored.
- */
-export function extendThroughChapter(
-  selection: PassageSelection | null,
-  bookId: string,
-  fromChapter: number,
-  chapter: number,
-  lastVerse: number
-): PassageSelection {
-  const base =
-    selection && selection.bookId === bookId
-      ? selection
-      : selectWholeChapter(bookId, fromChapter, 1);
-  if (chapter < base.start.chapter) return base;
-  return {
-    bookId,
-    start: base.start,
-    end: { chapter, verse: Math.max(base.start.chapter === chapter ? base.start.verse : 1, lastVerse) },
-    open: false,
-  };
-}
-
-/** Chapters the range can be extended through: every one after its first verse's. */
-export function chaptersToExtendThrough(
-  selection: PassageSelection | null,
-  bookId: string,
-  fromChapter: number,
-  bookChapters: number | readonly number[]
-): number[] {
-  const first = selection && selection.bookId === bookId ? selection.start.chapter : fromChapter;
-  // A portion may skip chapters; a passage runs only through the unbroken
-  // stretch after its first chapter.
-  const has =
-    typeof bookChapters === 'number'
-      ? (c: number) => c <= bookChapters
-      : (c: number) => bookChapters.includes(c);
-  const out: number[] = [];
-  for (let c = first + 1; has(c); c++) out.push(c);
-  return out;
 }
 
 /**

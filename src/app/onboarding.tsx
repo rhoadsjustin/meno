@@ -137,7 +137,7 @@ function Onboarding() {
     return () => sub.remove();
   }, [step]);
 
-  const finish = useCallback(async (then?: '/goal-wizard' | '/lock-setup') => {
+  const finish = useCallback(async (then?: '/discover' | '/lock-setup') => {
     await markOnboardingDone();
     closeModal();
     if (then) router.push(then);
@@ -352,7 +352,7 @@ function Onboarding() {
         <TextLink
           label={t('lock.chooseOwn')}
           disabled={starting}
-          onPress={() => void finish('/goal-wizard')}
+          onPress={() => void finish('/discover')}
           style={styles.quiet}
           labelStyle={styles.quietLabel}
         />

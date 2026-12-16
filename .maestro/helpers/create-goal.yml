@@ -1,18 +1,14 @@
-# Subflow: create a goal with all wizard defaults (John 1:1, default
-# translation). Assumes the empty Today tab is showing.
+# Subflow: create a goal for John 1:1 in the default translation, found by
+# its reference. Assumes the empty Today tab is showing.
 appId: com.rhoadsdev.meno
 ---
-# The wizard sits behind the quieter link under the starter-verse cards,
+# Find a verse sits behind the quieter link under the starter-verse cards,
 # which can push it below the fold on short screens.
 - scrollUntilVisible:
     element: "Choose my own passage"
     direction: DOWN
 - tapOn: "Choose my own passage"
-- extendedWaitUntil:
-    visible: "Choose a passage"
-    timeout: 10000
-- tapOn: "Continue"
-- assertVisible: "Your plan"
+- runFlow: find-john.yml
 - tapOn: "Start memorizing"
 # Back on Today with the new goal's practice card.
 - extendedWaitUntil:

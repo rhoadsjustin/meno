@@ -16,6 +16,8 @@ export type VerseSearchState = {
   topics: string[];
   hasMore: boolean;
   loadingMore: boolean;
+  /** Out of reach of the Platform: these verses hold the words themselves. */
+  onDevice: boolean;
 };
 
 const IDLE: VerseSearchState = {
@@ -25,6 +27,7 @@ const IDLE: VerseSearchState = {
   topics: [],
   hasMore: false,
   loadingMore: false,
+  onDevice: false,
 };
 
 /** What one search brought back; `key` says which search, so a reply for an
@@ -35,7 +38,10 @@ type Found = {
   ranges: RefRange[];
   didYouMean: string[];
   nextPageToken: string | null;
+  onDevice: boolean;
 };
+
+const NOTHING = { ranges: [], didYouMean: [], nextPageToken: null, onDevice: false };
 
 export function useVerseSearch(translationId: string | null, query: string) {
   const q = query.trim();
@@ -62,10 +68,11 @@ export function useVerseSearch(translationId: string | null, query: string) {
           ranges: uniqueRanges(page.ranges),
           didYouMean: page.didYouMean,
           nextPageToken: page.nextPageToken,
+          onDevice: page.onDevice,
         });
       })
       .catch(() => {
-        if (live) setFound({ key, failed: true, ranges: [], didYouMean: [], nextPageToken: null });
+        if (live) setFound({ ...NOTHING, key, failed: true });
       });
     void relatedTopics(translationId, q).then((list) => {
       const own = q.toLowerCase();
@@ -114,6 +121,7 @@ export function useVerseSearch(translationId: string | null, query: string) {
         topics: topics?.key === key ? topics.list : [],
         hasMore: token !== null,
         loadingMore: loadingMoreKey === key,
+        onDevice: mine?.onDevice ?? false,
       };
 
   return { ...state, loadMore, retry };

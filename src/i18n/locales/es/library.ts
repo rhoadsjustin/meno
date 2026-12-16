@@ -25,7 +25,6 @@ export default {
   emptyInProgressTitle: 'Aún no hay pasajes',
   emptyInProgressBody: 'Agrega un pasaje y aparecerá aquí mientras lo aprendes.',
   addPassage: 'Agregar pasaje',
-  findVerse: 'Buscar un versículo',
 
   saved: 'Guardado para después',
   savedHint: 'Abre el pasaje para memorizarlo o quitarlo',

@@ -9,8 +9,7 @@ appId: com.rhoadsdev.meno
 - runFlow: ../helpers/complete-onboarding.yml
 - tapOn: "Library"
 - assertVisible: "No passages yet"
-- tapOn: "Find a verse"
-# The search field appears once the platform's versions are known.
+- tapOn: "Add passage"
 - extendedWaitUntil:
     visible: "Topic, word or reference"
     timeout: 20000
@@ -29,10 +28,8 @@ appId: com.rhoadsdev.meno
     text: "Memorize .*"
     index: 0
 - extendedWaitUntil:
-    visible: "Continue"
+    visible: "Your plan"
     timeout: 10000
-- tapOn: "Continue"
-- assertVisible: "Your plan"
 - tapOn: "Start memorizing"
 # The wizard closes Find a verse too: back on Library, with the new passage.
 - extendedWaitUntil:
@@ -41,7 +38,7 @@ appId: com.rhoadsdev.meno
 - assertNotVisible: "\\(tabs\\)"
 - assertNotVisible: "No passages yet"
 # The same exit by hand: search, then swipe back with the search still up.
-- tapOn: "Find a verse"
+- tapOn: "Add passage"
 - extendedWaitUntil:
     visible: "Topic, word or reference"
     timeout: 20000

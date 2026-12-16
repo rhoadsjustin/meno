@@ -1,6 +1,6 @@
-/** Goal wizard (passage + plan steps), the extend menu, and the starter deck. */
+/** Translation picker, goal wizard (the plan), Find a verse, and the starter deck. */
 export default {
-  // The translation picker opened from the passage step.
+  // The translation picker (the Reader and Find a verse open it).
   picker: {
     onDevice: 'On this device',
     savedForGoals: 'Saved for your passages',
@@ -32,17 +32,16 @@ export default {
       'Translations not marked “On this device” or “Saved for your passages” need a connection. They are read online each time; Meno doesn’t store their text.',
   },
   wizard: {
-    choosePassage: 'Choose a passage',
     yourPlan: 'Your plan',
-    stepOf: 'Step {{step}} of {{total}}',
     passageName: 'Passage name',
     planNote: 'About one new chunk a day, with reviews to keep what you’ve hidden.',
     // {{date}} is today plus the plan's estimated days (03 §5).
     finishAround: 'At that pace you’d finish around {{date}}.',
+    planFailed: 'This passage didn’t load',
     startMemorizing: 'Start memorizing',
-    // Asked before Cancel or a swipe down throws away a chosen passage.
+    // Asked before Cancel or a swipe down throws away a typed name.
     discardTitle: 'Discard this passage?',
-    discardMessage: 'The verses you chose won’t be kept.',
+    discardMessage: 'The name you typed won’t be kept.',
     discard: 'Discard',
     keepEditing: 'Keep editing',
   },
@@ -60,25 +59,10 @@ export default {
     translationHint: 'Opens the list of translations by language',
     needsConnectionNote:
       'This translation isn’t stored on your phone, so practicing it needs a connection.',
-    chapter: 'Chapter {{chapter}}',
     /** A book and chapter, e.g. "John 3". */
     bookChapter: '{{book}} {{chapter}}',
-    selectWholeChapter: 'Select all of {{chapter}}',
-    wholeChapter: 'Whole chapter',
-    extendThrough: 'Extend through',
     useInstead: 'Use the {{abbrev}} instead',
-    loadingChapter: 'Loading {{chapter}}',
-    noSelection: 'No verses selected',
-    selected: '{{passage}} selected',
     selectionCleared: 'Selection cleared',
-    clear: 'Clear',
-    clearSelection: 'Clear selection',
-    chapterFailed: 'This chapter didn’t load.',
-    chapterFailedTitle: 'This chapter didn’t load',
-    tapToBegin: 'Tap a verse to begin.',
-    tapToEnd: 'Tap another verse to end the range, or continue with this one.',
-    tapToChooseAgain: 'Tap a verse to choose again.',
-    verse: 'Verse {{verse}}. {{text}}',
     verseHintStart: 'Starts the passage here. Then choose the last verse.',
     verseHintEnd: 'Ends the passage here.',
     startHere: 'Start passage here',
@@ -106,6 +90,13 @@ export default {
     noResultsBody: 'Try another word, or a topic like hope or forgiveness.',
     searchFailed: 'Couldn’t search',
     searchFailedBody: 'Searching needs a connection. Check yours and try again.',
+    // The link under the topics, to the Read tab.
+    browse: 'Browse the Bible',
+    openHint: 'Opens in the Reader',
+    // A reference the translation has no verses for, e.g. "John 3:99".
+    notInTranslation: '{{reference}} isn’t in the {{name}}.',
+    // Under results found without a connection, by their words alone.
+    onDevice: 'These verses contain your words. Connect to search by topic too.',
     topics: {
       anxiety: 'Anxiety',
       hope: 'Hope',
