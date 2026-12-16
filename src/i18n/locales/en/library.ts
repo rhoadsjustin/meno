@@ -29,6 +29,10 @@ export default {
   addPassage: 'Add passage',
   findVerse: 'Find a verse',
 
+  // Verses saved in the Reader; a row opens the passage there, selected.
+  saved: 'Saved for later',
+  savedHint: 'Opens the passage to memorize or remove it',
+
   emptyMemorizedTitle: 'Nothing memorized yet',
   emptyMemorizedBody: 'Chunks you’ve memorized appear here, with how fresh each one is.',
   memorizedDetail: '{{translation}} · {{health}}',

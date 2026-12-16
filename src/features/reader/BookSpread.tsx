@@ -51,7 +51,8 @@ type Paged = { flow: Flow; pages: Page[] };
 type Target = { chapter: number; spread: number; anchor: number };
 type Position = { chapter: number; anchor: number; from: number };
 type Action = { type: 'sync'; chapter: number } | { type: 'jump'; to: Target };
-type Face = { runs: Run[]; number: number } | null;
+type Face = { chapter: number; runs: Run[]; number: number } | null;
+type VerseAt = { chapter: number; verse: number };
 type Geometry = {
   width: number;
   spine: number; // x of the crease's centre, in the spread
@@ -90,6 +91,8 @@ export function BookSpread({
   textSize,
   onChapterChange,
   onPlace,
+  verseStyle,
+  onVerseLongPress,
 }: {
   translationId: string;
   bookId: string;
@@ -101,6 +104,10 @@ export function BookSpread({
   onChapterChange: (chapter: number) => void;
   /** Told of every spread shown, and whether the chapter ends on it. Stable. */
   onPlace: (place: { chapter: number; atEnd: boolean }) => void;
+  /** How a selected or saved verse is marked. */
+  verseStyle: (chapter: number, verse: number) => TextStyle | undefined;
+  /** Selects a verse: a tap here turns the page, so selecting is a long press. */
+  onVerseLongPress: (at: VerseAt, side: Side) => void;
 }) {
   const colors = useThemeColors();
   const { t } = useTranslation('reader');
@@ -189,7 +196,7 @@ export function BookSpread({
   const faces = (c: number, s: number): Record<Side, Face> => {
     const p = paged[c];
     const face = (i: number): Face =>
-      p && p.pages[i] ? { runs: pageRuns(p.flow, p.pages[i]), number: i + 1 } : null;
+      p && p.pages[i] ? { chapter: c, runs: pageRuns(p.flow, p.pages[i]), number: i + 1 } : null;
     return { left: face(s * 2), right: face(s * 2 + 1) };
   };
 
@@ -285,6 +292,8 @@ export function BookSpread({
                 attribution={attribution}
                 side={side}
                 face={face}
+                verseStyle={verseStyle}
+                onVerseLongPress={onVerseLongPress}
                 left={0}
                 onTurn={to ? () => jump(to) : undefined}
               />
@@ -305,6 +314,8 @@ export function BookSpread({
                     attribution={attribution}
                     side={side}
                     face={face}
+                    verseStyle={verseStyle}
+                    onVerseLongPress={onVerseLongPress}
                     left={side === 'left' ? geo.spine - geo.half : geo.spine}
                     onTurn={to ? () => jump(to) : undefined}
                   />
@@ -400,6 +411,8 @@ type PageProps = {
   attribution: string;
   side: Side;
   face: Face;
+  verseStyle: (chapter: number, verse: number) => TextStyle | undefined;
+  onVerseLongPress: (at: VerseAt, side: Side) => void;
 };
 
 /** One page's text and footer, placed against the crease. */
@@ -410,6 +423,8 @@ function PageContent({
   attribution,
   side,
   face,
+  verseStyle,
+  onVerseLongPress,
   onTurn,
 }: PageProps & { onTurn?: () => void }) {
   const { t } = useTranslation('reader');
@@ -449,7 +464,16 @@ function PageContent({
           {/* Verse numbers are superscript digits in the flow itself, so
               they take the text's size and only change colour. */}
           {face.runs.map((r) => (
-            <Text key={r.key} style={r.kind === 'num' && { color: colors.inkFaint }}>
+            <Text
+              key={r.key}
+              suppressHighlighting
+              onLongPress={() =>
+                onVerseLongPress({ chapter: face.chapter, verse: r.verse }, side)
+              }
+              style={[
+                r.kind === 'num' && { color: colors.inkFaint },
+                verseStyle(face.chapter, r.verse),
+              ]}>
               {r.text}
             </Text>
           ))}

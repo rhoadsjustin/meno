@@ -89,6 +89,7 @@ export function GoalWizard() {
     bookId?: string | string[];
     chapter?: string | string[];
     verse?: string | string[];
+    endChapter?: string | string[];
     endVerse?: string | string[];
     translation?: string | string[];
     origin?: string | string[];

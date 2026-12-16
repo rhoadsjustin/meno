@@ -20,6 +20,7 @@ import { formatRangeIn, isPassageTitle } from '@/services/challenges/codec';
 import { chunkPassage, type ChunkPlan } from '@/services/chunking';
 import { meetsThreshold, tokenize } from '@/services/grading';
 import { db, tables } from '@/services/db';
+import { removeSavedWithin } from '@/services/db/repos/saved';
 import { clearActiveSession, loadActiveSession } from '@/services/db/repos/sessionStore';
 import { keepPracticeDaysOf } from '@/services/db/repos/stats';
 import { resolveFocusGoal } from '@/services/focus';
@@ -131,6 +132,10 @@ export async function createGoal(input: {
       status: c.orderIndex === 0 ? ('active' as const) : ('locked' as const),
     })),
   );
+
+  // What was saved for later has now been started. Tidying the list is not
+  // worth failing a goal that exists.
+  await removeSavedWithin(input.range).catch(() => {});
 
   const goal = await getGoal(goalId);
   if (!goal) throw new Error('Goal insert failed');

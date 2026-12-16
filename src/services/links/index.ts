@@ -12,6 +12,7 @@ export const LINKABLE_ROOTS = [
   'help',
   'practice',
   'review',
+  'read',
   'reader',
   'stitch',
   'unlock',

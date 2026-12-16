@@ -156,6 +156,26 @@ export const readingSessions = sqliteTable(
   (t) => [index('readingSessions_startedAt_idx').on(t.startedAt)],
 );
 
+/**
+ * Verses saved in the Reader to memorize later (docs/07 §6 Reader).
+ * References only; a passage becoming a goal takes it off this list.
+ */
+export const savedPassages = sqliteTable(
+  'savedPassages',
+  {
+    id: text('id').primaryKey(),
+    /** The version it was read in, which it opens in again. */
+    translationId: text('translationId').notNull(),
+    bookId: text('bookId').notNull(),
+    startChapter: integer('startChapter').notNull(),
+    startVerse: integer('startVerse').notNull(),
+    endChapter: integer('endChapter').notNull(),
+    endVerse: integer('endVerse').notNull(),
+    createdAt: integer('createdAt', { mode: 'timestamp_ms' }).notNull(),
+  },
+  (t) => [index('savedPassages_bookId_idx').on(t.bookId)],
+);
+
 export const reviewItems = sqliteTable(
   'reviewItems',
   {

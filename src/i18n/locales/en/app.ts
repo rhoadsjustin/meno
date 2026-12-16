@@ -9,6 +9,7 @@ export default {
   },
   tabs: {
     today: 'Today',
+    read: 'Read',
     library: 'Library',
     stats: 'Stats',
     settings: 'Settings',

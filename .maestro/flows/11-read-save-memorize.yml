@@ -1,0 +1,45 @@
+# Read tab: select a verse, save it for later, open it again from Library,
+# and memorize it. Works offline (WEB is bundled).
+appId: com.rhoadsdev.meno
+---
+- launchApp:
+    clearState: true
+- runFlow: ../helpers/complete-onboarding.yml
+- tapOn: "Read"
+- extendedWaitUntil:
+    visible: "John 1 · WEB"
+    timeout: 10000
+# The chapter is one flowed paragraph, so a verse is tapped by place.
+- tapOn:
+    point: 40%, 45%
+- extendedWaitUntil:
+    visible: "Save for later"
+    timeout: 10000
+- assertVisible: "Memorize John 1:.*"
+- tapOn: "Save for later"
+- extendedWaitUntil:
+    notVisible: "Memorize John 1:.*"
+    timeout: 10000
+- tapOn: "Library"
+- scrollUntilVisible:
+    element: "John 1:.*"
+    direction: DOWN
+- tapOn: "John 1:.*"
+# Opens with the passage selected and already saved.
+- extendedWaitUntil:
+    visible: "Memorize John 1:.*"
+    timeout: 10000
+- assertVisible: "Remove"
+- tapOn: "Memorize John 1:.*"
+# The sheet opens scrolled to the verse, its title out of sight.
+- extendedWaitUntil:
+    visible: "Continue"
+    timeout: 10000
+- tapOn: "Continue"
+- assertVisible: "Your plan"
+- tapOn: "Start memorizing"
+# Back on the Reader, the work done: nothing selected.
+- extendedWaitUntil:
+    visible: "John 1 · WEB"
+    timeout: 10000
+- assertNotVisible: "Memorize John 1:.*"

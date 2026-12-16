@@ -29,6 +29,13 @@
       "when": 1797386725659,
       "tag": "0003_reading_log",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797387903063,
+      "tag": "0004_saved_passages",
+      "breakpoints": true
     }
   ]
 }
