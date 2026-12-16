@@ -136,6 +136,26 @@ export const attempts = sqliteTable(
   (t) => [index('attempts_chunkId_idx').on(t.chunkId, t.createdAt)],
 );
 
+/**
+ * The reading log (docs/10 §12): one row per unbroken stretch in a chapter
+ * of the Reader. References and times only, never verse text.
+ */
+export const readingSessions = sqliteTable(
+  'readingSessions',
+  {
+    id: text('id').primaryKey(),
+    translationId: text('translationId').notNull(),
+    bookId: text('bookId').notNull(),
+    chapter: integer('chapter').notNull(),
+    startedAt: integer('startedAt', { mode: 'timestamp_ms' }).notNull(),
+    /** Time in use, idle time left out (services/reading). */
+    durationMs: integer('durationMs').notNull(),
+    /** The chapter was read through; on one row per visit at most. */
+    finished: integer('finished', { mode: 'boolean' }).notNull().default(false),
+  },
+  (t) => [index('readingSessions_startedAt_idx').on(t.startedAt)],
+);
+
 export const reviewItems = sqliteTable(
   'reviewItems',
   {

@@ -285,3 +285,23 @@ the app, and with the app deleted opens the fallback page.
 6. Dark mode, Dynamic Type, VoiceOver, Reduced Motion verified on device.
 7. Photo-library string reworded; privacy label unchanged; nothing leaves
    the phone except the image the user chooses to share.
+
+## 12. Reading log (for the 2027 recap)
+
+The 2026 recap counts practice only. From 2027 it can count reading too, and
+time that was not logged cannot be recovered, so the log ships before the
+cards that use it.
+
+- **What is kept** (`readingSessions`, 02 §4): translation, book, chapter,
+  start time, time in use, and whether the chapter was read through. Never
+  verse text, and never off the device (09 §1).
+- **What counts as time** (`src/services/reading/`, pure, unit-tested): the
+  chapter is on screen, Meno is in front, and the page was touched, scrolled
+  or turned within the last 3 minutes. Stretches under 10 seconds are dropped.
+- **Read through**: the chapter's last line was on screen, after at least the
+  time 800 words a minute would take. Counted once per stay in a chapter.
+- **Reading days**: 2 minutes of reading in a local day secures the streak
+  (06 §1) and fills that day in the Stats grid and the widget's week row.
+- **The 2026 recap is unchanged**: `services/db/repos/wrapped.ts` does not
+  read this table yet. The 2027 cards (minutes read, chapters, books opened,
+  most-read book) are still to design.

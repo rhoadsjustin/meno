@@ -10,7 +10,7 @@ diagnostics and update checks, described below.
 
 Everything Meno knows about you lives only on your phone:
 
-- Your memory goals, practice history, accuracy, streaks, and badges are
+- Your memory goals, practice and reading history, accuracy, streaks, and badges are
   stored in a local database on your device. They are never uploaded.
 - **Recitation audio never leaves your phone.** When you recite a verse
   aloud, speech recognition runs entirely on-device using Apple's on-device

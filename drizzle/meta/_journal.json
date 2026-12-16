@@ -22,6 +22,13 @@
       "when": 1792946077501,
       "tag": "0002_sparkling_wiccan",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797386725659,
+      "tag": "0003_reading_log",
+      "breakpoints": true
     }
   ]
 }
