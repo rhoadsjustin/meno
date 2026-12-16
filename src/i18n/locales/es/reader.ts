@@ -17,6 +17,7 @@ export default {
   nextChapterNamed: 'Siguiente: {{chapter}}',
   resume: 'Continuar desde {{chapter}}',
   select: {
+    wholeChapter: 'Seleccionar todo {{chapter}}',
     tapLast: 'Toca otro versículo para seleccionar hasta ahí',
     holdLast: 'Mantén presionado otro versículo para seleccionar hasta ahí',
     alreadySaved: 'Guardado para después',

@@ -2,12 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { formatRange } from '@/services/bible/refs';
 import {
-  chaptersToExtendThrough,
   clampToChapter,
-  defaultSelection,
-  extendThroughChapter,
   isVerseSelected,
-  sameSelection,
   selectWholeChapter,
   rangeToParams,
   rangeWithin,
@@ -24,14 +20,8 @@ const at = (chapter: number, verse: number) => ({ chapter, verse });
 const echo = (s: PassageSelection) => formatRange(selectionToRange(s));
 
 describe('passage selection', () => {
-  it('opens on verse 1:1, settled, so the wizard can continue untouched', () => {
-    const s = defaultSelection('John');
-    expect(echo(s)).toBe('John 1:1');
-    expect(s.open).toBe(false);
-  });
-
   it('treats a single tap as a single verse', () => {
-    const s = tapVerse(defaultSelection('John'), 'John', at(3, 16));
+    const s = tapVerse(null, 'John', at(3, 16));
     expect(echo(s)).toBe('John 3:16');
     expect(s.open).toBe(true);
   });
@@ -78,44 +68,6 @@ describe('passage selection', () => {
     const s = selectWholeChapter('Phil', 2, 30);
     expect(echo(s)).toBe('Philippians 2:1–30');
     expect(s.open).toBe(false);
-  });
-
-  it('extends a whole chapter through a later one', () => {
-    const s = extendThroughChapter(selectWholeChapter('Phil', 1, 30), 'Phil', 1, 4, 23);
-    expect(echo(s)).toBe('Philippians 1:1–4:23');
-    expect(s.open).toBe(false);
-  });
-
-  it('extends from a chosen verse and keeps it as the start', () => {
-    const first = tapVerse(null, 'John', at(3, 16));
-    expect(echo(extendThroughChapter(first, 'John', 3, 5, 47))).toBe('John 3:16–5:47');
-  });
-
-  it('extends from the top of the viewed chapter when nothing is selected', () => {
-    expect(echo(extendThroughChapter(null, 'Phil', 2, 3, 21))).toBe('Philippians 2:1–3:21');
-  });
-
-  it('ignores an extension to a chapter before the start', () => {
-    const s = selectWholeChapter('Phil', 3, 21);
-    expect(extendThroughChapter(s, 'Phil', 3, 2, 30)).toBe(s);
-  });
-
-  it('can shorten a range by extending through an earlier chapter than its end', () => {
-    const long = extendThroughChapter(selectWholeChapter('Phil', 1, 30), 'Phil', 1, 4, 23);
-    expect(echo(extendThroughChapter(long, 'Phil', 1, 2, 30))).toBe('Philippians 1:1–2:30');
-  });
-
-  it('lists the chapters a range can run through', () => {
-    const s = tapVerse(null, 'Phil', at(2, 5));
-    expect(chaptersToExtendThrough(s, 'Phil', 1, 4)).toEqual([3, 4]);
-    expect(chaptersToExtendThrough(null, 'Phil', 1, 4)).toEqual([2, 3, 4]);
-    expect(chaptersToExtendThrough(null, 'Jude', 1, 1)).toEqual([]);
-    expect(chaptersToExtendThrough(selectWholeChapter('Phil', 4, 23), 'Phil', 4, 4)).toEqual([]);
-    // A portion with gaps: Genesis 1–12, 15–18.
-    const portion = [1, 2, 3, 10, 11, 12, 15, 16, 17, 18];
-    expect(chaptersToExtendThrough(null, 'Gen', 10, portion)).toEqual([11, 12]);
-    expect(chaptersToExtendThrough(null, 'Gen', 12, portion)).toEqual([]);
-    expect(chaptersToExtendThrough(null, 'Gen', 15, portion)).toEqual([16, 17, 18]);
   });
 
   it('moves the start and keeps the end', () => {
@@ -194,19 +146,6 @@ describe('selection from route params', () => {
   it('leaves a verse past the chapter end to the clamp', () => {
     const s = selectionFromParams({ bookId: 'John', chapter: '3', verse: '40' })!;
     expect(echo(clampToChapter(s, 3, 36))).toBe('John 3:36');
-  });
-});
-
-describe('sameSelection', () => {
-  it('compares the book and both ends, not whether the range is open', () => {
-    const base = defaultSelection('John');
-    expect(sameSelection(base, defaultSelection('John'))).toBe(true);
-    expect(sameSelection(null, null)).toBe(true);
-    expect(sameSelection(base, null)).toBe(false);
-    expect(sameSelection(base, defaultSelection('Mark'))).toBe(false);
-    expect(sameSelection(base, tapVerse(base, 'John', at(1, 1)))).toBe(true);
-    expect(sameSelection(base, tapVerse(base, 'John', at(1, 2)))).toBe(false);
-    expect(sameSelection(base, selectWholeChapter('John', 1, 51))).toBe(false);
   });
 });
 

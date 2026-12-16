@@ -26,7 +26,7 @@ import { SectionHeader } from '@/components/section-header';
 import { announce, useScreenReader } from '@/components/screen-reader';
 import { TextLink } from '@/components/text-link';
 import { LoadingState, Unavailable } from '@/components/unavailable';
-import { useTranslationChoice } from '@/features/goals/translation-choice';
+import { useChooseTranslation } from '@/features/goals/translation-choice';
 import { BookSpread } from '@/features/reader/BookSpread';
 import { neighbourChapter } from '@/features/reader/chapters';
 import { verseMark, verseTop, type MeasuredLine } from '@/features/reader/paginate';
@@ -55,6 +55,7 @@ import {
   isVerseSelected,
   rangeToParams,
   rangeWithin,
+  selectWholeChapter,
   selectionToRange,
   setEnd,
   setStart,
@@ -244,22 +245,7 @@ export function Reader({
     goTo(settlePlace({ ...place, translationId: id }));
   };
 
-  // The picker hands its choice back through a store the goal wizard uses
-  // too, so only the reader that opened it takes it. Closing the picker
-  // without choosing brings this screen back into focus.
-  const choosingVersion = useRef(false);
-  const choice = useTranslationChoice((s) => s.choice);
-  const clearChoice = useTranslationChoice((s) => s.clear);
-  useEffect(() => {
-    if (!choice || !choosingVersion.current) return;
-    choosingVersion.current = false;
-    clearChoice();
-    changeVersion(choice);
-  });
-  const chooseVersion = () => {
-    choosingVersion.current = true;
-    router.push({ pathname: '/translation-picker', params: { selected: translationId } });
-  };
+  const chooseVersion = useChooseTranslation(translationId, changeVersion);
 
   // In place of the passage: what failed (and whether it needs a
   // connection), with a way to try again.
@@ -301,7 +287,7 @@ export function Reader({
   const resumeAt =
     resume !== null && resume !== chapter && chapters.includes(resume) ? resume : null;
 
-  // Tap the first verse, then the last, as in the goal wizard (docs/07 §6).
+  // Tap the first verse, then the last (docs/07 §6).
   const { saved, reload: reloadSaved } = useSavedInBook(bookId);
   const range = selection ? selectionToRange(selection) : null;
   const savedAlready = range ? saved.filter((s) => rangeWithin(range, s.range)) : [];
@@ -347,7 +333,6 @@ export function Reader({
   const memorizingSince = useRef<number | null>(null);
   useFocusEffect(
     useCallback(() => {
-      choosingVersion.current = false;
       const since = memorizingSince.current;
       memorizingSince.current = null;
       if (since === null) return;
@@ -455,6 +440,14 @@ export function Reader({
             <Stack.Toolbar.MenuAction onPress={chooseVersion}>
               {t('versionNamed', { version: translation.abbrev })}
             </Stack.Toolbar.MenuAction>
+            {verses.length > 0 && (
+              <Stack.Toolbar.MenuAction
+                onPress={() =>
+                  select(selectWholeChapter(bookId, chapter, verses[verses.length - 1].verse))
+                }>
+                {t('select.wholeChapter', { chapter: title })}
+              </Stack.Toolbar.MenuAction>
+            )}
             {books.some((b) => b.testament === 'ot') && (
               <Stack.Toolbar.Menu title={t('goals:picker.oldTestament')}>
                 {bookActions('ot')}

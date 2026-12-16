@@ -24,7 +24,6 @@ export default {
     startFailed: 'That verse couldn’t be started. Try again, or choose your own passage.',
     startersFailed: 'The starter verses couldn’t be loaded.',
     chooseOwn: 'Choose my own passage',
-    findVerse: 'Find a verse by topic',
   },
 
   hero: {
@@ -64,7 +63,7 @@ export default {
   },
 
   continueReading: 'Continue reading {{range}}',
-  // The way into the goal wizard once a passage exists (Library uses the same label).
+  // The way to Find a verse once a passage exists (Library uses the same label).
   addPassage: 'Add passage',
 
   ladder: {

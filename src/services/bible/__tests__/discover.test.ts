@@ -9,6 +9,8 @@ import {
   searchLanguageId,
   searchLanguageIds,
   uniqueRanges,
+  hasWords,
+  searchWords,
 } from '@/services/bible/discover';
 import { selectionFromParams } from '@/services/bible/selection';
 import type { RefRange, Translation } from '@/services/bible/types';
@@ -257,5 +259,21 @@ describe('Platform search calls', () => {
     });
     expect(await fetchVerseOfTheDays(fetchImpl)).toEqual([r('Isa', 43, 18, 19), r('2Cor', 4, 16)]);
     expect(await fetchVerseOfTheDays(reply(undefined, 204))).toEqual([]);
+  });
+});
+
+describe('words searched on the device', () => {
+  it('splits a query into its words, once each', () => {
+    expect(searchWords('  Fear not, fear 100% ')).toEqual(['fear', 'not', '100']);
+    expect(searchWords('?!')).toEqual([]);
+    expect(searchWords('Don\u2019t')).toEqual(["don't"]);
+  });
+
+  it('needs every word, from its first letter', () => {
+    expect(hasWords('Create in me a clean heart', ['clean', 'heart'])).toBe(true);
+    expect(hasWords('Create in me a clean heart', ['art'])).toBe(false);
+    expect(hasWords('My hopes are in you', ['hope'])).toBe(true);
+    expect(hasWords('Don\u2019t be afraid', ["don't"])).toBe(true);
+    expect(hasWords('My hopes are in you', ['hope', 'peace'])).toBe(false);
   });
 });

@@ -23,6 +23,8 @@ export default {
   resume: 'Continue from {{chapter}}',
   /** The bar that appears once a verse is tapped. */
   select: {
+    /** The bar menu's way to a whole chapter, e.g. "Select all of John 3". */
+    wholeChapter: 'Select all of {{chapter}}',
     tapLast: 'Tap another verse to select through it',
     // The book pose, where a tap turns the page.
     holdLast: 'Touch and hold another verse to select through it',

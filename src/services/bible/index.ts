@@ -7,7 +7,7 @@ import * as SQLite from 'expo-sqlite';
 
 import { getBook } from '@/services/bible/canon';
 import { chaptersInRange, esvKeyConfigured, fetchEsvChapter } from '@/services/bible/esv';
-import { compareRefs, refInRange } from '@/services/bible/refs';
+import { compareRefs, rangeOf, refInRange } from '@/services/bible/refs';
 import {
   chapterSlice,
   CHUNK_RETAINING_GOAL_STATUS,
@@ -36,10 +36,12 @@ import {
 import type { Ref, RefRange, Translation, Verse } from '@/services/bible/types';
 import { deviceLocale, ensureCatalog } from '@/services/bible/youversion-catalog';
 import {
+  hasWords,
   mergeAdjacent,
   pickRandomRange,
   searchBibleIds,
   searchLanguageIds,
+  searchWords,
 } from '@/services/bible/discover';
 import {
   fetchVerseOfTheDays,
@@ -51,6 +53,7 @@ import {
 
 export { BOOKS, getBook, isValidBookId, bookOrder } from '@/services/bible/canon';
 export * from '@/services/bible/refs';
+export { parseReference, type TypedReference } from '@/services/bible/parse-reference';
 export {
   TRANSLATIONS,
   DEFAULT_TRANSLATION_ID,
@@ -223,7 +226,26 @@ export async function starterPassage(
 }
 
 /**
- * Every verse of one chapter, in order (the goal wizard's verse list). Take
+ * `range` as this translation has it: an end past the chapter's last verse
+ * comes back to it. Null when it has none of the verses ("John 3:99").
+ */
+export async function settleRange(
+  translationId: string,
+  range: RefRange,
+): Promise<RefRange | null> {
+  return rangeOf(await getPassage(translationId, range));
+}
+
+/** Every verse of a chapter (or several), as a range to read: its end settles on the last one. */
+export function wholeChapter(bookId: string, chapter: number, endChapter = chapter): RefRange {
+  return {
+    start: { bookId, chapter, verse: 1 },
+    end: { bookId, chapter: endChapter, verse: CHAPTER_END },
+  };
+}
+
+/**
+ * Every verse of one chapter, in order (the Reader's text). Take
  * the chapter's length from the last row's verse number, not the row count:
  * the ESV omits a few verses its base text lacks (John 5:4).
  */
@@ -236,16 +258,13 @@ export async function getChapter(
   if (chapter < 1 || chapter > book.chapters) {
     throw new Error(`${book.name} has no chapter ${chapter}`);
   }
-  return getPassage(translationId, {
-    start: { bookId, chapter, verse: 1 },
-    end: { bookId, chapter, verse: CHAPTER_END },
-  });
+  return getPassage(translationId, wholeChapter(bookId, chapter));
 }
 
 /**
  * ESV (02 §5). Text is cached in the app database only where a goal the
- * user still has covers it; everything else — the reader, the wizard's
- * verse list, the starter cards — is fetched a chapter at a time and held in
+ * user still has covers it; everything else — the reader, Find a
+ * verse, the starter cards — is fetched a chapter at a time and held in
  * memory for this launch. So a read inside a goal works offline, and
  * browsing leaves nothing behind.
  */
@@ -414,33 +433,23 @@ function platformSearchIds(translation: Translation): number[] {
 }
 
 /**
- * Whether verses can be searched for a reader of this translation: the
- * Platform key is set and it has a version in the translation's language.
- * Search always needs a connection; the random pick does not.
- */
-export function verseSearchAvailable(translationId: string): boolean {
-  return platformSearchIds(getTranslation(translationId)).length > 0;
-}
-
-/**
- * Makes search available where it can be, and says whether it is. A reader
+ * Makes sure the Platform versions a search goes through are known. A reader
  * of bundled or ESV text searches through a Platform version in the same
  * language, and the catalog that names those is only fetched when the
- * translation picker first opens — so someone who has never opened it gets
+ * translation picker first opens, so someone who has never opened it gets
  * the catalog here instead (metadata only, as ever).
  */
-export async function prepareVerseSearch(translationId: string): Promise<boolean> {
-  if (!youversionKeyConfigured()) return false;
-  const translation = getTranslation(translationId);
+async function platformVersions(translation: Translation): Promise<number[]> {
+  if (!youversionKeyConfigured()) return [];
+  const known = platformSearchIds(translation);
   // One version per language in play: the app's and the translation's.
-  const wanted = searchLanguageIds(translation, deviceLocale()).length;
-  if (platformSearchIds(translation).length >= wanted) return true;
+  if (known.length >= searchLanguageIds(translation, deviceLocale()).length) return known;
   try {
     await ensureCatalog(deviceLocale());
   } catch {
-    // Offline: no search this time; the random verse still works.
+    // Offline: whatever is already known will have to do.
   }
-  return verseSearchAvailable(translationId);
+  return platformSearchIds(translation);
 }
 
 export type VerseSearchResults = {
@@ -449,15 +458,31 @@ export type VerseSearchResults = {
   didYouMean: string[];
   /** Hand back to `searchVerseRanges` for the next page; null at the end. */
   nextPageToken: string | null;
+  /** Found by its words in the text on this device, not by the Platform. */
+  onDevice: boolean;
 };
 
+/** How long a search gets before the text on the device answers instead. */
+const SEARCH_TIMEOUT_MS = 8000;
+
+/** `promise`, or a rejection once `ms` have gone by. */
+function within<T>(ms: number, promise: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Timed out')), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
 /**
- * Verses for a word, a topic ("anxiety") or a reference, as references to
- * read in `translationId`. Nothing is stored: the references live in the
- * screen's state and the text follows each translation's own rules.
+ * Verses for a word or a topic ("anxiety"), as references to read in
+ * `translationId`. Nothing is stored: the references live in the screen's
+ * state and the text follows each translation's own rules.
  *
- * The query may be in the app's language or the translation's, so each is
- * tried in turn until one has verses; the page token remembers which.
+ * The Platform answers when it can be reached. When it can't, a bundled
+ * translation is searched for the words themselves, on the device.
  */
 export async function searchVerseRanges(
   translationId: string,
@@ -465,7 +490,57 @@ export async function searchVerseRanges(
   pageToken?: string | null,
 ): Promise<VerseSearchResults> {
   const translation = getTranslation(translationId);
-  const bibleIds = platformSearchIds(translation);
+  try {
+    return await within(SEARCH_TIMEOUT_MS, searchPlatform(translation, query, pageToken));
+  } catch (error) {
+    // A further page is the Platform's own list going on: nothing here has it.
+    if (pageToken || translation.source !== 'bundled') throw error;
+    return {
+      ranges: await searchBundled(translation.id, query),
+      didYouMean: [],
+      nextPageToken: null,
+      onDevice: true,
+    };
+  }
+}
+
+/** Rows read for a search on the device, before whole words are told from parts. */
+const BUNDLED_SEARCH_ROWS = 3000;
+/** More cards than anyone scrolls through; the rest would be noise. */
+const BUNDLED_SEARCH_MAX = 100;
+
+/** Verses of a bundled translation holding every word of `query`, in canonical order. */
+async function searchBundled(translationId: string, query: string): Promise<RefRange[]> {
+  const words = searchWords(query);
+  if (words.length === 0) return [];
+  const db = await openBundledDb();
+  // Letters, digits and apostrophes only (searchWords). `_` is any one
+  // character: the text's apostrophes may be curly.
+  const rows = await db.getAllAsync<VerseRow>(
+    `SELECT bookId, chapter, verse, text FROM verses
+     WHERE translationId = ? ${words.map(() => 'AND text LIKE ?').join(' ')}
+     LIMIT ${BUNDLED_SEARCH_ROWS}`,
+    translationId,
+    ...words.map((w) => `%${w.replace(/'/g, '_')}%`),
+  );
+  const found = rows
+    .filter((row) => hasWords(row.text, words))
+    .map(({ bookId, chapter, verse }) => ({ bookId, chapter, verse }))
+    .sort(compareRefs)
+    .slice(0, BUNDLED_SEARCH_MAX);
+  return found.map((ref) => ({ start: ref, end: ref }));
+}
+
+/**
+ * The query may be in the app's language or the translation's, so each is
+ * tried in turn until one has verses; the page token remembers which.
+ */
+async function searchPlatform(
+  translation: Translation,
+  query: string,
+  pageToken?: string | null,
+): Promise<VerseSearchResults> {
+  const bibleIds = await platformVersions(translation);
   if (bibleIds.length === 0) {
     throw new Error(`Search is not available in the ${translation.abbrev}`);
   }
@@ -481,6 +556,7 @@ export async function searchVerseRanges(
       ranges: readable(page.ranges),
       didYouMean: [],
       nextPageToken: page.nextPageToken ? `${bibleId}:${page.nextPageToken}` : null,
+      onDevice: false,
     };
   }
 
@@ -494,10 +570,11 @@ export async function searchVerseRanges(
         ranges,
         didYouMean,
         nextPageToken: page.nextPageToken ? `${bibleId}:${page.nextPageToken}` : null,
+        onDevice: false,
       };
     }
   }
-  return { ranges: [], didYouMean, nextPageToken: null };
+  return { ranges: [], didYouMean, nextPageToken: null, onDevice: false };
 }
 
 /** Topics near a query, in the app's language or else the translation's; empty when there are none or it fails. */
@@ -549,23 +626,10 @@ export async function randomVerseRange(
     pool.filter((r) => translationHasBook(translation, r.start.bookId));
   let pool: RefRange[] = [];
   if (youversionKeyConfigured()) {
-    let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      pool = usable(
-        await Promise.race([
-          calendarPool(),
-          new Promise<never>((_, reject) => {
-            timer = setTimeout(
-              () => reject(new Error('Calendar timed out')),
-              RANDOM_POOL_TIMEOUT_MS,
-            );
-          }),
-        ]),
-      );
+      pool = usable(await within(RANDOM_POOL_TIMEOUT_MS, calendarPool()));
     } catch {
       // Offline or slow: the starter verses are right here.
-    } finally {
-      clearTimeout(timer);
     }
   }
   if (pool.length === 0) pool = usable(STARTER_VERSES.map((s) => s.range));

@@ -25,9 +25,8 @@ export default {
 
   emptyInProgressTitle: 'No passages yet',
   emptyInProgressBody: 'Add a passage and it stays here while you learn it.',
-  // One label for the way into the goal wizard, with or without passages.
+  // One label for the way to Find a verse, with or without passages.
   addPassage: 'Add passage',
-  findVerse: 'Find a verse',
 
   // Verses saved in the Reader; a row opens the passage there, selected.
   saved: 'Saved for later',
