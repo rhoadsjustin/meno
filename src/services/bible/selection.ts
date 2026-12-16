@@ -3,6 +3,7 @@
  * then the last. Pure — no React Native imports. Ranges stay inside one book.
  */
 import { getBook, isValidBookId } from '@/services/bible/canon';
+import { refInRange } from '@/services/bible/refs';
 import type { RefRange } from '@/services/bible/types';
 
 export type VersePoint = { chapter: number; verse: number };
@@ -41,9 +42,10 @@ function wholeNumber(value: unknown): number | null {
 }
 
 /**
- * The settled verse (or verses of one chapter, with `endVerse`) a link asked
- * the wizard to open on (the reader's "Memorize this…", a search result;
- * docs/07 §6), or null when any part is missing or names nothing in the
+ * The settled verse (or verses, with `endVerse` and, when the passage runs
+ * past its first chapter, `endChapter`) a link asked
+ * the wizard to open on (the reader's Memorize, a search result; docs/07
+ * §6), or the Reader to open with selected, or null when any part is missing or names nothing in the
  * canon. The values are route params, so nothing about them is trusted: an
  * `endVerse` that is not a later verse is ignored. A verse past the
  * chapter's real end is pulled back by `clampToChapter` once the chapter has
@@ -53,6 +55,7 @@ export function selectionFromParams(params: {
   bookId?: unknown;
   chapter?: unknown;
   verse?: unknown;
+  endChapter?: unknown;
   endVerse?: unknown;
 }): PassageSelection | null {
   const { bookId } = params;
@@ -63,9 +66,14 @@ export function selectionFromParams(params: {
   if (chapter > getBook(bookId).chapters || verse > LONGEST_CHAPTER) return null;
   const point = { chapter, verse };
   const endVerse = wholeNumber(params.endVerse);
+  const endChapter = params.endChapter === undefined ? chapter : wholeNumber(params.endChapter);
+  const last = endVerse === null || endChapter === null ? null : { chapter: endChapter, verse: endVerse };
   const end =
-    endVerse !== null && endVerse > verse && endVerse <= LONGEST_CHAPTER
-      ? { chapter, verse: endVerse }
+    last !== null &&
+    comparePoints(last, point) > 0 &&
+    last.chapter <= getBook(bookId).chapters &&
+    last.verse <= LONGEST_CHAPTER
+      ? last
       : point;
   return { bookId, start: point, end, open: false };
 }
@@ -95,6 +103,48 @@ export function tapVerse(
   return comparePoints(point, anchor) < 0
     ? { bookId, start: point, end: anchor, open: false }
     : { bookId, start: anchor, end: point, open: false };
+}
+
+/**
+ * A tap on a verse in the Reader: `tapVerse`, except that a second tap on
+ * the one verse just picked lets it go. Someone reading taps by accident,
+ * and the same tap is how they expect to undo it.
+ */
+export function toggleVerse(
+  selection: PassageSelection | null,
+  bookId: string,
+  point: VersePoint
+): PassageSelection | null {
+  if (
+    selection?.open &&
+    selection.bookId === bookId &&
+    comparePoints(selection.start, point) === 0
+  ) {
+    return null;
+  }
+  return tapVerse(selection, bookId, point);
+}
+
+/** The params that open a passage again through `selectionFromParams`. */
+export function rangeToParams(range: RefRange): {
+  bookId: string;
+  chapter: string;
+  verse: string;
+  endChapter: string;
+  endVerse: string;
+} {
+  return {
+    bookId: range.start.bookId,
+    chapter: String(range.start.chapter),
+    verse: String(range.start.verse),
+    endChapter: String(range.end.chapter),
+    endVerse: String(range.end.verse),
+  };
+}
+
+/** Whether `inner` lies wholly inside `outer`. */
+export function rangeWithin(inner: RefRange, outer: RefRange): boolean {
+  return refInRange(inner.start, outer) && refInRange(inner.end, outer);
 }
 
 /**

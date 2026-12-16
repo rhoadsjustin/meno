@@ -10,6 +10,7 @@ export default {
   },
   tabs: {
     today: 'Hoy',
+    read: 'Leer',
     library: 'Biblioteca',
     stats: 'Progreso',
     settings: 'Ajustes',

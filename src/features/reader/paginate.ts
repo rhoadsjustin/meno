@@ -66,13 +66,10 @@ export function buildFlow(verses: Verse[]): Flow {
 }
 
 /**
- * Cuts measured lines into pages no taller than `pageHeight`. Every page
- * starts at the start of a line, so the same text laid out again on its own
- * breaks the same way. A page always takes at least one line.
+ * Where each line starts in the flow. Platforms differ on whether a line's
+ * text carries its trailing whitespace, so lines are located by content.
  */
-export function paginate(text: string, lines: MeasuredLine[], pageHeight: number): Page[] {
-  // Where each line starts in the flow. Platforms differ on whether a line's
-  // text carries its trailing whitespace, so lines are located by content.
+function lineStarts(text: string, lines: MeasuredLine[]): number[] {
   const starts: number[] = [];
   let cursor = 0;
   for (const line of lines) {
@@ -82,6 +79,26 @@ export function paginate(text: string, lines: MeasuredLine[], pageHeight: number
     starts.push(start);
     cursor = start + content.length;
   }
+  return starts;
+}
+
+/** How far down a chapter's laid-out text the line with `verse`'s number is. */
+export function verseTop(verses: Verse[], lines: MeasuredLine[], verse: number): number {
+  const flow = buildFlow(verses);
+  const at = flow.segments.find((s) => s.verse >= verse)?.start ?? 0;
+  const starts = lineStarts(flow.text, lines);
+  let top = 0;
+  for (let i = 0; i + 1 < lines.length && starts[i + 1] <= at; i++) top += lines[i].height;
+  return top;
+}
+
+/**
+ * Cuts measured lines into pages no taller than `pageHeight`. Every page
+ * starts at the start of a line, so the same text laid out again on its own
+ * breaks the same way. A page always takes at least one line.
+ */
+export function paginate(text: string, lines: MeasuredLine[], pageHeight: number): Page[] {
+  const starts = lineStarts(text, lines);
 
   const pages: Page[] = [];
   let pageStart = 0;

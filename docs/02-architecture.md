@@ -82,6 +82,9 @@ attempts(id, chunkId, mode /* read|firstLetters|blanks25|blanks50|blanks75|arran
 readingSessions(id, translationId, bookId, chapter, startedAt, durationMs, finished)
   // the reading log (10 §12): one row per unbroken stretch in the Reader; references and times, never text
 
+savedPassages(id, translationId, bookId, startChapter, startVerse, endChapter, endVerse, createdAt)
+  // verses saved in the Reader to memorize later (07 §6); references only, removed when a goal covers them
+
 reviewItems(id, chunkId, easiness REAL, intervalDays REAL, repetitions INT, dueAt, lastReviewedAt, health /* fresh|fading|atRisk */)
 
 streaks(id=1, current, longest, lastActiveDate, graceDaysAvailable, graceDaysUsedThisWeek)

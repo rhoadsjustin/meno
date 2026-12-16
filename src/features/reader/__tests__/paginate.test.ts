@@ -7,6 +7,7 @@ import {
   spreadCount,
   spreadFor,
   superscript,
+  verseTop,
 } from '@/features/reader/paginate';
 import type { Verse } from '@/services/bible';
 
@@ -137,5 +138,22 @@ describe('spreads', () => {
     expect(spreadFor(pages, 20)).toBe(1);
     expect(spreadFor(pages, Infinity)).toBe(1);
     expect(spreadFor([], 5)).toBe(0);
+  });
+});
+
+describe('verseTop', () => {
+  const verse = (n: number, text: string) => ({
+    bookId: 'John', chapter: 1, verse: n, text, translationId: 'WEB',
+  });
+  const verses = [verse(1, 'In the beginning'), verse(2, 'The same was'), verse(3, 'All things')];
+  const flow = buildFlow(verses);
+  const at = (from: number, to: number) => ({ text: flow.text.slice(from, to), height: 34 });
+  const second = flow.segments.find((s) => s.verse === 2)!.start;
+
+  it('finds the line a verse starts on, whether or not it starts the line', () => {
+    const lines = [at(0, 10), at(10, second + 5), at(second + 5, flow.text.length)];
+    expect(verseTop(verses, lines, 1)).toBe(0);
+    expect(verseTop(verses, lines, 2)).toBe(34);
+    expect(verseTop(verses, lines, 3)).toBe(68);
   });
 });

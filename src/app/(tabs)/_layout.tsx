@@ -11,7 +11,11 @@ export default function TabsLayout() {
     <NativeTabs tintColor={colors.lapis}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t('tabs.today')}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'book.closed', selected: 'book.closed.fill' }} md="menu_book" />
+        <NativeTabs.Trigger.Icon sf={{ default: 'sun.horizon', selected: 'sun.horizon.fill' }} md="today" />
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="read">
+        <NativeTabs.Trigger.Label>{t('tabs.read')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'book', selected: 'book.fill' }} md="menu_book" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="library">
         <NativeTabs.Trigger.Label>{t('tabs.library')}</NativeTabs.Trigger.Label>

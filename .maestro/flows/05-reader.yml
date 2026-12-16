@@ -7,9 +7,9 @@ appId: com.rhoadsdev.meno
 - runFlow: ../helpers/create-goal.yml
 - tapOn: "Continue reading.*"
 - extendedWaitUntil:
-    visible: "John 1"
+    visible: "John 1 · WEB"
     timeout: 10000
 - tapOn: "Next chapter"
-- assertVisible: "John 2"
+- assertVisible: "John 2 · WEB"
 - tapOn: "Previous chapter"
-- assertVisible: "John 1"
+- assertVisible: "John 1 · WEB"

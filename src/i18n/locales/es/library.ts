@@ -27,6 +27,9 @@ export default {
   addPassage: 'Agregar pasaje',
   findVerse: 'Buscar un versículo',
 
+  saved: 'Guardado para después',
+  savedHint: 'Abre el pasaje para memorizarlo o quitarlo',
+
   emptyMemorizedTitle: 'Aún no has memorizado nada',
   emptyMemorizedBody: 'Aquí aparecen los fragmentos que ya memorizaste, con su estado.',
   memorizedDetail: '{{translation}} · {{health}}',

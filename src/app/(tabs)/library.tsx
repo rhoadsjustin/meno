@@ -19,6 +19,7 @@ import { TextLink } from '@/components/text-link';
 import { Unavailable } from '@/components/unavailable';
 import { Screen } from '@/components/screen';
 import { SectionHeader } from '@/components/section-header';
+import { SavedList } from '@/features/library/SavedList';
 import { PassageCard } from '@/features/goals/PassageCard';
 import { useGoalRemoval } from '@/features/goals/useGoalRemoval';
 import { goalAction, progressFor, type GoalAction } from '@/services/goals/progress';
@@ -33,6 +34,7 @@ import {
   type Chunk,
   type Goal,
 } from '@/services/db/repos/goals';
+import { listSaved, type SavedPassage } from '@/services/db/repos/saved';
 import { itemHealth, reviewItemsForChunks } from '@/services/db/repos/reviews';
 import { sortByRisk } from '@/services/goals/memorized-order';
 import type { Health } from '@/services/scheduler';
@@ -58,6 +60,8 @@ export default function LibraryScreen() {
   const [dueByChunk, setDueByChunk] = useState<Record<string, number>>({});
   // What each passage in progress offers next (the same step Today names).
   const [actions, setActions] = useState<Record<string, GoalAction | null>>({});
+  // Verses saved in the Reader to memorize later.
+  const [saved, setSaved] = useState<SavedPassage[]>([]);
   const [loaded, setLoaded] = useState(false);
   // The first load threw: said as a failure, never as empty shelves. Once a
   // load has succeeded, a later failure keeps what is on screen instead.
@@ -69,7 +73,11 @@ export default function LibraryScreen() {
 
   // Reads everything this screen shows; `isCancelled` guards a blurred screen.
   const load = useCallback(async (isCancelled: () => boolean) => {
-    const [goals, focus] = await Promise.all([listGoals(), activeGoal()]);
+    const [goals, focus, savedPassages] = await Promise.all([
+      listGoals(),
+      activeGoal(),
+      listSaved(),
+    ]);
     const withChunks = await Promise.all(
       goals.map(async (goal) => ({ goal, chunks: await chunksForGoal(goal.id) })),
     );
@@ -91,6 +99,7 @@ export default function LibraryScreen() {
     for (const p of progress) next[p.goal.id] = goalAction(p);
     if (!isCancelled()) {
       setItems(withChunks);
+      setSaved(savedPassages);
       setFocusId(focus?.id ?? null);
       setHealthByChunk(health);
       setDueByChunk(due);
@@ -226,6 +235,7 @@ export default function LibraryScreen() {
         // A quieter way in beside Add passage: search, topics, a random verse.
         <TextLink label={t('findVerse')} disclosure onPress={() => router.push('/discover')} />
       )}
+      {saved.length > 0 && <SavedList saved={saved} />}
     </>
   );
 
