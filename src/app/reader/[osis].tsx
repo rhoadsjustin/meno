@@ -3,7 +3,7 @@
  * with superscript verse numbers, chapter navigation, and attribution.
  */
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Pressable,
   ScrollView,
@@ -26,6 +26,7 @@ import { neighbourChapter } from '@/features/reader/chapters';
 import { verseMark } from '@/features/reader/paginate';
 import { useReaderPrefs } from '@/features/reader/reader-prefs';
 import { readerType } from '@/features/reader/text-size';
+import { useReadingLog } from '@/features/reader/use-reading-log';
 import { showVerseActions } from '@/features/reader/verse-actions';
 import { useTranslation } from '@/i18n/react';
 import {
@@ -45,6 +46,9 @@ import { useThemeColors, fonts, layout, radius, spacing, scriptureType } from '@
 
 /** The one custom action a verse offers VoiceOver, beside reading it. */
 const MEMORIZE_ACTION = 'memorize';
+
+/** The bar and safe areas have long settled by now. */
+const LAYOUT_SETTLE_MS = 1000;
 
 export default function ReaderRoute() {
   const { osis, translation } = useLocalSearchParams<{ osis: string; translation?: string }>();
@@ -159,9 +163,45 @@ function Reader({
   // A new chapter opens at its top: the route only changes its params, so
   // the same scroll view stays mounted and would keep the last offset.
   const scroll = useRef<ScrollViewInstance>(null);
+  const place = useRef({ offset: 0, height: 0, textEnd: Infinity });
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [chapterKey]);
+  // Before the new text reports its layout, so the last chapter's end is
+  // never measured against this one.
+  useLayoutEffect(() => {
+    place.current.offset = 0;
+    place.current.textEnd = Infinity;
+  }, [chapterKey]);
+
+  // The reading log (docs/10 §12): time in use, and whether the chapter's
+  // last line was on screen. The book pose reports its own pages.
+  const { touched, reachedEnd } = useReadingLog({
+    translationId,
+    bookId,
+    chapter,
+    verses: current?.verses ?? null,
+  });
+  const checkEnd = () => {
+    const { offset, height, textEnd } = place.current;
+    if (height > 0 && offset + height >= textEnd) reachedEnd(chapter);
+  };
+  // A chapter short enough to need no scrolling. Asked once the layout has
+  // settled: on a cold start the text is first laid out without the bar, and
+  // an end that is about to move off screen would count as seen.
+  const settling = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const checkEndSettled = () => {
+    clearTimeout(settling.current);
+    settling.current = setTimeout(checkEnd, LAYOUT_SETTLE_MS);
+  };
+  useLayoutEffect(() => () => clearTimeout(settling.current), [chapterKey]);
+  const onBookPlace = useCallback(
+    (at: { chapter: number; atEnd: boolean }) => {
+      touched();
+      if (at.atEnd) reachedEnd(at.chapter);
+    },
+    [touched, reachedEnd],
+  );
 
   // Where reading stopped: the chapter last moved to in this book. A link
   // opens the chapter it names; when reading had gone on to another one,
@@ -236,7 +276,9 @@ function Reader({
   };
 
   return (
-    <View style={[styles.root, sides, { backgroundColor: colors.surface }]}>
+    <View
+      style={[styles.root, sides, { backgroundColor: colors.surface }]}
+      onTouchStart={touched}>
       {/* Native bar: back chevron, chapter title, previous/next as symbols —
           on iPhone Duo the system moves them to the side with the status bar. */}
       {/* In the book pose a swipe turns the page, so the swipe-back gesture
@@ -316,6 +358,7 @@ function Reader({
             chapters={chapters}
             textSize={textSize}
             onChapterChange={goToChapter}
+            onPlace={onBookPlace}
           />
         )
       ) : (
@@ -353,6 +396,16 @@ function Reader({
           <ScrollView
             ref={scroll}
             style={styles.flex}
+            onLayout={(e) => {
+              place.current.height = e.nativeEvent.layout.height;
+              checkEndSettled();
+            }}
+            onScroll={(e) => {
+              place.current.offset = e.nativeEvent.contentOffset.y;
+              touched();
+              checkEnd();
+            }}
+            scrollEventThrottle={100}
             contentContainerStyle={[styles.content, contentColumn]}>
             {resumeAt !== null && (
               <TextLink
@@ -366,41 +419,52 @@ function Reader({
             {current === null && (
               <LoadingState layout="inline" label={t('loadingChapter', { chapter: title })} />
             )}
-            {verses.length > 0 &&
-              (screenReader ? (
-                // One element per verse, "Verse 2. The same was…": VoiceOver
-                // moves verse by verse and can find its place again, where
-                // the flowed paragraph is a single element for the chapter.
-                // "Memorize this…" is each verse's action in the rotor.
-                verses.map((v) => (
-                  <Text
-                    key={`${v.chapter}:${v.verse}`}
-                    accessibilityLabel={t('verse', { verse: v.verse, text: v.text })}
-                    accessibilityActions={[{ name: MEMORIZE_ACTION, label: t('memorize') }]}
-                    onAccessibilityAction={(e) => {
-                      if (e.nativeEvent.actionName === MEMORIZE_ACTION) memorize(v);
-                    }}
-                    style={[type, { color: colors.ink, fontFamily: fonts?.scripture }]}>
-                    <Text style={{ color: colors.inkFaint }}>{verseMark(v.verse)}</Text>
-                    {v.text}
-                  </Text>
-                ))
-              ) : (
-                <Text style={[type, { color: colors.ink, fontFamily: fonts?.scripture }]}>
-                  {verses.map((v) => (
-                    // A long-press on a verse offers "Memorize this…".
+            {verses.length > 0 && (
+              // Keyed, so every chapter reports where its own text ends.
+              <View
+                key={chapterKey}
+                onLayout={(e) => {
+                  const { y, height } = e.nativeEvent.layout;
+                  // The last line only has to be in sight, not its leading.
+                  place.current.textEnd = y + height - type.lineHeight / 2;
+                  checkEndSettled();
+                }}>
+                {screenReader ? (
+                  // One element per verse, "Verse 2. The same was…": VoiceOver
+                  // moves verse by verse and can find its place again, where
+                  // the flowed paragraph is a single element for the chapter.
+                  // "Memorize this…" is each verse's action in the rotor.
+                  verses.map((v) => (
                     <Text
                       key={`${v.chapter}:${v.verse}`}
-                      suppressHighlighting
-                      onLongPress={() => offerActions(v)}
-                      style={picked === v.verse && { backgroundColor: colors.lapisWash }}>
-                      {/* Superscript digits in the text's own size (docs/07 §4). */}
+                      accessibilityLabel={t('verse', { verse: v.verse, text: v.text })}
+                      accessibilityActions={[{ name: MEMORIZE_ACTION, label: t('memorize') }]}
+                      onAccessibilityAction={(e) => {
+                        if (e.nativeEvent.actionName === MEMORIZE_ACTION) memorize(v);
+                      }}
+                      style={[type, { color: colors.ink, fontFamily: fonts?.scripture }]}>
                       <Text style={{ color: colors.inkFaint }}>{verseMark(v.verse)}</Text>
-                      {v.text}{' '}
+                      {v.text}
                     </Text>
-                  ))}
-                </Text>
-              ))}
+                  ))
+                ) : (
+                  <Text style={[type, { color: colors.ink, fontFamily: fonts?.scripture }]}>
+                    {verses.map((v) => (
+                      // A long-press on a verse offers "Memorize this…".
+                      <Text
+                        key={`${v.chapter}:${v.verse}`}
+                        suppressHighlighting
+                        onLongPress={() => offerActions(v)}
+                        style={picked === v.verse && { backgroundColor: colors.lapisWash }}>
+                        {/* Superscript digits in the text's own size (docs/07 §4). */}
+                        <Text style={{ color: colors.inkFaint }}>{verseMark(v.verse)}</Text>
+                        {v.text}{' '}
+                      </Text>
+                    ))}
+                  </Text>
+                )}
+              </View>
+            )}
             {verses.length > 0 && nextChapter !== undefined && (
               // The chapter's end leads on to the next one. Named for where
               // it goes; the bar's button keeps the plain "Next chapter".

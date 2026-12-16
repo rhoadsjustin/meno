@@ -79,6 +79,9 @@ chunks(id, goalId, orderIndex, startRef, endRef, tier /* 0..6 */, status /* lock
 
 attempts(id, chunkId, mode /* read|firstLetters|blanks25|blanks50|blanks75|arrange|type|speak */, accuracy, durationMs, missedWords JSON, createdAt, source /* practice|review|popquiz|unlock */)
 
+readingSessions(id, translationId, bookId, chapter, startedAt, durationMs, finished)
+  // the reading log (10 §12): one row per unbroken stretch in the Reader; references and times, never text
+
 reviewItems(id, chunkId, easiness REAL, intervalDays REAL, repetitions INT, dueAt, lastReviewedAt, health /* fresh|fading|atRisk */)
 
 streaks(id=1, current, longest, lastActiveDate, graceDaysAvailable, graceDaysUsedThisWeek)

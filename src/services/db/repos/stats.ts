@@ -2,6 +2,7 @@
 import { eq, gte } from 'drizzle-orm';
 
 import { db, tables } from '@/services/db';
+import { loggedReadingDays } from '@/services/db/repos/reading';
 import { localToday } from '@/services/db/repos/streaks';
 import { keepPracticeDays, parsePracticeDays } from '@/services/stats/practice-days';
 
@@ -86,10 +87,12 @@ export async function loadStats(weeks = 5): Promise<Stats> {
   const lockEvents = await db.select({ type: tables.lockEvents.type }).from(tables.lockEvents);
 
   // Practice grid: the last `weeks` weeks ending today. Days practiced on a
-  // passage that has since been deleted still count.
+  // passage that has since been deleted still count, and so does a reading
+  // day: it secured the streak (06 §1), so the grid must not show a gap.
   const practicedDates = new Set([
     ...allAttempts.map((a) => localToday(a.createdAt)),
     ...(await keptPracticeDays()),
+    ...(await loggedReadingDays()),
   ]);
   const days: { date: string; practiced: boolean }[] = [];
   const today = new Date();

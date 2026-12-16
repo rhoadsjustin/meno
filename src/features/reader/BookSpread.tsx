@@ -89,6 +89,7 @@ export function BookSpread({
   chapters,
   textSize,
   onChapterChange,
+  onPlace,
 }: {
   translationId: string;
   bookId: string;
@@ -98,6 +99,8 @@ export function BookSpread({
   /** Scripture size in points, before Dynamic Type. */
   textSize: number;
   onChapterChange: (chapter: number) => void;
+  /** Told of every spread shown, and whether the chapter ends on it. Stable. */
+  onPlace: (place: { chapter: number; atEnd: boolean }) => void;
 }) {
   const colors = useThemeColors();
   const { t } = useTranslation('reader');
@@ -178,6 +181,10 @@ export function BookSpread({
 
   const current = paged[pos.chapter];
   const spread = current ? spreadFor(current.pages, pos.anchor) : 0;
+  const atEnd = !!current && spread === spreadCount(current.pages) - 1;
+  useEffect(() => {
+    onPlace({ chapter: pos.chapter, atEnd });
+  }, [onPlace, pos.chapter, spread, atEnd]);
 
   const faces = (c: number, s: number): Record<Side, Face> => {
     const p = paged[c];
