@@ -6,9 +6,11 @@ export default {
   today: {
     focusLabel: 'Pasaje actual',
     nowOnWidgets: '{{title}} ya es tu pasaje actual.',
+    widgetsFailed: 'No se pudo hacer de {{title}} tu pasaje actual',
   },
   library: {
     nowOnWidgets: '{{title}} ya es tu pasaje actual.',
+    widgetsFailed: 'No se pudo hacer de {{title}} tu pasaje actual',
     goal: {
       onWidgets: 'Pasaje actual',
       showOnWidgets: 'Hacer actual',

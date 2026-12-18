@@ -1,6 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Card } from '@/components/card';
 import { useContentLayout } from '@/components/content-layout';
@@ -205,6 +205,11 @@ export default function StatsScreen() {
     </Card>
   );
 
+  // Dawn reciter is earned through Recite to Unlock, which only iOS has, so
+  // elsewhere the case leaves out a badge nobody could earn.
+  const badgeCodes =
+    Platform.OS === 'ios' ? BADGE_CODES : BADGE_CODES.filter((code) => code !== 'dawn_reciter');
+
   // The badge case as rows: medallion, the whole name, then how to earn it
   // (locked) or when it was earned. Nothing here is interactive.
   const badges = (
@@ -215,7 +220,7 @@ export default function StatsScreen() {
         {t('badgesTitle')}
       </Text>
       <View style={styles.badges}>
-        {BADGE_CODES.map((code) => {
+        {badgeCodes.map((code) => {
           const earnedAt = earned.get(code);
           const isEarned = earnedAt !== undefined;
           const name = badgeName(code);
