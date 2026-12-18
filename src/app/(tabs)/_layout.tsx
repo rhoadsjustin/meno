@@ -6,9 +6,11 @@ import { useThemeColors } from '@/theme';
 export default function TabsLayout() {
   const { t } = useTranslation('app');
   // The one accent (docs/07 §3): the selected tab is lapis, not system blue.
+  // Android hides the labels of unselected tabs once there are more than
+  // three; with `labeled` every tab keeps its name, as on iOS.
   const colors = useThemeColors();
   return (
-    <NativeTabs tintColor={colors.lapis}>
+    <NativeTabs tintColor={colors.lapis} labelVisibilityMode="labeled">
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t('tabs.today')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'sun.horizon', selected: 'sun.horizon.fill' }} md="today" />

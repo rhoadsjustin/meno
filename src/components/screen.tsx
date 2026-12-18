@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
-import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import {
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type ScrollViewInstance,
+} from 'react-native';
 
 import { contentColumn, contentColumnWide, useContentLayout } from '@/components/content-layout';
 import { useThemeColors, fonts, layout, spacing, textStyle } from '@/theme';
@@ -38,9 +45,19 @@ export function Screen({
   // the panes inside are bounded and scroll. (`flex: 1` on the content only
   // sets a minimum; taller content still grows past it.)
   const [viewport, setViewport] = useState(0);
+  // iOS fades content that scrolls beneath the status bar. Android draws it
+  // straight through the clock and icons, so there the page stops at the
+  // status bar's lower edge instead of scrolling under it.
+  const clipAtStatusBar = Platform.OS !== 'ios';
 
   return (
-    <View style={[styles.root, sides, { backgroundColor: colors.surface }]}>
+    <View
+      style={[
+        styles.root,
+        sides,
+        { backgroundColor: colors.surface },
+        clipAtStatusBar && { paddingTop: insets.top },
+      ]}>
       <ScrollView
         ref={scroller}
         scrollEnabled={!panes}
@@ -48,7 +65,7 @@ export function Screen({
         contentContainerStyle={[
           styles.content,
           wide ? contentColumnWide : contentColumn,
-          { paddingTop: insets.top + spacing.sm },
+          { paddingTop: (clipAtStatusBar ? 0 : insets.top) + spacing.sm },
           panes && viewport > 0 && { height: viewport, paddingBottom: 0 },
         ]}
         contentInsetAdjustmentBehavior="automatic">
