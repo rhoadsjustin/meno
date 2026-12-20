@@ -7,7 +7,7 @@
  */
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { closeModal } from '@/components/close-modal';
@@ -142,7 +142,15 @@ export function GoalWizard({ asked }: { asked: RefRange }) {
   }, [plan, title, allowRemoval, fromDiscover]);
 
   return (
-    <View style={[styles.root, sides, { backgroundColor: colors.surfaceRaised }]}>
+    <View
+      style={[
+        styles.root,
+        sides,
+        // Android presents this route full screen, not as a sheet, so the
+        // heading would sit under the status bar.
+        Platform.OS === 'android' && { paddingTop: insets.top },
+        { backgroundColor: colors.surfaceRaised },
+      ]}>
       <ScrollView
         style={styles.body}
         contentContainerStyle={[styles.content, contentColumn]}
