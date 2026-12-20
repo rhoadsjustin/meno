@@ -60,13 +60,21 @@ export function TypeRound({
   const reveal = useRevealAboveKeyboard();
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const sub = Keyboard.addListener('keyboardDidShow', (e) => {
-      // A beat after the keyboard lands, so the scroll view's keyboard inset
-      // is in place and there is room to scroll Check into view.
+    // A beat after the keyboard lands, so the scroll view's keyboard inset
+    // is in place and there is room to scroll Check into view.
+    const revealCheck = (keyboardTop: number) => {
+      clearTimeout(timer);
       timer = setTimeout(() => {
-        if (editor.current?.isFocused()) reveal(check.current, e.endCoordinates.screenY);
+        if (editor.current?.isFocused()) reveal(check.current, keyboardTop);
       }, 120);
-    });
+    };
+    const sub = Keyboard.addListener('keyboardDidShow', (e) =>
+      revealCheck(e.endCoordinates.screenY),
+    );
+    // The editor is focused as it mounts, and on a slow phone the keyboard
+    // can be up before this effect has run: its event is already gone.
+    const shown = Keyboard.isVisible() ? Keyboard.metrics() : undefined;
+    if (shown) revealCheck(shown.screenY);
     return () => {
       sub.remove();
       clearTimeout(timer);

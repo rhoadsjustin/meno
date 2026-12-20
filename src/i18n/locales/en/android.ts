@@ -9,9 +9,11 @@ export default {
   today: {
     focusLabel: 'Current passage',
     nowOnWidgets: '{{title}} is now your current passage.',
+    widgetsFailed: 'Couldn’t make {{title}} your current passage',
   },
   library: {
     nowOnWidgets: '{{title}} is now your current passage.',
+    widgetsFailed: 'Couldn’t make {{title}} your current passage',
     goal: {
       onWidgets: 'Current passage',
       showOnWidgets: 'Make current',
