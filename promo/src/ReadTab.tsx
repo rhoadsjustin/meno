@@ -35,7 +35,7 @@ const CAPTURE_W = 1206;
 /** The capture down to its last whole line of text. */
 const WHOLE = { y: 0, h: 985 };
 /** The selected verses inside the capture. */
-const SELECTION = { y: 330, h: 475 };
+const SELECTION = { y: 330, h: 452 };
 
 /** The Reel has more room under a headline: its pieces sit this much lower. */
 const REEL_LOWER = 90;
