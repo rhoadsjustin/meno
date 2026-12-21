@@ -4,14 +4,9 @@ import { Composition } from 'remotion';
 import { Abide, ABIDE_FRAMES } from './Abide';
 import { Advent, ADVENT_FRAMES } from './Advent';
 import { Duo, DUO_FRAMES } from './Duo';
-import {
-  FIND_VERSE_CARD_FRAMES,
-  FIND_VERSE_FRAMES,
-  FindVerse,
-  FindVerseCard,
-} from './FindVerse';
 import { FEED, FPS, REEL } from './layout';
 import { Promo, TOTAL_FRAMES } from './Promo';
+import { READ_TAB_CARD_FRAMES, READ_TAB_FRAMES, ReadTab, ReadTabCard } from './ReadTab';
 import { WHATS_NEW_CARD_FRAMES, WHATS_NEW_FRAMES, WhatsNew, WhatsNewCard } from './WhatsNew';
 import './theme';
 
@@ -26,9 +21,9 @@ const CUTS: { id: string; component: React.FC; frames: number; reel: boolean }[]
   { id: 'WhatsNew', component: WhatsNew, frames: WHATS_NEW_FRAMES, reel: true },
   // A still: render its last frame (`npm run still:whatsnew`).
   { id: 'WhatsNewCard', component: WhatsNewCard, frames: WHATS_NEW_CARD_FRAMES, reel: true },
-  { id: 'FindVerse', component: FindVerse, frames: FIND_VERSE_FRAMES, reel: true },
-  // A still: render its last frame (`npm run still:findverse`).
-  { id: 'FindVerseCard', component: FindVerseCard, frames: FIND_VERSE_CARD_FRAMES, reel: true },
+  { id: 'ReadTab', component: ReadTab, frames: READ_TAB_FRAMES, reel: true },
+  // A still: render its last frame (`npm run still:readtab`).
+  { id: 'ReadTabCard', component: ReadTabCard, frames: READ_TAB_CARD_FRAMES, reel: true },
 ];
 
 export const RemotionRoot: React.FC = () => (
