@@ -62,6 +62,16 @@ adding one line to `CUTS` in `src/Root.tsx`.
   file is the still for a feed post and a Story; `npm run still:whatsnew` renders its last
   frame in both shapes.
 
+- **FindVerse** (`src/FindVerse.tsx`, 19s): the 1.10 release, Find a verse. The opening
+  card, the screen on a phone, then its three ways in (the suggested verse, the topics,
+  the search) and the update line. Its one capture is the What's New picture the app
+  ships for 1.10 (`assets/images/whats-new/find-verse.webp`, copied to `public/img/v110/`,
+  committed): Find a verse on a fresh install, cropped to the content column with no
+  status bar, so the phone draws the shared status bar over it. The verse is WEB. The
+  topic pills and the search field are drawn in the video's own type, not captured.
+  Shares the 1.9 cut's opening and closing cards and its cue (`advent.wav`).
+  **FindVerseCard** is the still; `npm run still:findverse` renders it in both shapes.
+
 ```bash
 npm install
 npm run music          # build the soundtracks first (see Assets)
@@ -76,6 +86,9 @@ npm run render:advent:reel # -> out/meno-advent-9x16.mp4
 npm run render:whatsnew      # -> out/meno-1.9.mp4
 npm run render:whatsnew:reel # -> out/meno-1.9-9x16.mp4
 npm run still:whatsnew       # -> out/meno-1.9-post.png, out/meno-1.9-story.png
+npm run render:findverse      # -> out/meno-1.10.mp4
+npm run render:findverse:reel # -> out/meno-1.10-9x16.mp4
+npm run still:findverse       # -> out/meno-1.10-post.png, out/meno-1.10-story.png
 npm run typecheck
 ```
 
