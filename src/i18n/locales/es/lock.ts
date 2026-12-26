@@ -30,7 +30,7 @@ export default {
     relockLabel: 'Los bloqueos vuelven después de',
     relockOption: '{{count}} min',
     notificationNote:
-      'En un bloqueo, el botón de desbloqueo envía una notificación que te lleva a tu versículo, así que tu iPhone puede pedirte permiso para las notificaciones.',
+      'En un bloqueo, “Practicar para desbloquear” envía una notificación que te lleva a tu versículo, así que tu iPhone puede pedirte permiso para las notificaciones.',
     turnOn: 'Activar',
     turnOnFailed: 'No se pudo activar Recitar para desbloquear. Inténtalo de nuevo.',
     doneTitle: 'Todo listo',
@@ -42,7 +42,7 @@ export default {
       'Tus apps bloqueadas te piden tu versículo ahora, y otra vez {{count}} minutos después de cada desbloqueo.',
     doneSchedule: 'Tus apps bloqueadas te piden tu versículo entre las 9 y las 11 p. m.',
     doneNotification:
-      'En el bloqueo, toca el botón de desbloqueo y luego toca la notificación de Meno.',
+      'En el bloqueo, toca “Practicar para desbloquear” y luego toca la notificación de Meno.',
     doneNoNotification:
       'Las notificaciones de Meno están desactivadas, así que el bloqueo no puede traerte aquí. Cuando veas un bloqueo, abre Meno para recitar, o permite las notificaciones en Ajustes del iPhone.',
     doneEscape:
@@ -63,13 +63,7 @@ export default {
   },
   shield: {
     subtitleFallback: 'Recita tu versículo para continuar.',
-    primaryButton: {
-      read: 'Leer para desbloquear',
-      recite: 'Recitar para desbloquear',
-      fill: 'Completar para desbloquear',
-      arrange: 'Ordenar para desbloquear',
-      type: 'Escribir para desbloquear',
-    },
+    primaryButton: 'Practicar para desbloquear',
     secondaryButton: 'Omitir',
     notificationBody: {
       read: 'Toca aquí para leer y continuar.',

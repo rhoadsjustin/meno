@@ -120,7 +120,7 @@ export function LockSetup() {
     setBusy(true);
     setTurnOnFailed(false);
     try {
-      // The shield's "Recite to unlock" bounce arrives as a tappable
+      // The shield's "Practice to unlock" bounce arrives as a tappable
       // notification, so notification permission is part of setup. The step
       // says so above the button; a refusal is not a failure, the done step
       // explains what to do without it.

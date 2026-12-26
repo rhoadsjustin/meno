@@ -28,7 +28,7 @@ export default {
     relockLabel: 'Shields return after',
     relockOption: '{{count}} min',
     notificationNote:
-      'On a shield, the unlock button sends a notification that brings you to your verse, so your iPhone may ask to allow notifications.',
+      'On a shield, “Practice to unlock” sends a notification that brings you to your verse, so your iPhone may ask to allow notifications.',
     turnOn: 'Turn on',
     turnOnFailed: 'Recite to Unlock couldn’t be turned on. Try again.',
     doneTitle: 'You’re set',
@@ -38,7 +38,7 @@ export default {
     doneEveryPickup_other:
       'Your shielded apps ask for your verse now, and again {{count}} minutes after each unlock.',
     doneSchedule: 'Your shielded apps ask for your verse between 9 and 11pm.',
-    doneNotification: 'On the shield, tap the unlock button, then tap the notification from Meno.',
+    doneNotification: 'On the shield, tap “Practice to unlock”, then tap the notification from Meno.',
     doneNoNotification:
       'Notifications are off for Meno, so the shield can’t bring you here. When you see a shield, open Meno to recite, or allow notifications in iPhone Settings.',
     doneEscape:
@@ -60,14 +60,8 @@ export default {
   /** The Screen Time shield and the notification its button sends. Keep short. */
   shield: {
     subtitleFallback: 'Recite your verse to continue.',
-    // Named for what the unlock asks: the step the verse's practice is on.
-    primaryButton: {
-      read: 'Read to unlock',
-      recite: 'Recite to unlock',
-      fill: 'Fill in the blanks to unlock',
-      arrange: 'Arrange to unlock',
-      type: 'Type to unlock',
-    },
+    // One label for every step; the notification says which step it is.
+    primaryButton: 'Practice to unlock',
     secondaryButton: 'Override',
     notificationBody: {
       read: 'Tap here to read and continue.',

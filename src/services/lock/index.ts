@@ -104,9 +104,9 @@ function normalizeStatus(status: unknown): LockAuthStatus {
  * hint as subtitle, a primary button that opens the app, secondary
  * "Override" clears the shields — always available (04 §6).
  *
- * The primary button and its notification name what the unlock will ask for
- * (`mode`, the step the verse's practice is on): "Read to unlock", "Fill in
- * the blanks to unlock", "Recite to unlock".
+ * The primary button reads "Practice to unlock" whatever the step; the
+ * notification it sends says what the unlock will ask for (`mode`, the step
+ * the verse's practice is on): "Tap here to read and continue."
  *
  * The labels are stored natively in the UI language of the moment;
  * `refreshShieldForCurrentVerse` re-publishes them on every launch and
@@ -126,7 +126,7 @@ export function configureShield(
       subtitle: verseText
         ? `${firstLetters(verseText).slice(0, 120)}`
         : t('lock:shield.subtitleFallback'),
-      primaryButtonLabel: t(`lock:shield.primaryButton.${action}`),
+      primaryButtonLabel: t('lock:shield.primaryButton'),
       secondaryButtonLabel: t('lock:shield.secondaryButton'),
       iconSystemName: 'book.closed.fill',
       // Untinted, the symbol renders black and vanishes on the dark shield. Dark-mode
@@ -149,7 +149,7 @@ export function configureShield(
             type: 'sendNotification',
             payload: {
               identifier: 'meno-unlock',
-              title: reference || t(`lock:shield.primaryButton.${action}`),
+              title: reference || t('lock:shield.primaryButton'),
               body: t(`lock:shield.notificationBody.${action}`),
               sound: 'default',
               // The package's Swift supports 'timeSensitive' but its TS
@@ -388,7 +388,7 @@ export async function maybePresentUnlock(): Promise<void> {
 }
 
 /**
- * The step the unlock will ask for, for the shield's button: as the unlock
+ * The step the unlock will ask for, for the shield's notification: as the unlock
  * screen decides it. With the random-memorized source and a memorized verse
  * to draw, that verse is spoken; otherwise it is the current verse's step.
  */

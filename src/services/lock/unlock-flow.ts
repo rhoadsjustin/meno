@@ -33,9 +33,10 @@ export function unlockMode(
 }
 
 /**
- * What the user does to unlock, as the shield's button and its notification
- * name it: "Read to unlock", "Fill in the blanks to unlock". First Letters is
- * a recitation from the letters, so it shares Speak's word.
+ * What the user does to unlock, as the shield's notification names it: "Tap
+ * here to read and continue." (The button itself always reads "Practice to
+ * unlock".) First Letters is a recitation from the letters, so it shares
+ * Speak's word.
  */
 export type UnlockAction = 'read' | 'recite' | 'fill' | 'arrange' | 'type';
 
