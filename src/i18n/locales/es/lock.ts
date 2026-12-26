@@ -55,6 +55,8 @@ export default {
       'Meno no pudo quitar los bloqueos. Toca Omitir, o usa “Desactivar y quitar todos los bloqueos ahora” en Ajustes.',
     missedRetry: 'Casi: se te escaparon algunas palabras. ¿Otro intento?',
     missedFinal: 'Casi: se te escaparon algunas palabras.',
+    notYetRetry: 'Todavía no. ¿Otro intento?',
+    notYetFinal: 'Todavía no.',
     keepTrying: 'Seguir intentando',
     success: 'La Palabra permanece en ti. Adelante.',
     override: 'Omitir',

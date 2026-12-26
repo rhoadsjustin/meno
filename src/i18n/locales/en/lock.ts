@@ -51,6 +51,8 @@ export default {
       'Meno couldn’t clear the shields. Tap Override, or use “Turn off and clear all shields now” in Settings.',
     missedRetry: 'Close — a few words slipped. One more go?',
     missedFinal: 'Close — a few words slipped.',
+    notYetRetry: 'Not there yet. One more go?',
+    notYetFinal: 'Not there yet.',
     keepTrying: 'Keep trying',
     success: 'The Word remains in you. Carry on.',
     override: 'Override',

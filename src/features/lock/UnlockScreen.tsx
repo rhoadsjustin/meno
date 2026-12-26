@@ -1,7 +1,9 @@
 /**
- * Recite-to-unlock quiz (docs/04 §4): one job, minimal chrome. Speak by
- * default with an instant Type toggle, forgiving 85% threshold, one retry,
- * then Override offered prominently. Never traps the user (04 §6).
+ * Recite-to-unlock quiz (docs/04 §4): one job, minimal chrome. It asks for
+ * the step the verse's practice is on (`unlockMode`): Read for a verse not
+ * yet practiced, on up to Speak, which keeps its instant Type toggle. A
+ * forgiving 85% threshold on the graded steps, one retry, then Override
+ * offered prominently. Never traps the user (04 §6).
  *
  * Override is on screen, enabled, in every phase before the shields are
  * cleared: `unlockActions` (services/lock/unlock-flow.ts, unit-tested) says
@@ -29,10 +31,26 @@ import { loadLockConfig, recordLockEvent } from '@/services/db/repos/lock';
 import { secureToday } from '@/services/db/repos/streaks';
 import { rescheduleAll } from '@/services/notifications';
 import { recordAttempt } from '@/services/db/repos/attempts';
+import { loadActiveSession } from '@/services/db/repos/sessionStore';
 import { clearShields, registerUnlockMount, scheduleRelock } from '@/services/lock';
-import { phaseAfterAttempt, unlockActions, type UnlockPhase } from '@/services/lock/unlock-flow';
-import { SpeakRound, type SpeakOutcome } from '@/features/practice/rounds/SpeakRound';
-import { useThemeColors, fonts, layout, spacing, displayType } from '@/theme';
+import {
+  phaseAfterAttempt,
+  phaseAfterSelfReport,
+  unlockActions,
+  unlockMode,
+  type UnlockPhase,
+} from '@/services/lock/unlock-flow';
+import { blanksDensity, TIERS, type PracticeMode } from '@/services/practice/tiers';
+import { ArrangeRound } from '@/features/practice/rounds/ArrangeRound';
+import { BlanksRound } from '@/features/practice/rounds/BlanksRound';
+import { FirstLettersRound } from '@/features/practice/rounds/FirstLettersRound';
+import { ReadRound } from '@/features/practice/rounds/ReadRound';
+import { SpeakRound } from '@/features/practice/rounds/SpeakRound';
+import { TypeRound } from '@/features/practice/rounds/TypeRound';
+import { useThemeColors, fonts, layout, spacing, displayType, textStyle } from '@/theme';
+
+/** What a round reports: a grade, or for Read and First Letters, the user's word. */
+type RoundReport = { accuracy: number; unitCount: number } | { selfPass: boolean };
 
 /** A reason the quiz can't start, in words meant for the screen. */
 class UnlockNotice extends Error {}
@@ -73,20 +91,30 @@ export function UnlockScreen() {
   // The quiz is replaced by its result in place: tell VoiceOver what happened.
   useEffect(() => {
     if (phase.kind !== 'failed' && phase.kind !== 'success') return;
-    const score = t('practice:feedback.accuracyLabel', { value: Math.round(phase.accuracy * 100) });
     const message =
       phase.kind === 'success'
         ? t('unlock.success')
-        : phase.attempt === 1
-          ? t('unlock.missedRetry')
-          : t('unlock.missedFinal');
-    announce(`${score}. ${message}`);
+        : phase.accuracy === null
+          ? phase.attempt === 1
+            ? t('unlock.notYetRetry')
+            : t('unlock.notYetFinal')
+          : phase.attempt === 1
+            ? t('unlock.missedRetry')
+            : t('unlock.missedFinal');
+    // A step with no grade has no score to read out.
+    announce(
+      phase.accuracy === null
+        ? message
+        : `${t('practice:feedback.accuracyLabel', { value: Math.round(phase.accuracy * 100) })}. ${message}`,
+    );
   }, [phase, t]);
 
   // Single-instance guard: while mounted, presentUnlock() is a no-op.
   useEffect(() => registerUnlockMount(), []);
   const [verse, setVerse] = useState<{
     chunk: Chunk | null;
+    /** The step asked for: the one the verse's practice is on. */
+    mode: PracticeMode;
     reference: string;
     text: string;
     translationId: string;
@@ -120,8 +148,12 @@ export function UnlockScreen() {
           end: { bookId: chunk.endBookId, chapter: chunk.endChapter, verse: chunk.endVerse },
         };
         const verses = await getPassage(goal.translationId, range);
+        // A session left part-way through this verse says which round it is
+        // on; without one it is the first round of the verse's next tier.
+        const session = await loadActiveSession().catch(() => null);
         setVerse({
           chunk,
+          mode: unlockMode(chunk, session),
           reference: formatRange(range),
           text: verses.map((v) => v.text).join(' '),
           translationId: goal.translationId,
@@ -139,7 +171,7 @@ export function UnlockScreen() {
   }, []);
 
   const unlock = useCallback(
-    async (accuracy: number) => {
+    async (accuracy: number | null) => {
       if (unlocking.current) return;
       unlocking.current = true;
       try {
@@ -161,13 +193,14 @@ export function UnlockScreen() {
         await recordLockEvent({
           type: 'reciteSuccess',
           verseChunkId: verse?.chunk?.id,
-          accuracy,
+          accuracy: accuracy ?? undefined,
         });
         if (verse?.chunk) {
           await recordAttempt({
             chunkId: verse.chunk.id,
-            mode: 'speak',
-            accuracy,
+            mode: verse.mode,
+            // As practice records a round with no grade.
+            accuracy: accuracy ?? 1,
             durationMs: 0,
             missedWords: [],
             source: 'unlock',
@@ -205,11 +238,14 @@ export function UnlockScreen() {
   }, [verse, leave]);
 
   const onRoundDone = useCallback(
-    (outcome: SpeakOutcome) => {
+    (report: RoundReport) => {
       if (phase.kind !== 'quiz') return;
-      const next = phaseAfterAttempt(phase.attempt, outcome.accuracy);
+      const next =
+        'selfPass' in report
+          ? phaseAfterSelfReport(phase.attempt, report.selfPass)
+          : phaseAfterAttempt(phase.attempt, report.accuracy, report.unitCount);
       if (next.kind === 'success') {
-        void unlock(outcome.accuracy);
+        void unlock(next.accuracy);
       } else {
         void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
         setPhase(next);
@@ -218,7 +254,11 @@ export function UnlockScreen() {
     [phase, unlock],
   );
 
-  const footer = actions.retry || actions.keepTrying || actions.override === 'prominent';
+  // Read has no state of its own: its one action is the pinned footer, as
+  // on the practice screen.
+  const reading = phase.kind === 'quiz' && verse?.mode === 'read';
+  const footer =
+    reading || actions.retry || actions.keepTrying || actions.override === 'prominent';
 
   return (
     <View style={[styles.root, sides, { backgroundColor: colors.surface, paddingTop: insets.top }]}>
@@ -247,39 +287,63 @@ export function UnlockScreen() {
         )}
 
         {phase.kind === 'quiz' && verse && (
-          <SpeakRound
-            key={phase.attempt}
-            text={verse.text}
-            reference={verse.reference}
-            translationId={verse.translationId}
-            onDone={onRoundDone}
-          />
+          <>
+            {/* Type and Speak name the verse themselves. */}
+            {verse.mode !== 'type' && verse.mode !== 'speak' && (
+              <Text style={[styles.reference, { color: colors.inkFaint, fontFamily: fonts?.ui }]}>
+                {t('practice:round.header', {
+                  reference: verse.reference,
+                  tier: TIERS.find((d) => d.modes.includes(verse.mode))?.name ?? '',
+                })}
+              </Text>
+            )}
+            <UnlockRound
+              key={phase.attempt}
+              mode={verse.mode}
+              attempt={phase.attempt}
+              chunkId={verse.chunk?.id ?? verse.reference}
+              text={verse.text}
+              reference={verse.reference}
+              translationId={verse.translationId}
+              onDone={onRoundDone}
+            />
+          </>
         )}
 
         {phase.kind === 'failed' && (
           <>
-            <Text
-              accessibilityLabel={t('practice:feedback.accuracyLabel', {
-                value: Math.round(phase.accuracy * 100),
-              })}
-              style={[styles.accuracy, { color: colors.error, fontFamily: fonts?.scripture }]}>
-              {t('common:percent', { value: Math.round(phase.accuracy * 100) })}
-            </Text>
+            {phase.accuracy !== null && (
+              <Text
+                accessibilityLabel={t('practice:feedback.accuracyLabel', {
+                  value: Math.round(phase.accuracy * 100),
+                })}
+                style={[styles.accuracy, { color: colors.error, fontFamily: fonts?.scripture }]}>
+                {t('common:percent', { value: Math.round(phase.accuracy * 100) })}
+              </Text>
+            )}
             <Text style={[styles.body, { color: colors.inkFaint, fontFamily: fonts?.ui }]}>
-              {actions.retry ? t('unlock.missedRetry') : t('unlock.missedFinal')}
+              {phase.accuracy === null
+                ? actions.retry
+                  ? t('unlock.notYetRetry')
+                  : t('unlock.notYetFinal')
+                : actions.retry
+                  ? t('unlock.missedRetry')
+                  : t('unlock.missedFinal')}
             </Text>
           </>
         )}
 
         {phase.kind === 'success' && (
           <>
-            <Text
-              accessibilityLabel={t('practice:feedback.accuracyLabel', {
-                value: Math.round(phase.accuracy * 100),
-              })}
-              style={[styles.accuracy, { color: colors.gold, fontFamily: fonts?.scripture }]}>
-              {t('common:percent', { value: Math.round(phase.accuracy * 100) })}
-            </Text>
+            {phase.accuracy !== null && (
+              <Text
+                accessibilityLabel={t('practice:feedback.accuracyLabel', {
+                  value: Math.round(phase.accuracy * 100),
+                })}
+                style={[styles.accuracy, { color: colors.gold, fontFamily: fonts?.scripture }]}>
+                {t('common:percent', { value: Math.round(phase.accuracy * 100) })}
+              </Text>
+            )}
             <Text style={[styles.body, { color: colors.ink, fontFamily: fonts?.ui }]}>
               {t('unlock.success')}
             </Text>
@@ -291,6 +355,13 @@ export function UnlockScreen() {
           keyboard. On a short window the actions stay on screen. */}
       {footer && (
         <ActionFooter>
+          {reading && (
+            <Button
+              label={t('practice:read.done')}
+              onPress={() => onRoundDone({ selfPass: true })}
+              testID="unlock-read-done"
+            />
+          )}
           {actions.retry && (
             <Button
               label={t('common:retry')}
@@ -319,6 +390,66 @@ export function UnlockScreen() {
   );
 }
 
+/** The round for the step asked for, as the practice screen serves it. */
+function UnlockRound({
+  mode,
+  attempt,
+  chunkId,
+  text,
+  reference,
+  translationId,
+  onDone,
+}: {
+  mode: PracticeMode;
+  /** Varies which words are blanked and how the tiles are dealt on a retry. */
+  attempt: number;
+  chunkId: string;
+  text: string;
+  reference: string;
+  translationId: string;
+  onDone: (report: RoundReport) => void;
+}) {
+  switch (mode) {
+    case 'read':
+      // Its one action is in the screen's footer.
+      return <ReadRound text={text} />;
+    case 'firstLetters':
+      return <FirstLettersRound text={text} onResult={(selfPass) => onDone({ selfPass })} />;
+    case 'blanks25':
+    case 'blanks50':
+    case 'blanks75':
+      return (
+        <BlanksRound
+          text={text}
+          density={blanksDensity(mode)}
+          chunkId={chunkId}
+          attemptNo={attempt}
+          onDone={onDone}
+        />
+      );
+    case 'arrange':
+      return <ArrangeRound text={text} chunkId={chunkId} attemptNo={attempt} onDone={onDone} />;
+    case 'type':
+      return (
+        <TypeRound
+          text={text}
+          reference={reference}
+          translationId={translationId}
+          onDone={onDone}
+        />
+      );
+    case 'speak':
+      return (
+        <SpeakRound
+          text={text}
+          reference={reference}
+          translationId={translationId}
+          onDone={onDone}
+        />
+      );
+  }
+}
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   scroll: { flex: 1 },
@@ -336,6 +467,7 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxxl,
     gap: spacing.sm,
   },
+  reference: { ...textStyle.footnote, marginBottom: spacing.lg },
   body: { fontSize: 16, lineHeight: 22, marginTop: spacing.lg },
   accuracy: { fontSize: displayType.medium, marginTop: spacing.xl },
   // Padded past the label on every side: the override is never a small
