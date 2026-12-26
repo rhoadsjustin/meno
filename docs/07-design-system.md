@@ -160,7 +160,7 @@ User-facing copy uses these terms and no synonyms, in `en` and `es` together. Ch
 | The notifications feature and its Settings switch | Reminders | Recordatorios | quizzes, nudges |
 | Its three kinds (05 §2) | Daily reminder, Pop quiz, Streak reminder | Recordatorio diario, Prueba sorpresa, Recordatorio de racha | surprise quiz, nudge |
 | The phone lock feature (04) | Recite to Unlock (capitalised, no hyphens) | Recitar para desbloquear | recite-to-unlock |
-| The shield's primary button | Recite to unlock | Recitar para desbloquear | |
+| The shield's primary button | Practice to unlock | Practicar para desbloquear | |
 | Leaving a shield without reciting | Override | Omitir | skip, bypass |
 | An app behind the lock | shielded app, shield | app bloqueada, bloqueo | blocked, locked |
 | The global off control (the "kill switch" of 04 §6) | Turn off and clear all shields now | Desactivar y quitar todos los bloqueos ahora | kill switch |

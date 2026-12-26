@@ -6,6 +6,7 @@ import { Advent, ADVENT_FRAMES } from './Advent';
 import { Duo, DUO_FRAMES } from './Duo';
 import { FEED, FPS, REEL } from './layout';
 import { Promo, TOTAL_FRAMES } from './Promo';
+import { READ_TAB_CARD_FRAMES, READ_TAB_FRAMES, ReadTab, ReadTabCard } from './ReadTab';
 import { WHATS_NEW_CARD_FRAMES, WHATS_NEW_FRAMES, WhatsNew, WhatsNewCard } from './WhatsNew';
 import './theme';
 
@@ -20,6 +21,9 @@ const CUTS: { id: string; component: React.FC; frames: number; reel: boolean }[]
   { id: 'WhatsNew', component: WhatsNew, frames: WHATS_NEW_FRAMES, reel: true },
   // A still: render its last frame (`npm run still:whatsnew`).
   { id: 'WhatsNewCard', component: WhatsNewCard, frames: WHATS_NEW_CARD_FRAMES, reel: true },
+  { id: 'ReadTab', component: ReadTab, frames: READ_TAB_FRAMES, reel: true },
+  // A still: render its last frame (`npm run still:readtab`).
+  { id: 'ReadTabCard', component: ReadTabCard, frames: READ_TAB_CARD_FRAMES, reel: true },
 ];
 
 export const RemotionRoot: React.FC = () => (

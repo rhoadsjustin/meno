@@ -62,6 +62,16 @@ adding one line to `CUTS` in `src/Root.tsx`.
   file is the still for a feed post and a Story; `npm run still:whatsnew` renders its last
   frame in both shapes.
 
+- **ReadTab** (`src/ReadTab.tsx`, 19s): the 1.11 release. The opening card, the Read tab,
+  selecting verses to memorize or save, the one search, reading that keeps the streak,
+  then the update line. Its one capture is the What's New picture the app ships for 1.11
+  (`assets/images/whats-new/read-tab.webp`, copied to `public/img/v111/`, committed): the
+  top of the Read tab at Psalm 23 with two verses selected, cropped with no status bar,
+  so it is shown as a card and not on a phone. The text is WEB. The buttons, the search
+  field and the two-minute ring are drawn in the video's own type, not captured.
+  Shares the 1.9 cut's opening and closing cards and its cue (`advent.wav`).
+  **ReadTabCard** is the still; `npm run still:readtab` renders it in both shapes.
+
 ```bash
 npm install
 npm run music          # build the soundtracks first (see Assets)
@@ -76,6 +86,9 @@ npm run render:advent:reel # -> out/meno-advent-9x16.mp4
 npm run render:whatsnew      # -> out/meno-1.9.mp4
 npm run render:whatsnew:reel # -> out/meno-1.9-9x16.mp4
 npm run still:whatsnew       # -> out/meno-1.9-post.png, out/meno-1.9-story.png
+npm run render:readtab        # -> out/meno-1.11.mp4
+npm run render:readtab:reel # -> out/meno-1.11-9x16.mp4
+npm run still:readtab         # -> out/meno-1.11-post.png, out/meno-1.11-story.png
 npm run typecheck
 ```
 

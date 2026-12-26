@@ -10,8 +10,8 @@ The differentiating feature and the riskiest. Read this whole doc before touchin
    - **Every pickup** — after a successful recitation, apps stay open; shields re-arm after N minutes (user-set: 15/30/60) of the unlock.
    - **Schedule** — shields active during chosen windows (e.g., 6–8am, 9pm–midnight).
 3. They choose the verse source: **current memory verse** or **random memorized verse**.
-4. When a shielded app is opened, iOS shows our custom **shield screen**: verse reference, "Recite to unlock" button, and "Override" button.
-5. **Recite to unlock** deep-links into the app's `unlock` screen → Speak (or Type) quiz at a forgiving threshold (≥85%) → on pass, we clear the shields per the mode, celebrate briefly, and bounce the user back.
+4. When a shielded app is opened, iOS shows our custom **shield screen**: verse reference, a "Practice to unlock" button, and "Override" button.
+5. **Practice to unlock** deep-links into the app's `unlock` screen → the step the verse's practice is on (§4), at a forgiving threshold (≥85%) where it is graded → on pass, we clear the shields per the mode, celebrate briefly, and bounce the user back.
 6. **Override** always works (§6).
 
 ## 2. Apple entitlement — DO THIS FIRST
@@ -28,7 +28,7 @@ Use `react-native-device-activity` (kingstinct). It wraps the three frameworks a
 - `DeviceActivitySelectionView` (or the picker call) → returns the opaque `familyActivitySelection` string → persist in `lockConfig.activitySelectionToken`
 - `ManagedSettings` shielding: apply/clear shields for the selection
 - `DeviceActivity` schedules: define monitoring intervals that (re)apply shields via the **DeviceActivityMonitor extension** (`intervalDidStart` → set `store.shield.applications`; `intervalDidEnd` → clear)
-- **ShieldConfiguration extension**: styles the shield (title = verse reference, subtitle = first-letters hint, primary button "Recite to unlock", secondary "Not now / Override")
+- **ShieldConfiguration extension**: styles the shield (title = verse reference, subtitle = first-letters hint, primary button "Practice to unlock", secondary "Not now / Override")
 - **ShieldAction extension**: primary button → open host app via deep link `meno://unlock?source=shield`; secondary → override flow
 
 ### Mode mechanics
@@ -43,8 +43,12 @@ Extensions can't touch the app's SQLite. Share via **App Group** UserDefaults: c
 ## 4. The unlock quiz
 
 - Route: `app/unlock.tsx`, launched via deep link. Minimal chrome, one job.
-- Default Speak mode with instant "Type instead" toggle (loud environments, mic-shy moments).
-- Threshold **85%** (more forgiving than practice — this is friction-with-grace, not an exam). One retry, then the screen offers Override prominently. Never trap someone in a failed-quiz loop.
+- **The step asked for is the one the verse's practice is on** (`unlockMode` in `src/services/lock/unlock-flow.ts`, unit-tested): the round the Practice button would open for that verse. A verse not yet practiced is read; one at Blanks 25 is filled in; and so on up the ladder (03 §1) to Speak. If a practice session was left part-way through the verse, it is that session's current round (Blanks 75 after Blanks 50); otherwise the first round of the verse's next tier. A memorized verse (the random-memorized source) and one that has topped the ladder are spoken.
+- The shield's button reads "Practice to unlock" for every step. The notification it sends says which (`unlockAction`): "Tap here to read / recite (First Letters and Speak) / fill in the blanks / arrange the verse / type the verse and continue." That wording is published with the verse, and the app publishes the shield on launch, on foreground, when it is left, and when the focus changes, so a step cleared in practice reaches it as the app closes.
+- Speak keeps its instant "Type instead" toggle (loud environments, mic-shy moments).
+- Read and First Letters are not graded: "I've read it twice" and "Mostly got it" unlock, and "Not yet" is a miss like any other.
+- An unlock is recorded as an attempt in the step's own mode (`source: 'unlock'`) but never moves the verse up the ladder: only a practice session clears a tier.
+- Threshold **85%** on the graded steps (more forgiving than practice — this is friction-with-grace, not an exam), with the one slip every graded mode allows on a round of a few blanks or tiles. One retry, then the screen offers Override prominently. Never trap someone in a failed-quiz loop.
 - Success: clear shields per mode, log `lockEvents(reciteSuccess)`, count toward streak + SM-2, brief success state (<1.5s), then `UIApplication` returns user to where they were (or Today screen).
 
 ## 5. Setup UX (lock-setup flow)

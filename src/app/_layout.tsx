@@ -177,6 +177,9 @@ function RootLayout() {
       } else if (state === 'background') {
         // Publish the widget snapshot on every app close (05 §1).
         void publishWidgetSnapshot();
+        // And the shield, so its verse and its notification's wording ("Tap
+        // here to read", "to recite") follow a step cleared in this visit.
+        void refreshShieldForCurrentVerse();
         // Siri is asked once the app is out of front; hand it the current
         // translation before then (services/siri).
         void publishSiriContext();

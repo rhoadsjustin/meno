@@ -13,8 +13,10 @@ export const C = {
   white: '#FFFFFF',
 };
 
-export const SERIF = '"Meno Serif", "New York", Georgia, serif';
-export const SANS = '"Meno Sans", -apple-system, "SF Pro", system-ui, sans-serif';
+// Charter and Inter stand in on a machine without the Apple fonts (a Linux
+// draft render); a Mac never reaches them.
+export const SERIF = '"Meno Serif", "New York", Georgia, "Bitstream Charter", serif';
+export const SANS = '"Meno Sans", -apple-system, "SF Pro", Inter, system-ui, sans-serif';
 
 // New York and SF Pro are copied from /System/Library/Fonts into public/fonts
 // for local renders (gitignored — see README).

@@ -28,7 +28,7 @@ export default {
     relockLabel: 'Shields return after',
     relockOption: '{{count}} min',
     notificationNote:
-      'On a shield, “Recite to unlock” sends a notification that brings you to your verse, so your iPhone may ask to allow notifications.',
+      'On a shield, “Practice to unlock” sends a notification that brings you to your verse, so your iPhone may ask to allow notifications.',
     turnOn: 'Turn on',
     turnOnFailed: 'Recite to Unlock couldn’t be turned on. Try again.',
     doneTitle: 'You’re set',
@@ -38,7 +38,7 @@ export default {
     doneEveryPickup_other:
       'Your shielded apps ask for your verse now, and again {{count}} minutes after each unlock.',
     doneSchedule: 'Your shielded apps ask for your verse between 9 and 11pm.',
-    doneNotification: 'On the shield, tap “Recite to unlock”, then tap the notification from Meno.',
+    doneNotification: 'On the shield, tap “Practice to unlock”, then tap the notification from Meno.',
     doneNoNotification:
       'Notifications are off for Meno, so the shield can’t bring you here. When you see a shield, open Meno to recite, or allow notifications in iPhone Settings.',
     doneEscape:
@@ -51,6 +51,8 @@ export default {
       'Meno couldn’t clear the shields. Tap Override, or use “Turn off and clear all shields now” in Settings.',
     missedRetry: 'Close — a few words slipped. One more go?',
     missedFinal: 'Close — a few words slipped.',
+    notYetRetry: 'Not there yet. One more go?',
+    notYetFinal: 'Not there yet.',
     keepTrying: 'Keep trying',
     success: 'The Word remains in you. Carry on.',
     override: 'Override',
@@ -58,9 +60,15 @@ export default {
   /** The Screen Time shield and the notification its button sends. Keep short. */
   shield: {
     subtitleFallback: 'Recite your verse to continue.',
-    primaryButton: 'Recite to unlock',
+    // One label for every step; the notification says which step it is.
+    primaryButton: 'Practice to unlock',
     secondaryButton: 'Override',
-    notificationTitle: 'Recite to unlock',
-    notificationBody: 'Tap here to recite and continue.',
+    notificationBody: {
+      read: 'Tap here to read and continue.',
+      recite: 'Tap here to recite and continue.',
+      fill: 'Tap here to fill in the blanks and continue.',
+      arrange: 'Tap here to arrange the verse and continue.',
+      type: 'Tap here to type the verse and continue.',
+    },
   },
 } as const;

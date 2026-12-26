@@ -30,7 +30,7 @@ export default {
     relockLabel: 'Los bloqueos vuelven después de',
     relockOption: '{{count}} min',
     notificationNote:
-      'En un bloqueo, “Recitar para desbloquear” envía una notificación que te lleva a tu versículo, así que tu iPhone puede pedirte permiso para las notificaciones.',
+      'En un bloqueo, “Practicar para desbloquear” envía una notificación que te lleva a tu versículo, así que tu iPhone puede pedirte permiso para las notificaciones.',
     turnOn: 'Activar',
     turnOnFailed: 'No se pudo activar Recitar para desbloquear. Inténtalo de nuevo.',
     doneTitle: 'Todo listo',
@@ -42,7 +42,7 @@ export default {
       'Tus apps bloqueadas te piden tu versículo ahora, y otra vez {{count}} minutos después de cada desbloqueo.',
     doneSchedule: 'Tus apps bloqueadas te piden tu versículo entre las 9 y las 11 p. m.',
     doneNotification:
-      'En el bloqueo, toca “Recitar para desbloquear” y luego toca la notificación de Meno.',
+      'En el bloqueo, toca “Practicar para desbloquear” y luego toca la notificación de Meno.',
     doneNoNotification:
       'Las notificaciones de Meno están desactivadas, así que el bloqueo no puede traerte aquí. Cuando veas un bloqueo, abre Meno para recitar, o permite las notificaciones en Ajustes del iPhone.',
     doneEscape:
@@ -55,15 +55,22 @@ export default {
       'Meno no pudo quitar los bloqueos. Toca Omitir, o usa “Desactivar y quitar todos los bloqueos ahora” en Ajustes.',
     missedRetry: 'Casi: se te escaparon algunas palabras. ¿Otro intento?',
     missedFinal: 'Casi: se te escaparon algunas palabras.',
+    notYetRetry: 'Todavía no. ¿Otro intento?',
+    notYetFinal: 'Todavía no.',
     keepTrying: 'Seguir intentando',
     success: 'La Palabra permanece en ti. Adelante.',
     override: 'Omitir',
   },
   shield: {
     subtitleFallback: 'Recita tu versículo para continuar.',
-    primaryButton: 'Recitar para desbloquear',
+    primaryButton: 'Practicar para desbloquear',
     secondaryButton: 'Omitir',
-    notificationTitle: 'Recitar para desbloquear',
-    notificationBody: 'Toca aquí para recitar y continuar.',
+    notificationBody: {
+      read: 'Toca aquí para leer y continuar.',
+      recite: 'Toca aquí para recitar y continuar.',
+      fill: 'Toca aquí para completar los espacios y continuar.',
+      arrange: 'Toca aquí para ordenar el versículo y continuar.',
+      type: 'Toca aquí para escribir el versículo y continuar.',
+    },
   },
 } satisfies Catalog<typeof en>;

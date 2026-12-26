@@ -14,8 +14,10 @@ import { Platform } from 'react-native';
 
 import { t } from '@/i18n';
 import { firstLetters } from '@/services/practice/text';
+import type { PracticeMode } from '@/services/practice/tiers';
 
 import { switchLockMode, type LockMode } from './setup-flow';
+import { unlockAction, unlockMode } from './unlock-flow';
 
 export const LOCK_SELECTION_ID = 'meno_lock_selection';
 export const LOCK_SHIELD_ID = 'meno_shield';
@@ -99,16 +101,25 @@ function normalizeStatus(status: unknown): LockAuthStatus {
 
 /**
  * Shield appearance (04 §3): verse reference as the title, first-letters
- * hint as subtitle, primary "Recite to unlock" opens the app, secondary
+ * hint as subtitle, a primary button that opens the app, secondary
  * "Override" clears the shields — always available (04 §6).
+ *
+ * The primary button reads "Practice to unlock" whatever the step; the
+ * notification it sends says what the unlock will ask for (`mode`, the step
+ * the verse's practice is on): "Tap here to read and continue."
  *
  * The labels are stored natively in the UI language of the moment;
  * `refreshShieldForCurrentVerse` re-publishes them on every launch and
  * foreground, so a language change reaches the shield too.
  */
-export function configureShield(reference: string, verseText: string | null): void {
+export function configureShield(
+  reference: string,
+  verseText: string | null,
+  mode: PracticeMode = 'speak',
+): void {
   const mod = getLockModule();
   if (!mod) return;
+  const action = unlockAction(mode);
   mod.updateShield(
     {
       title: reference || 'Meno',
@@ -138,8 +149,8 @@ export function configureShield(reference: string, verseText: string | null): vo
             type: 'sendNotification',
             payload: {
               identifier: 'meno-unlock',
-              title: reference || t('lock:shield.notificationTitle'),
-              body: t('lock:shield.notificationBody'),
+              title: reference || t('lock:shield.primaryButton'),
+              body: t(`lock:shield.notificationBody.${action}`),
               sound: 'default',
               // The package's Swift supports 'timeSensitive' but its TS
               // union hasn't caught up.
@@ -364,7 +375,7 @@ export function shieldsActive(): boolean {
 
 /**
  * Called on app foreground: when the user arrived via the shield's
- * "Recite to unlock" button, route into the unlock quiz (04 §4).
+ * primary button, route into the unlock quiz (04 §4).
  */
 export async function maybePresentUnlock(): Promise<void> {
   if (!isLockAvailable()) return;
@@ -374,6 +385,26 @@ export async function maybePresentUnlock(): Promise<void> {
   if (shieldsActive()) {
     presentUnlock();
   }
+}
+
+/**
+ * The step the unlock will ask for, for the shield's notification: as the unlock
+ * screen decides it. With the random-memorized source and a memorized verse
+ * to draw, that verse is spoken; otherwise it is the current verse's step.
+ */
+export async function shieldUnlockMode(
+  goalId: string,
+  chunk: { id: string; tier: number },
+): Promise<PracticeMode> {
+  const { loadLockConfig } = await import('@/services/db/repos/lock');
+  const { chunksForGoal } = await import('@/services/db/repos/goals');
+  const { loadActiveSession } = await import('@/services/db/repos/sessionStore');
+  const config = await loadLockConfig();
+  if (config.verseSource === 'randomMemorized') {
+    const chunks = await chunksForGoal(goalId);
+    if (chunks.some((c) => c.status === 'memorized')) return 'speak';
+  }
+  return unlockMode(chunk, await loadActiveSession().catch(() => null));
 }
 
 /**
@@ -398,7 +429,11 @@ export async function refreshShieldForCurrentVerse(): Promise<void> {
       end: { bookId: chunk.endBookId, chapter: chunk.endChapter, verse: chunk.endVerse },
     };
     const verses = await getPassage(goal.translationId, range);
-    configureShield(formatRange(range), verses.map((v) => v.text).join(' '));
+    configureShield(
+      formatRange(range),
+      verses.map((v) => v.text).join(' '),
+      await shieldUnlockMode(goal.id, chunk),
+    );
   } catch {
     // Shield refresh is best-effort; the existing config keeps working.
   }

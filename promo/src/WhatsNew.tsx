@@ -24,7 +24,7 @@ import { C, SANS, SERIF } from './theme';
 // The cut is 19 seconds with the update line landing at 13 seconds, the same
 // shape as the Advent teaser, so it plays over the same four-bar cue
 // (`advent.wav`).
-type SceneSpec = { id: string; frames: number; theme: Theme; render: () => React.ReactNode };
+export type SceneSpec = { id: string; frames: number; theme: Theme; render: () => React.ReactNode };
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
@@ -56,7 +56,8 @@ const Feature: React.FC<{
   );
 };
 
-const Intro: React.FC = () => {
+/** The opening card: the version, and the release in one line. */
+export const Intro: React.FC<{ version: string; line: string }> = ({ version, line }) => {
   const { type } = useLayout();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -88,7 +89,7 @@ const Intro: React.FC = () => {
           opacity: a,
           transform: `translateY(${(1 - a) * 26}px)`,
         }}>
-        Version 1.9
+        Version {version}
       </div>
       <div
         style={{
@@ -100,13 +101,14 @@ const Intro: React.FC = () => {
           opacity: b,
           transform: `translateY(${(1 - b) * 18}px)`,
         }}>
-        Every screen, gone over.
+        {line}
       </div>
     </SafeFill>
   );
 };
 
-const Outro: React.FC = () => {
+/** The closing card: the update line, landing on the cue's last phrase. */
+export const Outro: React.FC<{ version: string }> = ({ version }) => {
   const { type } = useLayout();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -126,7 +128,7 @@ const Outro: React.FC = () => {
           color: C.onLapisFaint,
           opacity: a,
         }}>
-        Meno 1.9
+        Meno {version}
       </div>
       <div
         style={{
@@ -222,14 +224,14 @@ const FEATURE_FRAMES = [84, 82, 82, 82];
 const OUTRO_FRAMES = 180;
 
 export const WHATS_NEW_SCENES: SceneSpec[] = [
-  { id: 'intro', frames: INTRO_FRAMES, theme: 'vellum', render: () => <Intro /> },
+  { id: 'intro', frames: INTRO_FRAMES, theme: 'vellum', render: () => <Intro version="1.9" line="Every screen, gone over." /> },
   ...FEATURES.map((f, i) => ({
     id: f.id,
     frames: FEATURE_FRAMES[i],
     theme: f.theme,
     render: () => <Feature {...f} frames={FEATURE_FRAMES[i]} />,
   })),
-  { id: 'outro', frames: OUTRO_FRAMES, theme: 'lapis', render: () => <Outro /> },
+  { id: 'outro', frames: OUTRO_FRAMES, theme: 'lapis', render: () => <Outro version="1.9" /> },
 ];
 
 export const WHATS_NEW_FRAMES = WHATS_NEW_SCENES.reduce((n, s) => n + s.frames, 0);

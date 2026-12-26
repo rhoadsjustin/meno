@@ -31,6 +31,7 @@ import { loadLockConfig, saveLockConfig } from '@/services/db/repos/lock';
 import {
   applyLockMode,
   configureShield,
+  shieldUnlockMode,
   getAuthorizationStatus,
   getLockModule,
   isLockAvailable,
@@ -48,6 +49,7 @@ import {
 } from '@/services/lock/setup-flow';
 import { activeGoal, currentChunk } from '@/services/db/repos/goals';
 import { formatRange, getPassage } from '@/services/bible';
+import type { PracticeMode } from '@/services/practice/tiers';
 import { useThemeColors, fonts, layout, radius, spacing } from '@/theme';
 
 export function LockSetup() {
@@ -118,7 +120,7 @@ export function LockSetup() {
     setBusy(true);
     setTurnOnFailed(false);
     try {
-      // The shield's "Recite to unlock" bounce arrives as a tappable
+      // The shield's "Practice to unlock" bounce arrives as a tappable
       // notification, so notification permission is part of setup. The step
       // says so above the button; a refusal is not a failure, the done step
       // explains what to do without it.
@@ -133,6 +135,7 @@ export function LockSetup() {
       // shield is re-published on every foreground.
       let reference = 'Meno';
       let verseText: string | null = null;
+      let unlockStep: PracticeMode | undefined;
       try {
         const goal = await activeGoal();
         const chunk = goal ? await currentChunk(goal.id) : null;
@@ -148,9 +151,10 @@ export function LockSetup() {
           const verses = await getPassage(goal.translationId, range);
           reference = formatRange(range);
           verseText = verses.map((v) => v.text).join(' ');
+          unlockStep = await shieldUnlockMode(goal.id, chunk);
         }
       } catch {}
-      configureShield(reference, verseText);
+      configureShield(reference, verseText, unlockStep);
 
       await saveLockConfig({ enabled: true, mode, relockMinutes });
       // Stops the previous mode's schedule before starting this one.
