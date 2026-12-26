@@ -5,6 +5,7 @@ import { recordRound, startSession } from '@/services/practice/session';
 import {
   phaseAfterAttempt,
   phaseAfterSelfReport,
+  unlockAction,
   unlockActions,
   unlockMode,
   UNLOCK_THRESHOLD,
@@ -150,5 +151,18 @@ describe('unlockMode', () => {
     const read = startSession({ goalId: 'g', chunkId: 'c1', highestClearedTier: -1, now: 0 });
     const { state } = recordRound(read, { selfPass: true });
     expect(unlockMode(chunk(0), state)).toBe('firstLetters');
+  });
+});
+
+describe('unlockAction', () => {
+  it('names what each step asks the user to do', () => {
+    expect(unlockAction('read')).toBe('read');
+    expect(unlockAction('firstLetters')).toBe('recite');
+    expect(unlockAction('blanks25')).toBe('fill');
+    expect(unlockAction('blanks50')).toBe('fill');
+    expect(unlockAction('blanks75')).toBe('fill');
+    expect(unlockAction('arrange')).toBe('arrange');
+    expect(unlockAction('type')).toBe('type');
+    expect(unlockAction('speak')).toBe('recite');
   });
 });

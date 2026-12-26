@@ -32,6 +32,31 @@ export function unlockMode(
   return tierDef(nextTier(chunk.tier)).modes[0];
 }
 
+/**
+ * What the user does to unlock, as the shield's button and its notification
+ * name it: "Read to unlock", "Fill in the blanks to unlock". First Letters is
+ * a recitation from the letters, so it shares Speak's word.
+ */
+export type UnlockAction = 'read' | 'recite' | 'fill' | 'arrange' | 'type';
+
+export function unlockAction(mode: PracticeMode): UnlockAction {
+  switch (mode) {
+    case 'read':
+      return 'read';
+    case 'firstLetters':
+    case 'speak':
+      return 'recite';
+    case 'blanks25':
+    case 'blanks50':
+    case 'blanks75':
+      return 'fill';
+    case 'arrange':
+      return 'arrange';
+    case 'type':
+      return 'type';
+  }
+}
+
 export type UnlockPhase =
   /** The verse is being looked up. */
   | { kind: 'loading' }

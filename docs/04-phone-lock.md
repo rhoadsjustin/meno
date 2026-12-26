@@ -10,7 +10,7 @@ The differentiating feature and the riskiest. Read this whole doc before touchin
    - **Every pickup** — after a successful recitation, apps stay open; shields re-arm after N minutes (user-set: 15/30/60) of the unlock.
    - **Schedule** — shields active during chosen windows (e.g., 6–8am, 9pm–midnight).
 3. They choose the verse source: **current memory verse** or **random memorized verse**.
-4. When a shielded app is opened, iOS shows our custom **shield screen**: verse reference, "Recite to unlock" button, and "Override" button.
+4. When a shielded app is opened, iOS shows our custom **shield screen**: verse reference, an unlock button named for what it will ask ("Read to unlock", "Fill in the blanks to unlock", "Recite to unlock"; §4), and "Override" button.
 5. **Recite to unlock** deep-links into the app's `unlock` screen → the step the verse's practice is on (§4), at a forgiving threshold (≥85%) where it is graded → on pass, we clear the shields per the mode, celebrate briefly, and bounce the user back.
 6. **Override** always works (§6).
 
@@ -44,6 +44,7 @@ Extensions can't touch the app's SQLite. Share via **App Group** UserDefaults: c
 
 - Route: `app/unlock.tsx`, launched via deep link. Minimal chrome, one job.
 - **The step asked for is the one the verse's practice is on** (`unlockMode` in `src/services/lock/unlock-flow.ts`, unit-tested): the round the Practice button would open for that verse. A verse not yet practiced is read; one at Blanks 25 is filled in; and so on up the ladder (03 §1) to Speak. If a practice session was left part-way through the verse, it is that session's current round (Blanks 75 after Blanks 50); otherwise the first round of the verse's next tier. A memorized verse (the random-memorized source) and one that has topped the ladder are spoken.
+- The shield's button and its notification say which (`unlockAction`): Read, Recite (First Letters and Speak), Fill in the blanks, Arrange or Type "to unlock". The label is published with the verse, and the app publishes the shield on launch, on foreground, when it is left, and when the focus changes, so a step cleared in practice reaches the button as the app closes.
 - Speak keeps its instant "Type instead" toggle (loud environments, mic-shy moments).
 - Read and First Letters are not graded: "I've read it twice" and "Mostly got it" unlock, and "Not yet" is a miss like any other.
 - An unlock is recorded as an attempt in the step's own mode (`source: 'unlock'`) but never moves the verse up the ladder: only a practice session clears a tier.
