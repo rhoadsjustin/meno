@@ -45,7 +45,7 @@ Extensions can't touch the app's SQLite. Share via **App Group** UserDefaults: c
 - Route: `app/unlock.tsx`, launched via deep link. Minimal chrome, one job.
 - **The step asked for is the one the verse's practice is on** (`unlockMode` in `src/services/lock/unlock-flow.ts`, unit-tested): the round the Practice button would open for that verse. A verse not yet practiced is read; one at Blanks 25 is filled in; and so on up the ladder (03 §1) to Speak. If a practice session was left part-way through the verse, it is that session's current round (Blanks 75 after Blanks 50); otherwise the first round of the verse's next tier. A memorized verse (the random-memorized source) and one that has topped the ladder are spoken.
 - Speak keeps its instant "Type instead" toggle (loud environments, mic-shy moments).
-- Read and First Letters are not graded: "I've read it twice" and "Got it" unlock, and "Not yet" is a miss like any other.
+- Read and First Letters are not graded: "I've read it twice" and "Mostly got it" unlock, and "Not yet" is a miss like any other.
 - An unlock is recorded as an attempt in the step's own mode (`source: 'unlock'`) but never moves the verse up the ladder: only a practice session clears a tier.
 - Threshold **85%** on the graded steps (more forgiving than practice — this is friction-with-grace, not an exam), with the one slip every graded mode allows on a round of a few blanks or tiles. One retry, then the screen offers Override prominently. Never trap someone in a failed-quiz loop.
 - Success: clear shields per mode, log `lockEvents(reciteSuccess)`, count toward streak + SM-2, brief success state (<1.5s), then `UIApplication` returns user to where they were (or Today screen).
