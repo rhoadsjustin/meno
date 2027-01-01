@@ -144,6 +144,15 @@ export async function saveAnnouncementState(state: { version: string; seen: stri
   await writeFlag('whatsNewVersion', state.version);
 }
 
+/** The local day Meno last asked for an App Store rating (services/store-review). */
+export async function reviewAskedOn(): Promise<string | null> {
+  return (await readFlag('storeReviewAskedOn')) ?? null;
+}
+
+export async function setReviewAskedOn(day: string): Promise<void> {
+  await writeFlag('storeReviewAskedOn', day);
+}
+
 async function readFlag(key: string): Promise<string | undefined> {
   const rows = await db.select().from(tables.settings).where(eq(tables.settings.key, key)).limit(1);
   return rows[0]?.value;

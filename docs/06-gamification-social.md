@@ -36,6 +36,13 @@ Design stance: gamification serves retention of *Scripture*, not retention of *t
 
 Badge art: typographic medallions in the design system's engraving style (07 §7). Awarded on session summary, one at a time, dismissible instantly.
 
+### App Store rating prompt (1.12.0)
+
+- Apple's own prompt only (`expo-store-review`; App Review 5.6.1 disallows custom ones), with no "Enjoying Meno?" question in front of it.
+- Asked after a good moment: a verse memorized, a passage completed, or a streak reaching 7, 30, 100 or 365 days. Shown once the session is closed and a top-level tab is in front, never over practice, the unlock quiz or a sheet.
+- At least 4 days practiced in the last 5 weeks first, then at least 120 days between asks. iOS caps it at three a year and may show nothing.
+- Code: `src/services/store-review/`. It shows every time in development builds and never in TestFlight.
+
 ## 5. Social challenges (Phase 2 — requires Supabase)
 
 - **Create**: passage + translation + target date + name → shareable link + QR (`meno.app/c/<code>` universal link).

@@ -106,6 +106,7 @@ Fallback if collision: "Meno: Hide the Word".)
   changed since 1.8.1 (en-US, es-MX, es-ES), pushed and checked with a pull the same day. The 1.8.1 notes were
   pushed from a worktree and never committed.
   The 1.11.0 notes (changes since 1.10.0) were pushed 2026-12-15 and checked with a pull.
+  The 1.12.0 notes (the App Store rating prompt) are written but not pushed yet.
 - EAS Metadata quirks seen on the 1.5.0 push (eas-cli 27.2.0):
   - A locale that is new to a version (es-MX, es-ES on 1.5.0) is created empty;
     a second `eas metadata:push` fills its description, keywords, promo text,

@@ -19,6 +19,7 @@ import { rescheduleAll } from '@/services/notifications';
 import { tapNavigation } from '@/services/notifications/tap';
 import { useUpdateLifecycle } from '@/services/updates';
 import { publishSiriContext } from '@/services/siri';
+import { useReviewAsk } from '@/services/store-review';
 import { publishWidgetSnapshot } from '@/services/widgets';
 import { palette, radius, spacing } from '@/theme/tokens';
 
@@ -118,6 +119,8 @@ function RootLayout() {
   // Over-the-air updates: download on return to the app, offer a restart for
   // critical fixes (docs/ship/ota-updates.md). No-op in Debug builds.
   useUpdateLifecycle(scheme === 'dark' ? 'dark' : 'light');
+  // Apple's rating prompt, after a good moment and back on a tab.
+  useReviewAsk();
   // The translation catalog cache names the versions goals use (02 §5), so
   // screens wait for it as they wait for migrations. An unreadable cache
   // still lets the app open — those goals show a placeholder name.

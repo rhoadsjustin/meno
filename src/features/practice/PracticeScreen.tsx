@@ -37,6 +37,8 @@ import {
   saveActiveSession,
 } from '@/services/db/repos/sessionStore';
 import { currentStreakDisplay, secureToday } from '@/services/db/repos/streaks';
+import { noteGoodMoment } from '@/services/store-review';
+import { isStreakMilestone } from '@/services/store-review/policy';
 import { rescheduleAll } from '@/services/notifications';
 import { slipCount, tokenize, type GradeResult } from '@/services/grading';
 import {
@@ -233,7 +235,8 @@ export function PracticeScreen({
       });
       // Any completed practice item counts (docs/06 §1); today's reminder
       // is no longer needed once the day is secured.
-      if ((await secureToday()).daySecured) void rescheduleAll();
+      const streak = await secureToday();
+      if (streak.daySecured) void rescheduleAll();
 
       let memorized = false;
       let standing: TopTierStanding | null = null;
@@ -265,6 +268,9 @@ export function PracticeScreen({
         const { publishWidgetSnapshot } = await import('@/services/widgets');
         void publishWidgetSnapshot();
       }
+
+      // May ask for an App Store rating once this screen is closed.
+      if (memorized || isStreakMilestone(streak)) noteGoodMoment();
 
       // Haptics per 07 §8: pass = success, tier-up = medium, memorized =
       // success ×2, almost = warning, miss = soft buzz.

@@ -23,6 +23,8 @@ import { recordAttempt } from '@/services/db/repos/attempts';
 import { getGoal } from '@/services/db/repos/goals';
 import { recordStitchResult, stitchPlan, STITCH_PASS } from '@/services/db/repos/stitch';
 import { secureToday } from '@/services/db/repos/streaks';
+import { noteGoodMoment } from '@/services/store-review';
+import { isStreakMilestone } from '@/services/store-review/policy';
 import { rescheduleAll } from '@/services/notifications';
 import type { GradeResult } from '@/services/grading';
 import { SpeakRound, type SpeakOutcome } from '@/features/practice/rounds/SpeakRound';
@@ -140,7 +142,10 @@ export default function StitchRoute() {
       const { goalCompleted } = passed
         ? await recordStitchResult(goalId, outcome.accuracy, data.chunkCount, data.isFinal)
         : { goalCompleted: false };
-      if ((await secureToday()).daySecured) void rescheduleAll();
+      const streak = await secureToday();
+      if (streak.daySecured) void rescheduleAll();
+      // May ask for an App Store rating once this screen is closed.
+      if (goalCompleted || isStreakMilestone(streak)) noteGoodMoment();
       void Haptics.notificationAsync(
         passed
           ? Haptics.NotificationFeedbackType.Success

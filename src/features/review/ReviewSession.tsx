@@ -23,6 +23,8 @@ import { db, tables } from '@/services/db';
 import { recordAttempt } from '@/services/db/repos/attempts';
 import { dueReviewItems, recordReviewResult, type ReviewItem } from '@/services/db/repos/reviews';
 import { secureToday } from '@/services/db/repos/streaks';
+import { noteGoodMoment } from '@/services/store-review';
+import { isStreakMilestone } from '@/services/store-review/policy';
 import { rescheduleAll } from '@/services/notifications';
 import { gradeBandAtLine, type GradeResult } from '@/services/grading';
 import { BlanksRound } from '@/features/practice/rounds/BlanksRound';
@@ -155,7 +157,10 @@ export function ReviewSession() {
       });
       const held = await recordReviewResult(entry.item, outcome.accuracy);
       if (held) setHeldCount((n) => n + 1);
-      if ((await secureToday()).daySecured) void rescheduleAll();
+      const streak = await secureToday();
+      if (streak.daySecured) void rescheduleAll();
+      // May ask for an App Store rating once this screen is closed.
+      if (isStreakMilestone(streak)) noteGoodMoment();
       const { refreshBadges } = await import('@/services/db/repos/badges');
       void refreshBadges();
       setAccuracies((a) => [...a, outcome.accuracy]);
